@@ -152,8 +152,9 @@ public abstract class CsvRepository<T> implements Repository<T> {
      * @throws IOException when the file cannot be written
      */
     public void flush() throws IOException {
-        if (file.getParent() != null) {
-            Files.createDirectories(file.getParent());
+        final Path directory = file.getParent();
+        if (directory != null) {
+            Files.createDirectories(directory);
         }
         final List<String> lines = new ArrayList<>(items.size() + 1);
         lines.add(header());

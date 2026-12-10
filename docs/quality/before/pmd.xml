@@ -1,0 +1,609 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<pmd xmlns="http://pmd.sourceforge.net/report/2.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://pmd.sourceforge.net/report/2.0.0 https://pmd.github.io/schema/report_2_0_0.xsd" version="7.8.0" timestamp="2026-12-11T00:56:29.517">
+<file name="src/main/java/com/swapience/Main.java">
+<violation beginline="41" endline="41" begincolumn="24" endcolumn="33" rule="AvoidCatchingGenericException" ruleset="Design" package="com.swapience" class="Main" method="main" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.8.0/pmd_rules_java_design.html#avoidcatchinggenericexception" priority="3">
+Avoid catching generic exceptions such as NullPointerException, RuntimeException, Exception in try-catch block
+</violation>
+<violation beginline="51" endline="51" begincolumn="28" endcolumn="37" rule="AvoidCatchingGenericException" ruleset="Design" package="com.swapience" class="Main" method="main" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.8.0/pmd_rules_java_design.html#avoidcatchinggenericexception" priority="3">
+Avoid catching generic exceptions such as NullPointerException, RuntimeException, Exception in try-catch block
+</violation>
+<violation beginline="59" endline="59" begincolumn="28" endcolumn="37" rule="AvoidCatchingGenericException" ruleset="Design" package="com.swapience" class="Main" method="main" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.8.0/pmd_rules_java_design.html#avoidcatchinggenericexception" priority="3">
+Avoid catching generic exceptions such as NullPointerException, RuntimeException, Exception in try-catch block
+</violation>
+</file>
+<file name="src/main/java/com/swapience/boundary/AdminDashboardUI.java">
+<violation beginline="82" endline="82" begincolumn="9" endcolumn="42" rule="ConstructorCallsOverridableMethod" ruleset="Error Prone" package="com.swapience.boundary" class="AdminDashboardUI" method="AdminDashboardUI" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.8.0/pmd_rules_java_errorprone.html#constructorcallsoverridablemethod" priority="1">
+Overridable method called during object construction: Container.setLayout(LayoutManager) 
+</violation>
+<violation beginline="83" endline="83" begincolumn="9" endcolumn="67" rule="ConstructorCallsOverridableMethod" ruleset="Error Prone" package="com.swapience.boundary" class="AdminDashboardUI" method="AdminDashboardUI" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.8.0/pmd_rules_java_errorprone.html#constructorcallsoverridablemethod" priority="1">
+Overridable method called during object construction: JComponent.setBorder(Border) 
+</violation>
+<violation beginline="91" endline="91" begincolumn="9" endcolumn="37" rule="ConstructorCallsOverridableMethod" ruleset="Error Prone" package="com.swapience.boundary" class="AdminDashboardUI" method="AdminDashboardUI" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.8.0/pmd_rules_java_errorprone.html#constructorcallsoverridablemethod" priority="1">
+Overridable method called during object construction: Container.add(Component, Object) 
+</violation>
+<violation beginline="98" endline="98" begincolumn="9" endcolumn="40" rule="ConstructorCallsOverridableMethod" ruleset="Error Prone" package="com.swapience.boundary" class="AdminDashboardUI" method="AdminDashboardUI" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.8.0/pmd_rules_java_errorprone.html#constructorcallsoverridablemethod" priority="1">
+Overridable method called during object construction: Container.add(Component, Object) 
+</violation>
+<violation beginline="105" endline="105" begincolumn="9" endcolumn="41" rule="ConstructorCallsOverridableMethod" ruleset="Error Prone" package="com.swapience.boundary" class="AdminDashboardUI" method="AdminDashboardUI" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.8.0/pmd_rules_java_errorprone.html#constructorcallsoverridablemethod" priority="1">
+Overridable method called during object construction: Container.add(Component, Object) 
+</violation>
+</file>
+<file name="src/main/java/com/swapience/boundary/BookingUI.java">
+<violation beginline="1" endline="297" begincolumn="1" endcolumn="3" rule="ExcessiveImports" ruleset="Design" package="com.swapience.boundary" class="BookingUI" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.8.0/pmd_rules_java_design.html#excessiveimports" priority="3">
+A high number of imports can indicate a high degree of coupling within an object.
+</violation>
+<violation beginline="45" endline="297" begincolumn="64" endcolumn="2" rule="TooManyMethods" ruleset="Design" package="com.swapience.boundary" class="BookingUI" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.8.0/pmd_rules_java_design.html#toomanymethods" priority="3">
+This class has too many methods, consider refactoring it.
+</violation>
+<violation beginline="76" endline="76" begincolumn="9" endcolumn="42" rule="ConstructorCallsOverridableMethod" ruleset="Error Prone" package="com.swapience.boundary" class="BookingUI" method="BookingUI" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.8.0/pmd_rules_java_errorprone.html#constructorcallsoverridablemethod" priority="1">
+Overridable method called during object construction: Container.setLayout(LayoutManager) 
+</violation>
+<violation beginline="77" endline="77" begincolumn="9" endcolumn="67" rule="ConstructorCallsOverridableMethod" ruleset="Error Prone" package="com.swapience.boundary" class="BookingUI" method="BookingUI" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.8.0/pmd_rules_java_errorprone.html#constructorcallsoverridablemethod" priority="1">
+Overridable method called during object construction: JComponent.setBorder(Border) 
+</violation>
+<violation beginline="80" endline="80" begincolumn="9" endcolumn="57" rule="ConstructorCallsOverridableMethod" ruleset="Error Prone" package="com.swapience.boundary" class="BookingUI" method="BookingUI" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.8.0/pmd_rules_java_errorprone.html#constructorcallsoverridablemethod" priority="1">
+Overridable method called during object construction: Container.add(Component, Object) 
+</violation>
+<violation beginline="89" endline="89" begincolumn="9" endcolumn="41" rule="ConstructorCallsOverridableMethod" ruleset="Error Prone" package="com.swapience.boundary" class="BookingUI" method="BookingUI" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.8.0/pmd_rules_java_errorprone.html#constructorcallsoverridablemethod" priority="1">
+Overridable method called during object construction: Container.add(Component, Object) 
+</violation>
+<violation beginline="134" endline="134" begincolumn="48" endcolumn="63" rule="LawOfDemeter" ruleset="Design" package="com.swapience.boundary" class="BookingUI" method="showListingDetail" variable="startsAt" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.8.0/pmd_rules_java_design.html#lawofdemeter" priority="3">
+Call to `getValue` on foreign value `when` (degree 1)
+</violation>
+</file>
+<file name="src/main/java/com/swapience/boundary/LoginUI.java">
+<violation beginline="43" endline="43" begincolumn="9" endcolumn="44" rule="ConstructorCallsOverridableMethod" ruleset="Error Prone" package="com.swapience.boundary" class="LoginUI" method="LoginUI" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.8.0/pmd_rules_java_errorprone.html#constructorcallsoverridablemethod" priority="1">
+Overridable method called during object construction: Container.setLayout(LayoutManager) 
+</violation>
+<violation beginline="44" endline="44" begincolumn="9" endcolumn="67" rule="ConstructorCallsOverridableMethod" ruleset="Error Prone" package="com.swapience.boundary" class="LoginUI" method="LoginUI" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.8.0/pmd_rules_java_errorprone.html#constructorcallsoverridablemethod" priority="1">
+Overridable method called during object construction: JComponent.setBorder(Border) 
+</violation>
+<violation beginline="45" endline="45" begincolumn="9" endcolumn="20" rule="ConstructorCallsOverridableMethod" ruleset="Error Prone" package="com.swapience.boundary" class="LoginUI" method="LoginUI" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.8.0/pmd_rules_java_errorprone.html#constructorcallsoverridablemethod" priority="1">
+This method may call an overridable method during object construction: Container.removeAll() (call stack: [LoginUI.showLogin(), Container.removeAll()])
+</violation>
+</file>
+<file name="src/main/java/com/swapience/boundary/MainWindow.java">
+<violation beginline="67" endline="67" begincolumn="9" endcolumn="55" rule="ConstructorCallsOverridableMethod" ruleset="Error Prone" package="com.swapience.boundary" class="MainWindow" method="MainWindow" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.8.0/pmd_rules_java_errorprone.html#constructorcallsoverridablemethod" priority="1">
+Overridable method called during object construction: JFrame.setDefaultCloseOperation(int) 
+</violation>
+<violation beginline="68" endline="68" begincolumn="9" endcolumn="51" rule="ConstructorCallsOverridableMethod" ruleset="Error Prone" package="com.swapience.boundary" class="MainWindow" method="MainWindow" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.8.0/pmd_rules_java_errorprone.html#constructorcallsoverridablemethod" priority="1">
+Overridable method called during object construction: Component.setPreferredSize(Dimension) 
+</violation>
+<violation beginline="69" endline="69" begincolumn="9" endcolumn="38" rule="ConstructorCallsOverridableMethod" ruleset="Error Prone" package="com.swapience.boundary" class="MainWindow" method="MainWindow" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.8.0/pmd_rules_java_errorprone.html#constructorcallsoverridablemethod" priority="1">
+Overridable method called during object construction: JFrame.setLayout(LayoutManager) 
+</violation>
+<violation beginline="88" endline="88" begincolumn="9" endcolumn="39" rule="ConstructorCallsOverridableMethod" ruleset="Error Prone" package="com.swapience.boundary" class="MainWindow" method="MainWindow" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.8.0/pmd_rules_java_errorprone.html#constructorcallsoverridablemethod" priority="1">
+Overridable method called during object construction: Container.add(Component, Object) 
+</violation>
+<violation beginline="89" endline="89" begincolumn="9" endcolumn="50" rule="ConstructorCallsOverridableMethod" ruleset="Error Prone" package="com.swapience.boundary" class="MainWindow" method="MainWindow" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.8.0/pmd_rules_java_errorprone.html#constructorcallsoverridablemethod" priority="1">
+Overridable method called during object construction: Container.add(Component, Object) 
+</violation>
+<violation beginline="99" endline="99" begincolumn="9" endcolumn="15" rule="ConstructorCallsOverridableMethod" ruleset="Error Prone" package="com.swapience.boundary" class="MainWindow" method="MainWindow" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.8.0/pmd_rules_java_errorprone.html#constructorcallsoverridablemethod" priority="1">
+Overridable method called during object construction: Window.pack() 
+</violation>
+<violation beginline="100" endline="100" begincolumn="9" endcolumn="36" rule="ConstructorCallsOverridableMethod" ruleset="Error Prone" package="com.swapience.boundary" class="MainWindow" method="MainWindow" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.8.0/pmd_rules_java_errorprone.html#constructorcallsoverridablemethod" priority="1">
+Overridable method called during object construction: Window.setLocationRelativeTo(Component) 
+</violation>
+</file>
+<file name="src/main/java/com/swapience/boundary/PaymentUI.java">
+<violation beginline="59" endline="59" begincolumn="9" endcolumn="42" rule="ConstructorCallsOverridableMethod" ruleset="Error Prone" package="com.swapience.boundary" class="PaymentUI" method="PaymentUI" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.8.0/pmd_rules_java_errorprone.html#constructorcallsoverridablemethod" priority="1">
+Overridable method called during object construction: Container.setLayout(LayoutManager) 
+</violation>
+<violation beginline="60" endline="60" begincolumn="9" endcolumn="67" rule="ConstructorCallsOverridableMethod" ruleset="Error Prone" package="com.swapience.boundary" class="PaymentUI" method="PaymentUI" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.8.0/pmd_rules_java_errorprone.html#constructorcallsoverridablemethod" priority="1">
+Overridable method called during object construction: JComponent.setBorder(Border) 
+</violation>
+<violation beginline="61" endline="61" begincolumn="9" endcolumn="26" rule="ConstructorCallsOverridableMethod" ruleset="Error Prone" package="com.swapience.boundary" class="PaymentUI" method="PaymentUI" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.8.0/pmd_rules_java_errorprone.html#constructorcallsoverridablemethod" priority="1">
+This method may call an overridable method during object construction: Container.add(Component, Object) (call stack: [PaymentUI.showPaymentPage(), Container.add(Component, Object)])
+</violation>
+<violation beginline="62" endline="62" begincolumn="9" endcolumn="69" rule="ConstructorCallsOverridableMethod" ruleset="Error Prone" package="com.swapience.boundary" class="PaymentUI" method="PaymentUI" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.8.0/pmd_rules_java_errorprone.html#constructorcallsoverridablemethod" priority="1">
+Overridable method called during object construction: Container.add(Component, Object) 
+</violation>
+<violation beginline="63" endline="63" begincolumn="9" endcolumn="46" rule="ConstructorCallsOverridableMethod" ruleset="Error Prone" package="com.swapience.boundary" class="PaymentUI" method="PaymentUI" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.8.0/pmd_rules_java_errorprone.html#constructorcallsoverridablemethod" priority="1">
+Overridable method called during object construction: Container.add(Component, Object) 
+</violation>
+</file>
+<file name="src/main/java/com/swapience/boundary/RegistrationUI.java">
+<violation beginline="54" endline="54" begincolumn="9" endcolumn="44" rule="ConstructorCallsOverridableMethod" ruleset="Error Prone" package="com.swapience.boundary" class="RegistrationUI" method="RegistrationUI" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.8.0/pmd_rules_java_errorprone.html#constructorcallsoverridablemethod" priority="1">
+Overridable method called during object construction: Container.setLayout(LayoutManager) 
+</violation>
+<violation beginline="55" endline="55" begincolumn="9" endcolumn="67" rule="ConstructorCallsOverridableMethod" ruleset="Error Prone" package="com.swapience.boundary" class="RegistrationUI" method="RegistrationUI" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.8.0/pmd_rules_java_errorprone.html#constructorcallsoverridablemethod" priority="1">
+Overridable method called during object construction: JComponent.setBorder(Border) 
+</violation>
+<violation beginline="56" endline="56" begincolumn="9" endcolumn="19" rule="ConstructorCallsOverridableMethod" ruleset="Error Prone" package="com.swapience.boundary" class="RegistrationUI" method="RegistrationUI" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.8.0/pmd_rules_java_errorprone.html#constructorcallsoverridablemethod" priority="1">
+This method may call an overridable method during object construction: Container.removeAll() (call stack: [RegistrationUI.showForm(), Container.removeAll()])
+</violation>
+<violation beginline="93" endline="93" begincolumn="60" endcolumn="86" rule="LawOfDemeter" ruleset="Design" package="com.swapience.boundary" class="RegistrationUI" method="submitRegistration" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.8.0/pmd_rules_java_design.html#lawofdemeter" priority="3">
+Call to `getValue` on foreign value `semesterSpinner` (degree 1)
+</violation>
+</file>
+<file name="src/main/java/com/swapience/boundary/ReviewUI.java">
+<violation beginline="83" endline="83" begincolumn="55" endcolumn="82" rule="LawOfDemeter" ruleset="Design" package="com.swapience.boundary" class="ReviewUI" method="submitReview" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.8.0/pmd_rules_java_design.html#lawofdemeter" priority="3">
+Call to `getSelectedItem` on foreign value `ratingBox` (degree 1)
+</violation>
+</file>
+<file name="src/main/java/com/swapience/boundary/SearchUI.java">
+<violation beginline="71" endline="71" begincolumn="9" endcolumn="42" rule="ConstructorCallsOverridableMethod" ruleset="Error Prone" package="com.swapience.boundary" class="SearchUI" method="SearchUI" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.8.0/pmd_rules_java_errorprone.html#constructorcallsoverridablemethod" priority="1">
+Overridable method called during object construction: Container.setLayout(LayoutManager) 
+</violation>
+<violation beginline="72" endline="72" begincolumn="9" endcolumn="67" rule="ConstructorCallsOverridableMethod" ruleset="Error Prone" package="com.swapience.boundary" class="SearchUI" method="SearchUI" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.8.0/pmd_rules_java_errorprone.html#constructorcallsoverridablemethod" priority="1">
+Overridable method called during object construction: JComponent.setBorder(Border) 
+</violation>
+<violation beginline="73" endline="73" begincolumn="9" endcolumn="24" rule="ConstructorCallsOverridableMethod" ruleset="Error Prone" package="com.swapience.boundary" class="SearchUI" method="SearchUI" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.8.0/pmd_rules_java_errorprone.html#constructorcallsoverridablemethod" priority="1">
+This method may call an overridable method during object construction: Container.add(Component, Object) (call stack: [SearchUI.showSearchBar(), Container.add(Component, Object)])
+</violation>
+<violation beginline="75" endline="75" begincolumn="9" endcolumn="57" rule="ConstructorCallsOverridableMethod" ruleset="Error Prone" package="com.swapience.boundary" class="SearchUI" method="SearchUI" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.8.0/pmd_rules_java_errorprone.html#constructorcallsoverridablemethod" priority="1">
+Overridable method called during object construction: Container.add(Component, Object) 
+</violation>
+<violation beginline="83" endline="83" begincolumn="9" endcolumn="40" rule="ConstructorCallsOverridableMethod" ruleset="Error Prone" package="com.swapience.boundary" class="SearchUI" method="SearchUI" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.8.0/pmd_rules_java_errorprone.html#constructorcallsoverridablemethod" priority="1">
+Overridable method called during object construction: Container.add(Component, Object) 
+</violation>
+<violation beginline="84" endline="84" begincolumn="9" endcolumn="18" rule="ConstructorCallsOverridableMethod" ruleset="Error Prone" package="com.swapience.boundary" class="SearchUI" method="SearchUI" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.8.0/pmd_rules_java_errorprone.html#constructorcallsoverridablemethod" priority="1">
+This method may call an overridable method during object construction: SearchUI.displayResults(List&lt;*SessionListing&gt;) (call stack: [SearchUI.refresh(), SearchUI.displayResults(List&lt;*SessionListing&gt;)])
+</violation>
+<violation beginline="137" endline="137" begincolumn="23" endcolumn="27" rule="AvoidLiteralsInIfCondition" ruleset="Error Prone" package="com.swapience.boundary" class="SearchUI" method="refresh" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.8.0/pmd_rules_java_errorprone.html#avoidliteralsinifcondition" priority="3">
+Avoid using literals in if statements
+</violation>
+</file>
+<file name="src/main/java/com/swapience/boundary/TutorDashboardUI.java">
+<violation beginline="1" endline="212" begincolumn="1" endcolumn="3" rule="ExcessiveImports" ruleset="Design" package="com.swapience.boundary" class="TutorDashboardUI" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.8.0/pmd_rules_java_design.html#excessiveimports" priority="3">
+A high number of imports can indicate a high degree of coupling within an object.
+</violation>
+<violation beginline="74" endline="74" begincolumn="9" endcolumn="42" rule="ConstructorCallsOverridableMethod" ruleset="Error Prone" package="com.swapience.boundary" class="TutorDashboardUI" method="TutorDashboardUI" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.8.0/pmd_rules_java_errorprone.html#constructorcallsoverridablemethod" priority="1">
+Overridable method called during object construction: Container.setLayout(LayoutManager) 
+</violation>
+<violation beginline="75" endline="75" begincolumn="9" endcolumn="67" rule="ConstructorCallsOverridableMethod" ruleset="Error Prone" package="com.swapience.boundary" class="TutorDashboardUI" method="TutorDashboardUI" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.8.0/pmd_rules_java_errorprone.html#constructorcallsoverridablemethod" priority="1">
+Overridable method called during object construction: JComponent.setBorder(Border) 
+</violation>
+<violation beginline="76" endline="76" begincolumn="9" endcolumn="23" rule="ConstructorCallsOverridableMethod" ruleset="Error Prone" package="com.swapience.boundary" class="TutorDashboardUI" method="TutorDashboardUI" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.8.0/pmd_rules_java_errorprone.html#constructorcallsoverridablemethod" priority="1">
+This method may call an overridable method during object construction: Container.add(Component, Object) (call stack: [TutorDashboardUI.showEarnings(), Container.add(Component, Object)])
+</violation>
+<violation beginline="78" endline="78" begincolumn="9" endcolumn="64" rule="ConstructorCallsOverridableMethod" ruleset="Error Prone" package="com.swapience.boundary" class="TutorDashboardUI" method="TutorDashboardUI" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.8.0/pmd_rules_java_errorprone.html#constructorcallsoverridablemethod" priority="1">
+Overridable method called during object construction: Container.add(Component, Object) 
+</violation>
+<violation beginline="87" endline="87" begincolumn="9" endcolumn="41" rule="ConstructorCallsOverridableMethod" ruleset="Error Prone" package="com.swapience.boundary" class="TutorDashboardUI" method="TutorDashboardUI" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.8.0/pmd_rules_java_errorprone.html#constructorcallsoverridablemethod" priority="1">
+Overridable method called during object construction: Container.add(Component, Object) 
+</violation>
+<violation beginline="204" endline="204" begincolumn="31" endcolumn="49" rule="LawOfDemeter" ruleset="Design" package="com.swapience.boundary" class="TutorDashboardUI" method="publishListing" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.8.0/pmd_rules_java_design.html#lawofdemeter" priority="3">
+Call to `getValue` on foreign value `minutes` (degree 1)
+</violation>
+<violation beginline="204" endline="204" begincolumn="60" endcolumn="76" rule="LawOfDemeter" ruleset="Design" package="com.swapience.boundary" class="TutorDashboardUI" method="publishListing" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.8.0/pmd_rules_java_design.html#lawofdemeter" priority="3">
+Call to `getValue` on foreign value `price` (degree 1)
+</violation>
+</file>
+<file name="src/main/java/com/swapience/boundary/UiSupport.java">
+<violation beginline="21" endline="21" begincolumn="44" endcolumn="49" rule="AvoidFieldNameMatchingMethodName" ruleset="Error Prone" package="com.swapience.boundary" class="UiSupport" variable="STAMP" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.8.0/pmd_rules_java_errorprone.html#avoidfieldnamematchingmethodname" priority="3">
+Field STAMP has the same name as a method
+</violation>
+<violation beginline="89" endline="89" begincolumn="51" endcolumn="73" rule="UseVarargs" ruleset="Best Practices" package="com.swapience.boundary" class="UiSupport" method="readOnlyModel" variable="columns" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.8.0/pmd_rules_java_bestpractices.html#usevarargs" priority="4">
+Consider using varargs for methods or constructors which take an array the last parameter.
+</violation>
+</file>
+<file name="src/main/java/com/swapience/control/AuthController.java">
+<violation beginline="73" endline="73" begincolumn="13" endcolumn="38" rule="LawOfDemeter" ruleset="Design" package="com.swapience.control" class="AuthController" method="register" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.8.0/pmd_rules_java_design.html#lawofdemeter" priority="3">
+Access to field `length` on foreign value `data.getPassword()` (degree 1)
+</violation>
+<violation beginline="111" endline="111" begincolumn="9" endcolumn="68" rule="GuardLogStatement" ruleset="Best Practices" package="com.swapience.control" class="AuthController" method="authenticate" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.8.0/pmd_rules_java_bestpractices.html#guardlogstatement" priority="2">
+Logger calls should be surrounded by log level guards.
+</violation>
+<violation beginline="129" endline="129" begincolumn="9" endcolumn="77" rule="GuardLogStatement" ruleset="Best Practices" package="com.swapience.control" class="AuthController" method="verifyStudentEmail" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.8.0/pmd_rules_java_bestpractices.html#guardlogstatement" priority="2">
+Logger calls should be surrounded by log level guards.
+</violation>
+<violation beginline="139" endline="139" begincolumn="13" endcolumn="73" rule="GuardLogStatement" ruleset="Best Practices" package="com.swapience.control" class="AuthController" method="logout" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.8.0/pmd_rules_java_bestpractices.html#guardlogstatement" priority="2">
+Logger calls should be surrounded by log level guards.
+</violation>
+<violation beginline="141" endline="141" begincolumn="20" endcolumn="24" rule="NullAssignment" ruleset="Error Prone" package="com.swapience.control" class="AuthController" method="logout" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.8.0/pmd_rules_java_errorprone.html#nullassignment" priority="3">
+Assigning an Object to null is a code smell.  Consider refactoring.
+</violation>
+</file>
+<file name="src/main/java/com/swapience/control/AutoConfirmWorker.java">
+<violation beginline="81" endline="81" begincolumn="32" endcolumn="34" rule="AvoidLiteralsInIfCondition" ruleset="Error Prone" package="com.swapience.control" class="AutoConfirmWorker" method="AutoConfirmWorker" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.8.0/pmd_rules_java_errorprone.html#avoidliteralsinifcondition" priority="3">
+Avoid using literals in if statements
+</violation>
+<violation beginline="161" endline="161" begincolumn="24" endcolumn="40" rule="AvoidCatchingGenericException" ruleset="Design" package="com.swapience.control" class="AutoConfirmWorker" method="runOnceQuietly" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.8.0/pmd_rules_java_design.html#avoidcatchinggenericexception" priority="3">
+Avoid catching generic exceptions such as NullPointerException, RuntimeException, Exception in try-catch block
+</violation>
+<violation beginline="172" endline="172" begincolumn="24" endcolumn="40" rule="AvoidCatchingGenericException" ruleset="Design" package="com.swapience.control" class="AutoConfirmWorker" method="autosave" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.8.0/pmd_rules_java_design.html#avoidcatchinggenericexception" priority="3">
+Avoid catching generic exceptions such as NullPointerException, RuntimeException, Exception in try-catch block
+</violation>
+<violation beginline="184" endline="185" begincolumn="13" endcolumn="64" rule="GuardLogStatement" ruleset="Best Practices" package="com.swapience.control" class="AutoConfirmWorker" method="attempt" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.8.0/pmd_rules_java_bestpractices.html#guardlogstatement" priority="2">
+Logger calls should be surrounded by log level guards.
+</violation>
+</file>
+<file name="src/main/java/com/swapience/control/BookingController.java">
+<violation beginline="36" endline="36" begincolumn="8" endcolumn="13" rule="GodClass" ruleset="Design" package="com.swapience.control" class="BookingController" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.8.0/pmd_rules_java_design.html#godclass" priority="3">
+Possible God Class (WMC=49, ATFD=41, TCC=29.412%)
+</violation>
+<violation beginline="36" endline="378" begincolumn="51" endcolumn="2" rule="TooManyMethods" ruleset="Design" package="com.swapience.control" class="BookingController" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.8.0/pmd_rules_java_design.html#toomanymethods" priority="3">
+This class has too many methods, consider refactoring it.
+</violation>
+<violation beginline="109" endline="109" begincolumn="20" endcolumn="33" rule="CyclomaticComplexity" ruleset="Design" package="com.swapience.control" class="BookingController" method="createBooking" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.8.0/pmd_rules_java_design.html#cyclomaticcomplexity" priority="3">
+The method 'createBooking(SessionListing, Student, LocalDateTime, String)' has a cyclomatic complexity of 17.
+</violation>
+<violation beginline="109" endline="109" begincolumn="20" endcolumn="33" rule="NPathComplexity" ruleset="Design" package="com.swapience.control" class="BookingController" method="createBooking" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.8.0/pmd_rules_java_design.html#npathcomplexity" priority="3">
+The method 'createBooking(SessionListing, Student, LocalDateTime, String)' has an NPath complexity of 384, current threshold is 200
+</violation>
+<violation beginline="159" endline="160" begincolumn="9" endcolumn="70" rule="GuardLogStatement" ruleset="Best Practices" package="com.swapience.control" class="BookingController" method="createBooking" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.8.0/pmd_rules_java_bestpractices.html#guardlogstatement" priority="2">
+Logger calls should be surrounded by log level guards.
+</violation>
+<violation beginline="198" endline="198" begincolumn="38" endcolumn="47" rule="AvoidDuplicateLiterals" ruleset="Error Prone" package="com.swapience.control" class="BookingController" method="completeSession" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.8.0/pmd_rules_java_errorprone.html#avoidduplicateliterals" priority="3">
+The String literal "Booking" appears 6 times in this file; the first occurrence is on line 198
+</violation>
+<violation beginline="201" endline="201" begincolumn="9" endcolumn="93" rule="GuardLogStatement" ruleset="Best Practices" package="com.swapience.control" class="BookingController" method="completeSession" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.8.0/pmd_rules_java_bestpractices.html#guardlogstatement" priority="2">
+Logger calls should be surrounded by log level guards.
+</violation>
+<violation beginline="274" endline="275" begincolumn="9" endcolumn="68" rule="GuardLogStatement" ruleset="Best Practices" package="com.swapience.control" class="BookingController" method="cancelBooking" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.8.0/pmd_rules_java_bestpractices.html#guardlogstatement" priority="2">
+Logger calls should be surrounded by log level guards.
+</violation>
+<violation beginline="298" endline="299" begincolumn="9" endcolumn="57" rule="GuardLogStatement" ruleset="Best Practices" package="com.swapience.control" class="BookingController" method="raiseDispute" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.8.0/pmd_rules_java_bestpractices.html#guardlogstatement" priority="2">
+Logger calls should be surrounded by log level guards.
+</violation>
+</file>
+<file name="src/main/java/com/swapience/control/NotificationService.java">
+<violation beginline="54" endline="54" begincolumn="9" endcolumn="79" rule="GuardLogStatement" ruleset="Best Practices" package="com.swapience.control" class="NotificationService" method="send" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.8.0/pmd_rules_java_bestpractices.html#guardlogstatement" priority="2">
+Logger calls should be surrounded by log level guards.
+</violation>
+</file>
+<file name="src/main/java/com/swapience/control/PaymentController.java">
+<violation beginline="86" endline="86" begincolumn="20" endcolumn="31" rule="CyclomaticComplexity" ruleset="Design" package="com.swapience.control" class="PaymentController" method="holdPayment" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.8.0/pmd_rules_java_design.html#cyclomaticcomplexity" priority="3">
+The method 'holdPayment(Booking)' has a cyclomatic complexity of 11.
+</violation>
+<violation beginline="106" endline="106" begincolumn="26" endcolumn="30" rule="AvoidLiteralsInIfCondition" ruleset="Error Prone" package="com.swapience.control" class="PaymentController" method="holdPayment" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.8.0/pmd_rules_java_errorprone.html#avoidliteralsinifcondition" priority="3">
+Avoid using literals in if statements
+</violation>
+<violation beginline="127" endline="128" begincolumn="13" endcolumn="75" rule="GuardLogStatement" ruleset="Best Practices" package="com.swapience.control" class="PaymentController" method="holdPayment" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.8.0/pmd_rules_java_bestpractices.html#guardlogstatement" priority="2">
+Logger calls should be surrounded by log level guards.
+</violation>
+<violation beginline="165" endline="165" begincolumn="25" endcolumn="29" rule="AvoidLiteralsInIfCondition" ruleset="Error Prone" package="com.swapience.control" class="PaymentController" method="releaseToTutor" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.8.0/pmd_rules_java_errorprone.html#avoidliteralsinifcondition" priority="3">
+Avoid using literals in if statements
+</violation>
+<violation beginline="176" endline="178" begincolumn="13" endcolumn="66" rule="GuardLogStatement" ruleset="Best Practices" package="com.swapience.control" class="PaymentController" method="releaseToTutor" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.8.0/pmd_rules_java_bestpractices.html#guardlogstatement" priority="2">
+Logger calls should be surrounded by log level guards.
+</violation>
+<violation beginline="214" endline="214" begincolumn="26" endcolumn="30" rule="AvoidLiteralsInIfCondition" ruleset="Error Prone" package="com.swapience.control" class="PaymentController" method="processRefund" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.8.0/pmd_rules_java_errorprone.html#avoidliteralsinifcondition" priority="3">
+Avoid using literals in if statements
+</violation>
+<violation beginline="231" endline="232" begincolumn="13" endcolumn="75" rule="GuardLogStatement" ruleset="Best Practices" package="com.swapience.control" class="PaymentController" method="processRefund" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.8.0/pmd_rules_java_bestpractices.html#guardlogstatement" priority="2">
+Logger calls should be surrounded by log level guards.
+</violation>
+<violation beginline="260" endline="261" begincolumn="9" endcolumn="73" rule="GuardLogStatement" ruleset="Best Practices" package="com.swapience.control" class="PaymentController" method="topUp" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.8.0/pmd_rules_java_bestpractices.html#guardlogstatement" priority="2">
+Logger calls should be surrounded by log level guards.
+</violation>
+</file>
+<file name="src/main/java/com/swapience/control/ProfileController.java">
+<violation beginline="65" endline="65" begincolumn="9" endcolumn="75" rule="GuardLogStatement" ruleset="Best Practices" package="com.swapience.control" class="ProfileController" method="createTutorProfile" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.8.0/pmd_rules_java_bestpractices.html#guardlogstatement" priority="2">
+Logger calls should be surrounded by log level guards.
+</violation>
+<violation beginline="105" endline="105" begincolumn="9" endcolumn="69" rule="GuardLogStatement" ruleset="Best Practices" package="com.swapience.control" class="ProfileController" method="publishListing" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.8.0/pmd_rules_java_bestpractices.html#guardlogstatement" priority="2">
+Logger calls should be surrounded by log level guards.
+</violation>
+</file>
+<file name="src/main/java/com/swapience/control/ReviewController.java">
+<violation beginline="86" endline="87" begincolumn="9" endcolumn="64" rule="GuardLogStatement" ruleset="Best Practices" package="com.swapience.control" class="ReviewController" method="postReview" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.8.0/pmd_rules_java_bestpractices.html#guardlogstatement" priority="2">
+Logger calls should be surrounded by log level guards.
+</violation>
+<violation beginline="104" endline="105" begincolumn="9" endcolumn="86" rule="GuardLogStatement" ruleset="Best Practices" package="com.swapience.control" class="ReviewController" method="updateTutorRating" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.8.0/pmd_rules_java_bestpractices.html#guardlogstatement" priority="2">
+Logger calls should be surrounded by log level guards.
+</violation>
+</file>
+<file name="src/main/java/com/swapience/entity/Booking.java">
+<violation beginline="95" endline="95" begincolumn="23" endcolumn="44" rule="LawOfDemeter" ruleset="Design" package="com.swapience.entity" class="Booking" method="Booking" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.8.0/pmd_rules_java_design.html#lawofdemeter" priority="3">
+Access to field `PENDING` on foreign value `BookingStatus` (degree 1)
+</violation>
+<violation beginline="109" endline="109" begincolumn="23" endcolumn="44" rule="LawOfDemeter" ruleset="Design" package="com.swapience.entity" class="Booking" method="confirm" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.8.0/pmd_rules_java_design.html#lawofdemeter" priority="3">
+Access to field `PENDING` on foreign value `BookingStatus` (degree 1)
+</violation>
+<violation beginline="112" endline="112" begincolumn="18" endcolumn="41" rule="LawOfDemeter" ruleset="Design" package="com.swapience.entity" class="Booking" method="confirm" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.8.0/pmd_rules_java_design.html#lawofdemeter" priority="3">
+Access to field `CONFIRMED` on foreign value `BookingStatus` (degree 1)
+</violation>
+<violation beginline="125" endline="125" begincolumn="23" endcolumn="46" rule="LawOfDemeter" ruleset="Design" package="com.swapience.entity" class="Booking" method="cancel" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.8.0/pmd_rules_java_design.html#lawofdemeter" priority="3">
+Access to field `COMPLETED` on foreign value `BookingStatus` (degree 1)
+</violation>
+<violation beginline="125" endline="125" begincolumn="60" endcolumn="83" rule="LawOfDemeter" ruleset="Design" package="com.swapience.entity" class="Booking" method="cancel" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.8.0/pmd_rules_java_design.html#lawofdemeter" priority="3">
+Access to field `CANCELLED` on foreign value `BookingStatus` (degree 1)
+</violation>
+<violation beginline="126" endline="126" begincolumn="30" endcolumn="52" rule="LawOfDemeter" ruleset="Design" package="com.swapience.entity" class="Booking" method="cancel" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.8.0/pmd_rules_java_design.html#lawofdemeter" priority="3">
+Access to field `REFUNDED` on foreign value `BookingStatus` (degree 1)
+</violation>
+<violation beginline="130" endline="130" begincolumn="18" endcolumn="41" rule="LawOfDemeter" ruleset="Design" package="com.swapience.entity" class="Booking" method="cancel" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.8.0/pmd_rules_java_design.html#lawofdemeter" priority="3">
+Access to field `CANCELLED` on foreign value `BookingStatus` (degree 1)
+</violation>
+<violation beginline="140" endline="140" begincolumn="23" endcolumn="48" rule="LawOfDemeter" ruleset="Design" package="com.swapience.entity" class="Booking" method="markCompleted" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.8.0/pmd_rules_java_design.html#lawofdemeter" priority="3">
+Access to field `IN_PROGRESS` on foreign value `BookingStatus` (degree 1)
+</violation>
+<violation beginline="140" endline="140" begincolumn="62" endcolumn="85" rule="LawOfDemeter" ruleset="Design" package="com.swapience.entity" class="Booking" method="markCompleted" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.8.0/pmd_rules_java_design.html#lawofdemeter" priority="3">
+Access to field `CONFIRMED` on foreign value `BookingStatus` (degree 1)
+</violation>
+<violation beginline="143" endline="143" begincolumn="18" endcolumn="53" rule="LawOfDemeter" ruleset="Design" package="com.swapience.entity" class="Booking" method="markCompleted" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.8.0/pmd_rules_java_design.html#lawofdemeter" priority="3">
+Access to field `AWAITING_CONFIRMATION` on foreign value `BookingStatus` (degree 1)
+</violation>
+<violation beginline="175" endline="175" begincolumn="26" endcolumn="49" rule="LawOfDemeter" ruleset="Design" package="com.swapience.entity" class="Booking" method="isOpen" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.8.0/pmd_rules_java_design.html#lawofdemeter" priority="3">
+Access to field `CANCELLED` on foreign value `BookingStatus` (degree 1)
+</violation>
+<violation beginline="176" endline="176" begincolumn="30" endcolumn="53" rule="LawOfDemeter" ruleset="Design" package="com.swapience.entity" class="Booking" method="isOpen" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.8.0/pmd_rules_java_design.html#lawofdemeter" priority="3">
+Access to field `COMPLETED` on foreign value `BookingStatus` (degree 1)
+</violation>
+<violation beginline="177" endline="177" begincolumn="30" endcolumn="52" rule="LawOfDemeter" ruleset="Design" package="com.swapience.entity" class="Booking" method="isOpen" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.8.0/pmd_rules_java_design.html#lawofdemeter" priority="3">
+Access to field `REFUNDED` on foreign value `BookingStatus` (degree 1)
+</violation>
+<violation beginline="365" endline="367" begincolumn="9" endcolumn="10" rule="SimplifyBooleanReturns" ruleset="Design" package="com.swapience.entity" class="Booking" method="equals" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.8.0/pmd_rules_java_design.html#simplifybooleanreturns" priority="3">
+This if statement can be replaced by `return !{condition} &amp;&amp; {elseBranch};`
+</violation>
+</file>
+<file name="src/main/java/com/swapience/entity/Notification.java">
+<violation beginline="25" endline="25" begincolumn="21" endcolumn="27" rule="AvoidFieldNameMatchingMethodName" ruleset="Error Prone" package="com.swapience.entity" class="Notification" variable="isRead" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.8.0/pmd_rules_java_errorprone.html#avoidfieldnamematchingmethodname" priority="3">
+Field isRead has the same name as a method
+</violation>
+<violation beginline="114" endline="116" begincolumn="9" endcolumn="10" rule="SimplifyBooleanReturns" ruleset="Design" package="com.swapience.entity" class="Notification" method="equals" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.8.0/pmd_rules_java_design.html#simplifybooleanreturns" priority="3">
+This if statement can be replaced by `return !{condition} &amp;&amp; {elseBranch};`
+</violation>
+</file>
+<file name="src/main/java/com/swapience/entity/Payment.java">
+<violation beginline="71" endline="71" begincolumn="22" endcolumn="26" rule="AvoidLiteralsInIfCondition" ruleset="Error Prone" package="com.swapience.entity" class="Payment" method="Payment" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.8.0/pmd_rules_java_errorprone.html#avoidliteralsinifcondition" priority="3">
+Avoid using literals in if statements
+</violation>
+<violation beginline="231" endline="233" begincolumn="9" endcolumn="10" rule="SimplifyBooleanReturns" ruleset="Design" package="com.swapience.entity" class="Payment" method="equals" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.8.0/pmd_rules_java_design.html#simplifybooleanreturns" priority="3">
+This if statement can be replaced by `return !{condition} &amp;&amp; {elseBranch};`
+</violation>
+</file>
+<file name="src/main/java/com/swapience/entity/ProfileData.java">
+<violation beginline="13" endline="13" begincolumn="8" endcolumn="13" rule="DataClass" ruleset="Design" package="com.swapience.entity" class="ProfileData" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.8.0/pmd_rules_java_design.html#dataclass" priority="3">
+The class 'ProfileData' is suspected to be a Data Class (WOC=0.000%, NOPA=0, NOAM=5, WMC=8)
+</violation>
+</file>
+<file name="src/main/java/com/swapience/entity/Review.java">
+<violation beginline="154" endline="156" begincolumn="9" endcolumn="10" rule="SimplifyBooleanReturns" ruleset="Design" package="com.swapience.entity" class="Review" method="equals" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.8.0/pmd_rules_java_design.html#simplifybooleanreturns" priority="3">
+This if statement can be replaced by `return !{condition} &amp;&amp; {elseBranch};`
+</violation>
+</file>
+<file name="src/main/java/com/swapience/entity/SessionListing.java">
+<violation beginline="45" endline="45" begincolumn="21" endcolumn="29" rule="AvoidFieldNameMatchingMethodName" ruleset="Error Prone" package="com.swapience.entity" class="SessionListing" variable="isActive" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.8.0/pmd_rules_java_errorprone.html#avoidfieldnamematchingmethodname" priority="3">
+Field isActive has the same name as a method
+</violation>
+<violation beginline="91" endline="91" begincolumn="18" endcolumn="22" rule="AvoidLiteralsInIfCondition" ruleset="Error Prone" package="com.swapience.entity" class="SessionListing" method="updatePrice" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.8.0/pmd_rules_java_errorprone.html#avoidliteralsinifcondition" priority="3">
+Avoid using literals in if statements
+</violation>
+<violation beginline="253" endline="255" begincolumn="9" endcolumn="10" rule="SimplifyBooleanReturns" ruleset="Design" package="com.swapience.entity" class="SessionListing" method="equals" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.8.0/pmd_rules_java_design.html#simplifybooleanreturns" priority="3">
+This if statement can be replaced by `return !{condition} &amp;&amp; {elseBranch};`
+</violation>
+</file>
+<file name="src/main/java/com/swapience/entity/Skill.java">
+<violation beginline="85" endline="87" begincolumn="9" endcolumn="10" rule="SimplifyBooleanReturns" ruleset="Design" package="com.swapience.entity" class="Skill" method="equals" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.8.0/pmd_rules_java_design.html#simplifybooleanreturns" priority="3">
+This if statement can be replaced by `return !{condition} &amp;&amp; {elseBranch};`
+</violation>
+</file>
+<file name="src/main/java/com/swapience/entity/Student.java">
+<violation beginline="16" endline="16" begincolumn="8" endcolumn="13" rule="DataClass" ruleset="Design" package="com.swapience.entity" class="Student" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.8.0/pmd_rules_java_design.html#dataclass" priority="3">
+The class 'Student' is suspected to be a Data Class (WOC=27.273%, NOPA=1, NOAM=8, WMC=15)
+</violation>
+</file>
+<file name="src/main/java/com/swapience/entity/SwapOffer.java">
+<violation beginline="135" endline="137" begincolumn="9" endcolumn="10" rule="SimplifyBooleanReturns" ruleset="Design" package="com.swapience.entity" class="SwapOffer" method="equals" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.8.0/pmd_rules_java_design.html#simplifybooleanreturns" priority="3">
+This if statement can be replaced by `return !{condition} &amp;&amp; {elseBranch};`
+</violation>
+</file>
+<file name="src/main/java/com/swapience/entity/TutorProfile.java">
+<violation beginline="109" endline="111" begincolumn="9" endcolumn="10" rule="SimplifyBooleanReturns" ruleset="Design" package="com.swapience.entity" class="TutorProfile" method="addSkill" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.8.0/pmd_rules_java_design.html#simplifybooleanreturns" priority="3">
+This if statement can be replaced by `return !{condition} &amp;&amp; {elseBranch};`
+</violation>
+<violation beginline="123" endline="125" begincolumn="9" endcolumn="10" rule="SimplifyBooleanReturns" ruleset="Design" package="com.swapience.entity" class="TutorProfile" method="createListing" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.8.0/pmd_rules_java_design.html#simplifybooleanreturns" priority="3">
+This if statement can be replaced by `return !{condition} &amp;&amp; {elseBranch};`
+</violation>
+<violation beginline="333" endline="335" begincolumn="9" endcolumn="10" rule="SimplifyBooleanReturns" ruleset="Design" package="com.swapience.entity" class="TutorProfile" method="equals" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.8.0/pmd_rules_java_design.html#simplifybooleanreturns" priority="3">
+This if statement can be replaced by `return !{condition} &amp;&amp; {elseBranch};`
+</violation>
+</file>
+<file name="src/main/java/com/swapience/entity/User.java">
+<violation beginline="41" endline="41" begincolumn="21" endcolumn="31" rule="AvoidFieldNameMatchingMethodName" ruleset="Error Prone" package="com.swapience.entity" class="User" variable="isVerified" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.8.0/pmd_rules_java_errorprone.html#avoidfieldnamematchingmethodname" priority="3">
+Field isVerified has the same name as a method
+</violation>
+<violation beginline="113" endline="113" begincolumn="13" endcolumn="38" rule="LawOfDemeter" ruleset="Design" package="com.swapience.entity" class="User" method="updateProfile" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.8.0/pmd_rules_java_design.html#lawofdemeter" priority="3">
+Access to field `length` on foreign value `data.getPassword()` (degree 1)
+</violation>
+<violation beginline="233" endline="235" begincolumn="9" endcolumn="10" rule="SimplifyBooleanReturns" ruleset="Design" package="com.swapience.entity" class="User" method="equals" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.8.0/pmd_rules_java_design.html#simplifybooleanreturns" priority="3">
+This if statement can be replaced by `return !{condition} &amp;&amp; {elseBranch};`
+</violation>
+</file>
+<file name="src/main/java/com/swapience/entity/Wallet.java">
+<violation beginline="67" endline="67" begincolumn="23" endcolumn="27" rule="AvoidLiteralsInIfCondition" ruleset="Error Prone" package="com.swapience.entity" class="Wallet" method="credit" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.8.0/pmd_rules_java_errorprone.html#avoidliteralsinifcondition" priority="3">
+Avoid using literals in if statements
+</violation>
+<violation beginline="171" endline="173" begincolumn="9" endcolumn="10" rule="SimplifyBooleanReturns" ruleset="Design" package="com.swapience.entity" class="Wallet" method="equals" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.8.0/pmd_rules_java_design.html#simplifybooleanreturns" priority="3">
+This if statement can be replaced by `return !{condition} &amp;&amp; {elseBranch};`
+</violation>
+</file>
+<file name="src/main/java/com/swapience/pattern/adapter/DemoPaymentGateway.java">
+<violation beginline="37" endline="37" begincolumn="23" endcolumn="27" rule="AvoidLiteralsInIfCondition" ruleset="Error Prone" package="com.swapience.pattern.adapter" class="DemoPaymentGateway" method="capture" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.8.0/pmd_rules_java_errorprone.html#avoidliteralsinifcondition" priority="3">
+Avoid using literals in if statements
+</violation>
+<violation beginline="41" endline="42" begincolumn="9" endcolumn="67" rule="GuardLogStatement" ruleset="Best Practices" package="com.swapience.pattern.adapter" class="DemoPaymentGateway" method="capture" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.8.0/pmd_rules_java_bestpractices.html#guardlogstatement" priority="2">
+Logger calls should be surrounded by log level guards.
+</violation>
+<violation beginline="48" endline="48" begincolumn="23" endcolumn="27" rule="AvoidLiteralsInIfCondition" ruleset="Error Prone" package="com.swapience.pattern.adapter" class="DemoPaymentGateway" method="refund" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.8.0/pmd_rules_java_errorprone.html#avoidliteralsinifcondition" priority="3">
+Avoid using literals in if statements
+</violation>
+<violation beginline="52" endline="53" begincolumn="9" endcolumn="71" rule="GuardLogStatement" ruleset="Best Practices" package="com.swapience.pattern.adapter" class="DemoPaymentGateway" method="refund" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.8.0/pmd_rules_java_bestpractices.html#guardlogstatement" priority="2">
+Logger calls should be surrounded by log level guards.
+</violation>
+</file>
+<file name="src/main/java/com/swapience/pattern/adapter/JazzCashGateway.java">
+<violation beginline="44" endline="44" begincolumn="20" endcolumn="66" rule="LawOfDemeter" ruleset="Design" package="com.swapience.pattern.adapter" class="JazzCashGateway" method="isLive" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.8.0/pmd_rules_java_design.html#lawofdemeter" priority="3">
+Access to field `STATUS_MERCHANT_NOT_ACTIVE` on foreign value `JazzCashMerchantApi` (degree 1)
+</violation>
+<violation beginline="50" endline="50" begincolumn="23" endcolumn="27" rule="AvoidLiteralsInIfCondition" ruleset="Error Prone" package="com.swapience.pattern.adapter" class="JazzCashGateway" method="capture" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.8.0/pmd_rules_java_errorprone.html#avoidliteralsinifcondition" priority="3">
+Avoid using literals in if statements
+</violation>
+<violation beginline="60" endline="60" begincolumn="23" endcolumn="27" rule="AvoidLiteralsInIfCondition" ruleset="Error Prone" package="com.swapience.pattern.adapter" class="JazzCashGateway" method="refund" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.8.0/pmd_rules_java_errorprone.html#avoidliteralsinifcondition" priority="3">
+Avoid using literals in if statements
+</violation>
+</file>
+<file name="src/main/java/com/swapience/pattern/facade/SwapienceFacade.java">
+<violation beginline="37" endline="241" begincolumn="30" endcolumn="2" rule="TooManyMethods" ruleset="Design" package="com.swapience.pattern.facade" class="SwapienceFacade" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.8.0/pmd_rules_java_design.html#toomanymethods" priority="3">
+This class has too many methods, consider refactoring it.
+</violation>
+<violation beginline="46" endline="46" begincolumn="29" endcolumn="34" rule="AvoidFieldNameMatchingMethodName" ruleset="Error Prone" package="com.swapience.pattern.facade" class="SwapienceFacade" variable="store" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.8.0/pmd_rules_java_errorprone.html#avoidfieldnamematchingmethodname" priority="3">
+Field store has the same name as a method
+</violation>
+<violation beginline="49" endline="49" begincolumn="39" endcolumn="52" rule="AvoidFieldNameMatchingMethodName" ruleset="Error Prone" package="com.swapience.pattern.facade" class="SwapienceFacade" variable="notifications" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.8.0/pmd_rules_java_errorprone.html#avoidfieldnamematchingmethodname" priority="3">
+Field notifications has the same name as a method
+</violation>
+<violation beginline="52" endline="52" begincolumn="34" endcolumn="38" rule="AvoidFieldNameMatchingMethodName" ruleset="Error Prone" package="com.swapience.pattern.facade" class="SwapienceFacade" variable="auth" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.8.0/pmd_rules_java_errorprone.html#avoidfieldnamematchingmethodname" priority="3">
+Field auth has the same name as a method
+</violation>
+<violation beginline="55" endline="55" begincolumn="37" endcolumn="45" rule="AvoidFieldNameMatchingMethodName" ruleset="Error Prone" package="com.swapience.pattern.facade" class="SwapienceFacade" variable="profiles" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.8.0/pmd_rules_java_errorprone.html#avoidfieldnamematchingmethodname" priority="3">
+Field profiles has the same name as a method
+</violation>
+<violation beginline="58" endline="58" begincolumn="36" endcolumn="42" rule="AvoidFieldNameMatchingMethodName" ruleset="Error Prone" package="com.swapience.pattern.facade" class="SwapienceFacade" variable="search" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.8.0/pmd_rules_java_errorprone.html#avoidfieldnamematchingmethodname" priority="3">
+Field search has the same name as a method
+</violation>
+<violation beginline="61" endline="61" begincolumn="37" endcolumn="45" rule="AvoidFieldNameMatchingMethodName" ruleset="Error Prone" package="com.swapience.pattern.facade" class="SwapienceFacade" variable="payments" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.8.0/pmd_rules_java_errorprone.html#avoidfieldnamematchingmethodname" priority="3">
+Field payments has the same name as a method
+</violation>
+<violation beginline="64" endline="64" begincolumn="37" endcolumn="45" rule="AvoidFieldNameMatchingMethodName" ruleset="Error Prone" package="com.swapience.pattern.facade" class="SwapienceFacade" variable="bookings" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.8.0/pmd_rules_java_errorprone.html#avoidfieldnamematchingmethodname" priority="3">
+Field bookings has the same name as a method
+</violation>
+<violation beginline="67" endline="67" begincolumn="36" endcolumn="43" rule="AvoidFieldNameMatchingMethodName" ruleset="Error Prone" package="com.swapience.pattern.facade" class="SwapienceFacade" variable="reviews" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.8.0/pmd_rules_java_errorprone.html#avoidfieldnamematchingmethodname" priority="3">
+Field reviews has the same name as a method
+</violation>
+<violation beginline="70" endline="70" begincolumn="37" endcolumn="43" rule="AvoidFieldNameMatchingMethodName" ruleset="Error Prone" package="com.swapience.pattern.facade" class="SwapienceFacade" variable="worker" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.8.0/pmd_rules_java_errorprone.html#avoidfieldnamematchingmethodname" priority="3">
+Field worker has the same name as a method
+</violation>
+</file>
+<file name="src/main/java/com/swapience/pattern/observer/Observable.java">
+<violation beginline="21" endline="21" begincolumn="17" endcolumn="22" rule="AbstractClassWithoutAbstractMethod" ruleset="Best Practices" package="com.swapience.pattern.observer" class="Observable" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.8.0/pmd_rules_java_bestpractices.html#abstractclasswithoutabstractmethod" priority="3">
+This abstract class does not have any abstract methods
+</violation>
+<violation beginline="69" endline="69" begincolumn="28" endcolumn="44" rule="AvoidCatchingGenericException" ruleset="Design" package="com.swapience.pattern.observer" class="Observable" method="fireEvent" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.8.0/pmd_rules_java_design.html#avoidcatchinggenericexception" priority="3">
+Avoid catching generic exceptions such as NullPointerException, RuntimeException, Exception in try-catch block
+</violation>
+<violation beginline="72" endline="72" begincolumn="17" endcolumn="94" rule="GuardLogStatement" ruleset="Best Practices" package="com.swapience.pattern.observer" class="Observable" method="fireEvent" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.8.0/pmd_rules_java_bestpractices.html#guardlogstatement" priority="2">
+Logger calls should be surrounded by log level guards.
+</violation>
+</file>
+<file name="src/main/java/com/swapience/pattern/singleton/AppConfig.java">
+<violation beginline="22" endline="22" begincolumn="14" endcolumn="19" rule="DataClass" ruleset="Design" package="com.swapience.pattern.singleton" class="AppConfig" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.8.0/pmd_rules_java_design.html#dataclass" priority="3">
+The class 'AppConfig' is suspected to be a Data Class (WOC=14.286%, NOPA=0, NOAM=6, WMC=13)
+</violation>
+<violation beginline="50" endline="50" begincolumn="31" endcolumn="63" rule="UseProperClassLoader" ruleset="Error Prone" package="com.swapience.pattern.singleton" class="AppConfig" method="AppConfig" variable="in" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.8.0/pmd_rules_java_errorprone.html#useproperclassloader" priority="3">
+In J2EE, getClassLoader() might not work as expected.  Use Thread.currentThread().getContextClassLoader() instead.
+</violation>
+</file>
+<file name="src/main/java/com/swapience/pattern/state/BookingState.java">
+<violation beginline="20" endline="159" begincolumn="36" endcolumn="2" rule="TooManyMethods" ruleset="Design" package="com.swapience.pattern.state" class="BookingState" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.8.0/pmd_rules_java_design.html#toomanymethods" priority="3">
+This class has too many methods, consider refactoring it.
+</violation>
+</file>
+<file name="src/main/java/com/swapience/pattern/state/ClosedState.java">
+<violation beginline="15" endline="15" begincolumn="33" endcolumn="39" rule="AvoidFieldNameMatchingMethodName" ruleset="Error Prone" package="com.swapience.pattern.state" class="ClosedState" variable="status" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.8.0/pmd_rules_java_errorprone.html#avoidfieldnamematchingmethodname" priority="3">
+Field status has the same name as a method
+</violation>
+</file>
+<file name="src/main/java/com/swapience/repository/CsvRepository.java">
+<violation beginline="28" endline="167" begincolumn="65" endcolumn="2" rule="TooManyMethods" ruleset="Design" package="com.swapience.repository" class="CsvRepository" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.8.0/pmd_rules_java_design.html#toomanymethods" priority="3">
+This class has too many methods, consider refactoring it.
+</violation>
+<violation beginline="128" endline="128" begincolumn="13" endcolumn="113" rule="GuardLogStatement" ruleset="Best Practices" package="com.swapience.repository" class="CsvRepository" method="load" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.8.0/pmd_rules_java_bestpractices.html#guardlogstatement" priority="2">
+Logger calls should be surrounded by log level guards.
+</violation>
+<violation beginline="140" endline="140" begincolumn="28" endcolumn="44" rule="AvoidCatchingGenericException" ruleset="Design" package="com.swapience.repository" class="CsvRepository" method="load" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.8.0/pmd_rules_java_design.html#avoidcatchinggenericexception" priority="3">
+Avoid catching generic exceptions such as NullPointerException, RuntimeException, Exception in try-catch block
+</violation>
+<violation beginline="143" endline="143" begincolumn="17" endcolumn="93" rule="GuardLogStatement" ruleset="Best Practices" package="com.swapience.repository" class="CsvRepository" method="load" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.8.0/pmd_rules_java_bestpractices.html#guardlogstatement" priority="2">
+Logger calls should be surrounded by log level guards.
+</violation>
+<violation beginline="146" endline="146" begincolumn="9" endcolumn="73" rule="GuardLogStatement" ruleset="Best Practices" package="com.swapience.repository" class="CsvRepository" method="load" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.8.0/pmd_rules_java_bestpractices.html#guardlogstatement" priority="2">
+Logger calls should be surrounded by log level guards.
+</violation>
+</file>
+<file name="src/main/java/com/swapience/repository/DataStore.java">
+<violation beginline="1" endline="395" begincolumn="1" endcolumn="3" rule="CouplingBetweenObjects" ruleset="Design" package="com.swapience.repository" class="DataStore" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.8.0/pmd_rules_java_design.html#couplingbetweenobjects" priority="3">
+A value of 21 may denote a high amount of coupling within the class (threshold: 20)
+</violation>
+<violation beginline="30" endline="30" begincolumn="8" endcolumn="13" rule="DataClass" ruleset="Design" package="com.swapience.repository" class="DataStore" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.8.0/pmd_rules_java_design.html#dataclass" priority="3">
+The class 'DataStore' is suspected to be a Data Class (WOC=21.739%, NOPA=0, NOAM=18, WMC=32)
+</violation>
+<violation beginline="30" endline="395" begincolumn="24" endcolumn="2" rule="TooManyMethods" ruleset="Design" package="com.swapience.repository" class="DataStore" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.8.0/pmd_rules_java_design.html#toomanymethods" priority="3">
+This class has too many methods, consider refactoring it.
+</violation>
+<violation beginline="36" endline="36" begincolumn="34" endcolumn="39" rule="AvoidFieldNameMatchingMethodName" ruleset="Error Prone" package="com.swapience.repository" class="DataStore" variable="users" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.8.0/pmd_rules_java_errorprone.html#avoidfieldnamematchingmethodname" priority="3">
+Field users has the same name as a method
+</violation>
+<violation beginline="39" endline="39" begincolumn="35" endcolumn="41" rule="AvoidFieldNameMatchingMethodName" ruleset="Error Prone" package="com.swapience.repository" class="DataStore" variable="skills" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.8.0/pmd_rules_java_errorprone.html#avoidfieldnamematchingmethodname" priority="3">
+Field skills has the same name as a method
+</violation>
+<violation beginline="42" endline="42" begincolumn="42" endcolumn="50" rule="AvoidFieldNameMatchingMethodName" ruleset="Error Prone" package="com.swapience.repository" class="DataStore" variable="profiles" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.8.0/pmd_rules_java_errorprone.html#avoidfieldnamematchingmethodname" priority="3">
+Field profiles has the same name as a method
+</violation>
+<violation beginline="45" endline="45" begincolumn="44" endcolumn="52" rule="AvoidFieldNameMatchingMethodName" ruleset="Error Prone" package="com.swapience.repository" class="DataStore" variable="listings" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.8.0/pmd_rules_java_errorprone.html#avoidfieldnamematchingmethodname" priority="3">
+Field listings has the same name as a method
+</violation>
+<violation beginline="48" endline="48" begincolumn="37" endcolumn="45" rule="AvoidFieldNameMatchingMethodName" ruleset="Error Prone" package="com.swapience.repository" class="DataStore" variable="bookings" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.8.0/pmd_rules_java_errorprone.html#avoidfieldnamematchingmethodname" priority="3">
+Field bookings has the same name as a method
+</violation>
+<violation beginline="51" endline="51" begincolumn="37" endcolumn="45" rule="AvoidFieldNameMatchingMethodName" ruleset="Error Prone" package="com.swapience.repository" class="DataStore" variable="payments" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.8.0/pmd_rules_java_errorprone.html#avoidfieldnamematchingmethodname" priority="3">
+Field payments has the same name as a method
+</violation>
+<violation beginline="54" endline="54" begincolumn="39" endcolumn="49" rule="AvoidFieldNameMatchingMethodName" ruleset="Error Prone" package="com.swapience.repository" class="DataStore" variable="swapOffers" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.8.0/pmd_rules_java_errorprone.html#avoidfieldnamematchingmethodname" priority="3">
+Field swapOffers has the same name as a method
+</violation>
+<violation beginline="57" endline="57" begincolumn="36" endcolumn="43" rule="AvoidFieldNameMatchingMethodName" ruleset="Error Prone" package="com.swapience.repository" class="DataStore" variable="reviews" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.8.0/pmd_rules_java_errorprone.html#avoidfieldnamematchingmethodname" priority="3">
+Field reviews has the same name as a method
+</violation>
+<violation beginline="60" endline="60" begincolumn="42" endcolumn="55" rule="AvoidFieldNameMatchingMethodName" ruleset="Error Prone" package="com.swapience.repository" class="DataStore" variable="notifications" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.8.0/pmd_rules_java_errorprone.html#avoidfieldnamematchingmethodname" priority="3">
+Field notifications has the same name as a method
+</violation>
+<violation beginline="63" endline="63" begincolumn="31" endcolumn="38" rule="AvoidFieldNameMatchingMethodName" ruleset="Error Prone" package="com.swapience.repository" class="DataStore" variable="userIds" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.8.0/pmd_rules_java_errorprone.html#avoidfieldnamematchingmethodname" priority="3">
+Field userIds has the same name as a method
+</violation>
+<violation beginline="66" endline="66" begincolumn="31" endcolumn="39" rule="AvoidFieldNameMatchingMethodName" ruleset="Error Prone" package="com.swapience.repository" class="DataStore" variable="skillIds" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.8.0/pmd_rules_java_errorprone.html#avoidfieldnamematchingmethodname" priority="3">
+Field skillIds has the same name as a method
+</violation>
+<violation beginline="69" endline="69" begincolumn="31" endcolumn="41" rule="AvoidFieldNameMatchingMethodName" ruleset="Error Prone" package="com.swapience.repository" class="DataStore" variable="listingIds" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.8.0/pmd_rules_java_errorprone.html#avoidfieldnamematchingmethodname" priority="3">
+Field listingIds has the same name as a method
+</violation>
+<violation beginline="72" endline="72" begincolumn="31" endcolumn="41" rule="AvoidFieldNameMatchingMethodName" ruleset="Error Prone" package="com.swapience.repository" class="DataStore" variable="bookingIds" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.8.0/pmd_rules_java_errorprone.html#avoidfieldnamematchingmethodname" priority="3">
+Field bookingIds has the same name as a method
+</violation>
+<violation beginline="75" endline="75" begincolumn="31" endcolumn="41" rule="AvoidFieldNameMatchingMethodName" ruleset="Error Prone" package="com.swapience.repository" class="DataStore" variable="paymentIds" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.8.0/pmd_rules_java_errorprone.html#avoidfieldnamematchingmethodname" priority="3">
+Field paymentIds has the same name as a method
+</violation>
+<violation beginline="78" endline="78" begincolumn="31" endcolumn="39" rule="AvoidFieldNameMatchingMethodName" ruleset="Error Prone" package="com.swapience.repository" class="DataStore" variable="offerIds" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.8.0/pmd_rules_java_errorprone.html#avoidfieldnamematchingmethodname" priority="3">
+Field offerIds has the same name as a method
+</violation>
+<violation beginline="81" endline="81" begincolumn="31" endcolumn="40" rule="AvoidFieldNameMatchingMethodName" ruleset="Error Prone" package="com.swapience.repository" class="DataStore" variable="reviewIds" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.8.0/pmd_rules_java_errorprone.html#avoidfieldnamematchingmethodname" priority="3">
+Field reviewIds has the same name as a method
+</violation>
+<violation beginline="84" endline="84" begincolumn="31" endcolumn="46" rule="AvoidFieldNameMatchingMethodName" ruleset="Error Prone" package="com.swapience.repository" class="DataStore" variable="notificationIds" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.8.0/pmd_rules_java_errorprone.html#avoidfieldnamematchingmethodname" priority="3">
+Field notificationIds has the same name as a method
+</violation>
+<violation beginline="87" endline="87" begincolumn="31" endcolumn="40" rule="AvoidFieldNameMatchingMethodName" ruleset="Error Prone" package="com.swapience.repository" class="DataStore" variable="walletIds" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.8.0/pmd_rules_java_errorprone.html#avoidfieldnamematchingmethodname" priority="3">
+Field walletIds has the same name as a method
+</violation>
+<violation beginline="142" endline="143" begincolumn="9" endcolumn="82" rule="GuardLogStatement" ruleset="Best Practices" package="com.swapience.repository" class="DataStore" method="loadAll" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.8.0/pmd_rules_java_bestpractices.html#guardlogstatement" priority="2">
+Logger calls should be surrounded by log level guards.
+</violation>
+<violation beginline="170" endline="170" begincolumn="23" endcolumn="43" rule="NPathComplexity" ruleset="Design" package="com.swapience.repository" class="DataStore" method="rebuildRelationships" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.8.0/pmd_rules_java_design.html#npathcomplexity" priority="3">
+The method 'rebuildRelationships()' has an NPath complexity of 576, current threshold is 200
+</violation>
+</file>
+<file name="src/main/java/com/swapience/repository/PaymentRepository.java">
+<violation beginline="12" endline="12" begincolumn="51" endcolumn="60" rule="AvoidFieldNameMatchingMethodName" ruleset="Error Prone" package="com.swapience.repository" class="PaymentRepository" variable="bookingOf" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.8.0/pmd_rules_java_errorprone.html#avoidfieldnamematchingmethodname" priority="3">
+Field bookingOf has the same name as a method
+</violation>
+</file>
+<file name="src/main/java/com/swapience/repository/SwapOfferRepository.java">
+<violation beginline="13" endline="13" begincolumn="41" endcolumn="50" rule="AvoidFieldNameMatchingMethodName" ruleset="Error Prone" package="com.swapience.repository" class="SwapOfferRepository" variable="bookingOf" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.8.0/pmd_rules_java_errorprone.html#avoidfieldnamematchingmethodname" priority="3">
+Field bookingOf has the same name as a method
+</violation>
+</file>
+<file name="src/main/java/com/swapience/util/PasswordHasher.java">
+<violation beginline="50" endline="50" begincolumn="31" endcolumn="52" rule="UseVarargs" ruleset="Best Practices" package="com.swapience.util" class="PasswordHasher" method="hash" variable="password" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.8.0/pmd_rules_java_bestpractices.html#usevarargs" priority="4">
+Consider using varargs for methods or constructors which take an array the last parameter.
+</violation>
+</file>
+<file name="src/main/java/com/swapience/util/Validation.java">
+<violation beginline="57" endline="57" begincolumn="23" endcolumn="27" rule="AvoidLiteralsInIfCondition" ruleset="Error Prone" package="com.swapience.util" class="Validation" method="requirePositive" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.8.0/pmd_rules_java_errorprone.html#avoidliteralsinifcondition" priority="3">
+Avoid using literals in if statements
+</violation>
+</file>
+<configerror rule="LoosePackageCoupling" msg="No packages or classes specified"/>
+</pmd>

@@ -61,7 +61,13 @@ public final class LoggingConfig {
         root.addHandler(console);
 
         try {
-            new java.io.File(LOG_DIR).mkdirs();
+            final java.io.File directory = new java.io.File(LOG_DIR);
+            if (!directory.isDirectory() && !directory.mkdirs()) {
+                root.log(Level.WARNING, "Could not create the {0} directory, logging to the"
+                        + " console only.", LOG_DIR);
+                configured = true;
+                return;
+            }
             final Handler file = new FileHandler(LOG_DIR + "/swapience.log", true);
             file.setLevel(Level.INFO);
             file.setFormatter(formatter);

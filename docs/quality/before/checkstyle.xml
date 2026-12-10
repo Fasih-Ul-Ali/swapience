@@ -1,0 +1,354 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<checkstyle version="10.21.0">
+<file name="/home/claude/swapience-v2/src/test/java/com/swapience/util/PasswordHasherTest.java">
+</file>
+<file name="/home/claude/swapience-v2/src/test/java/com/swapience/util/MoneyTest.java">
+</file>
+<file name="/home/claude/swapience-v2/src/test/java/com/swapience/util/CsvUtilTest.java">
+<error line="6" column="1" severity="warning" message="&apos;java.util.List&apos; should be separated from previous import group by one line." source="com.puppycrawl.tools.checkstyle.checks.imports.CustomImportOrderCheck"/>
+<error line="25" severity="warning" message="Line is longer than 100 characters (found 101)." source="com.puppycrawl.tools.checkstyle.checks.sizes.LineLengthCheck"/>
+</file>
+<file name="/home/claude/swapience-v2/src/test/java/com/swapience/util/ValidationTest.java">
+</file>
+<file name="/home/claude/swapience-v2/src/test/java/com/swapience/repository/PersistenceTest.java">
+</file>
+<file name="/home/claude/swapience-v2/src/test/java/com/swapience/TestFixture.java">
+</file>
+<file name="/home/claude/swapience-v2/src/test/java/com/swapience/Fixtures.java">
+</file>
+<file name="/home/claude/swapience-v2/src/test/java/com/swapience/pattern/SwapienceFacadeTest.java">
+</file>
+<file name="/home/claude/swapience-v2/src/test/java/com/swapience/pattern/RefundPolicyTest.java">
+</file>
+<file name="/home/claude/swapience-v2/src/test/java/com/swapience/pattern/ObserverTest.java">
+</file>
+<file name="/home/claude/swapience-v2/src/test/java/com/swapience/pattern/PaymentFactoryTest.java">
+</file>
+<file name="/home/claude/swapience-v2/src/test/java/com/swapience/pattern/PaymentGatewayTest.java">
+</file>
+<file name="/home/claude/swapience-v2/src/test/java/com/swapience/pattern/BookingStateTest.java">
+</file>
+<file name="/home/claude/swapience-v2/src/test/java/com/swapience/pattern/AppConfigTest.java">
+</file>
+<file name="/home/claude/swapience-v2/src/test/java/com/swapience/control/BookingControllerTest.java">
+</file>
+<file name="/home/claude/swapience-v2/src/test/java/com/swapience/control/PaymentControllerTest.java">
+</file>
+<file name="/home/claude/swapience-v2/src/test/java/com/swapience/control/ProfileControllerTest.java">
+</file>
+<file name="/home/claude/swapience-v2/src/test/java/com/swapience/control/NotificationServiceTest.java">
+</file>
+<file name="/home/claude/swapience-v2/src/test/java/com/swapience/control/SearchControllerTest.java">
+</file>
+<file name="/home/claude/swapience-v2/src/test/java/com/swapience/control/AuthControllerTest.java">
+<error line="69" severity="warning" message="Line is longer than 100 characters (found 103)." source="com.puppycrawl.tools.checkstyle.checks.sizes.LineLengthCheck"/>
+<error line="76" severity="warning" message="Line is longer than 100 characters (found 103)." source="com.puppycrawl.tools.checkstyle.checks.sizes.LineLengthCheck"/>
+</file>
+<file name="/home/claude/swapience-v2/src/test/java/com/swapience/control/AutoConfirmWorkerTest.java">
+</file>
+<file name="/home/claude/swapience-v2/src/test/java/com/swapience/control/ReviewControllerTest.java">
+</file>
+<file name="/home/claude/swapience-v2/src/test/java/com/swapience/entity/WalletTest.java">
+</file>
+<file name="/home/claude/swapience-v2/src/test/java/com/swapience/entity/UserTest.java">
+</file>
+<file name="/home/claude/swapience-v2/src/test/java/com/swapience/entity/PaymentTest.java">
+</file>
+<file name="/home/claude/swapience-v2/src/test/java/com/swapience/entity/SessionListingTest.java">
+</file>
+<file name="/home/claude/swapience-v2/src/test/java/com/swapience/entity/SwapOfferTest.java">
+</file>
+<file name="/home/claude/swapience-v2/src/test/java/com/swapience/entity/ReviewTest.java">
+</file>
+<file name="/home/claude/swapience-v2/src/test/java/com/swapience/entity/TutorProfileTest.java">
+</file>
+<file name="/home/claude/swapience-v2/src/test/java/com/swapience/entity/SmallEntityTest.java">
+</file>
+<file name="/home/claude/swapience-v2/src/test/java/com/swapience/entity/BookingTest.java">
+</file>
+<file name="/home/claude/swapience-v2/src/main/java/com/swapience/util/Validation.java">
+<error line="58" severity="warning" message="Line is longer than 100 characters (found 101)." source="com.puppycrawl.tools.checkstyle.checks.sizes.LineLengthCheck"/>
+</file>
+<file name="/home/claude/swapience-v2/src/main/java/com/swapience/util/LoggingConfig.java">
+</file>
+<file name="/home/claude/swapience-v2/src/main/java/com/swapience/util/PasswordHasher.java">
+<error line="57" severity="warning" message="Line is longer than 100 characters (found 104)." source="com.puppycrawl.tools.checkstyle.checks.sizes.LineLengthCheck"/>
+</file>
+<file name="/home/claude/swapience-v2/src/main/java/com/swapience/util/IdGenerator.java">
+</file>
+<file name="/home/claude/swapience-v2/src/main/java/com/swapience/util/Money.java">
+</file>
+<file name="/home/claude/swapience-v2/src/main/java/com/swapience/util/CsvUtil.java">
+</file>
+<file name="/home/claude/swapience-v2/src/main/java/com/swapience/util/SampleData.java">
+<error line="71" column="17" severity="warning" message="&apos;60&apos; is a magic number." source="com.puppycrawl.tools.checkstyle.checks.coding.MagicNumberCheck"/>
+<error line="71" column="21" severity="warning" message="&apos;250.0d&apos; is a magic number." source="com.puppycrawl.tools.checkstyle.checks.coding.MagicNumberCheck"/>
+<error line="74" column="17" severity="warning" message="&apos;90&apos; is a magic number." source="com.puppycrawl.tools.checkstyle.checks.coding.MagicNumberCheck"/>
+<error line="74" column="21" severity="warning" message="&apos;280.0d&apos; is a magic number." source="com.puppycrawl.tools.checkstyle.checks.coding.MagicNumberCheck"/>
+<error line="76" column="40" severity="warning" message="&apos;2000.0d&apos; is a magic number." source="com.puppycrawl.tools.checkstyle.checks.coding.MagicNumberCheck"/>
+<error line="77" column="41" severity="warning" message="&apos;1000.0d&apos; is a magic number." source="com.puppycrawl.tools.checkstyle.checks.coding.MagicNumberCheck"/>
+<error line="78" column="39" severity="warning" message="&apos;1500.0d&apos; is a magic number." source="com.puppycrawl.tools.checkstyle.checks.coding.MagicNumberCheck"/>
+</file>
+<file name="/home/claude/swapience-v2/src/main/java/com/swapience/repository/SwapOfferRepository.java">
+<error line="46" column="52" severity="warning" message="&apos;4&apos; is a magic number." source="com.puppycrawl.tools.checkstyle.checks.coding.MagicNumberCheck"/>
+<error line="46" column="86" severity="warning" message="&apos;5&apos; is a magic number." source="com.puppycrawl.tools.checkstyle.checks.coding.MagicNumberCheck"/>
+</file>
+<file name="/home/claude/swapience-v2/src/main/java/com/swapience/repository/UserRepository.java">
+<error line="65" column="54" severity="warning" message="&apos;3&apos; is a magic number." source="com.puppycrawl.tools.checkstyle.checks.coding.MagicNumberCheck"/>
+<error line="65" column="66" severity="warning" message="&apos;4&apos; is a magic number." source="com.puppycrawl.tools.checkstyle.checks.coding.MagicNumberCheck"/>
+<error line="66" column="46" severity="warning" message="&apos;5&apos; is a magic number." source="com.puppycrawl.tools.checkstyle.checks.coding.MagicNumberCheck"/>
+<error line="66" column="59" severity="warning" message="&apos;13&apos; is a magic number." source="com.puppycrawl.tools.checkstyle.checks.coding.MagicNumberCheck"/>
+<error line="70" column="56" severity="warning" message="&apos;3&apos; is a magic number." source="com.puppycrawl.tools.checkstyle.checks.coding.MagicNumberCheck"/>
+<error line="70" column="68" severity="warning" message="&apos;4&apos; is a magic number." source="com.puppycrawl.tools.checkstyle.checks.coding.MagicNumberCheck"/>
+<error line="71" column="46" severity="warning" message="&apos;5&apos; is a magic number." source="com.puppycrawl.tools.checkstyle.checks.coding.MagicNumberCheck"/>
+<error line="71" column="59" severity="warning" message="&apos;7&apos; is a magic number." source="com.puppycrawl.tools.checkstyle.checks.coding.MagicNumberCheck"/>
+<error line="71" column="71" severity="warning" message="&apos;8&apos; is a magic number." source="com.puppycrawl.tools.checkstyle.checks.coding.MagicNumberCheck"/>
+<error line="72" column="45" severity="warning" message="&apos;9&apos; is a magic number." source="com.puppycrawl.tools.checkstyle.checks.coding.MagicNumberCheck"/>
+<error line="74" column="55" severity="warning" message="&apos;6&apos; is a magic number." source="com.puppycrawl.tools.checkstyle.checks.coding.MagicNumberCheck"/>
+</file>
+<file name="/home/claude/swapience-v2/src/main/java/com/swapience/repository/SessionListingRepository.java">
+<error line="45" column="56" severity="warning" message="&apos;8&apos; is a magic number." source="com.puppycrawl.tools.checkstyle.checks.coding.MagicNumberCheck"/>
+</file>
+<file name="/home/claude/swapience-v2/src/main/java/com/swapience/repository/NotificationRepository.java">
+<error line="41" column="59" severity="warning" message="&apos;3&apos; is a magic number." source="com.puppycrawl.tools.checkstyle.checks.coding.MagicNumberCheck"/>
+</file>
+<file name="/home/claude/swapience-v2/src/main/java/com/swapience/repository/BookingRepository.java">
+<error line="59" column="57" severity="warning" message="&apos;6&apos; is a magic number." source="com.puppycrawl.tools.checkstyle.checks.coding.MagicNumberCheck"/>
+<error line="60" column="40" severity="warning" message="&apos;8&apos; is a magic number." source="com.puppycrawl.tools.checkstyle.checks.coding.MagicNumberCheck"/>
+<error line="61" column="22" severity="warning" message="&apos;9&apos; is a magic number." source="com.puppycrawl.tools.checkstyle.checks.coding.MagicNumberCheck"/>
+<error line="62" column="64" severity="warning" message="&apos;9&apos; is a magic number." source="com.puppycrawl.tools.checkstyle.checks.coding.MagicNumberCheck"/>
+<error line="64" column="35" severity="warning" message="&apos;10&apos; is a magic number." source="com.puppycrawl.tools.checkstyle.checks.coding.MagicNumberCheck"/>
+</file>
+<file name="/home/claude/swapience-v2/src/main/java/com/swapience/repository/TutorProfileRepository.java">
+<error line="43" column="61" severity="warning" message="&apos;4&apos; is a magic number." source="com.puppycrawl.tools.checkstyle.checks.coding.MagicNumberCheck"/>
+<error line="44" column="59" severity="warning" message="&apos;5&apos; is a magic number." source="com.puppycrawl.tools.checkstyle.checks.coding.MagicNumberCheck"/>
+<error line="45" column="35" severity="warning" message="&apos;6&apos; is a magic number." source="com.puppycrawl.tools.checkstyle.checks.coding.MagicNumberCheck"/>
+<error line="57" column="26" severity="warning" message="&apos;8&apos; is a magic number." source="com.puppycrawl.tools.checkstyle.checks.coding.MagicNumberCheck"/>
+<error line="57" column="39" severity="warning" message="&apos;7&apos; is a magic number." source="com.puppycrawl.tools.checkstyle.checks.coding.MagicNumberCheck"/>
+<error line="60" column="48" severity="warning" message="&apos;7&apos; is a magic number." source="com.puppycrawl.tools.checkstyle.checks.coding.MagicNumberCheck"/>
+</file>
+<file name="/home/claude/swapience-v2/src/main/java/com/swapience/repository/Repository.java">
+</file>
+<file name="/home/claude/swapience-v2/src/main/java/com/swapience/repository/SkillRepository.java">
+<error line="38" column="88" severity="warning" message="&apos;3&apos; is a magic number." source="com.puppycrawl.tools.checkstyle.checks.coding.MagicNumberCheck"/>
+</file>
+<file name="/home/claude/swapience-v2/src/main/java/com/swapience/repository/CsvRepository.java">
+<error line="128" severity="warning" message="Line is longer than 100 characters (found 112)." source="com.puppycrawl.tools.checkstyle.checks.sizes.LineLengthCheck"/>
+</file>
+<file name="/home/claude/swapience-v2/src/main/java/com/swapience/repository/ReviewRepository.java">
+<error line="42" column="22" severity="warning" message="&apos;4&apos; is a magic number." source="com.puppycrawl.tools.checkstyle.checks.coding.MagicNumberCheck"/>
+<error line="43" column="60" severity="warning" message="&apos;4&apos; is a magic number." source="com.puppycrawl.tools.checkstyle.checks.coding.MagicNumberCheck"/>
+</file>
+<file name="/home/claude/swapience-v2/src/main/java/com/swapience/repository/DataStore.java">
+<error line="218" severity="warning" message="Line is longer than 100 characters (found 101)." source="com.puppycrawl.tools.checkstyle.checks.sizes.LineLengthCheck"/>
+</file>
+<file name="/home/claude/swapience-v2/src/main/java/com/swapience/repository/PaymentRepository.java">
+<error line="47" column="59" severity="warning" message="&apos;3&apos; is a magic number." source="com.puppycrawl.tools.checkstyle.checks.coding.MagicNumberCheck"/>
+<error line="48" column="34" severity="warning" message="&apos;5&apos; is a magic number." source="com.puppycrawl.tools.checkstyle.checks.coding.MagicNumberCheck"/>
+<error line="49" column="22" severity="warning" message="&apos;6&apos; is a magic number." source="com.puppycrawl.tools.checkstyle.checks.coding.MagicNumberCheck"/>
+<error line="50" column="59" severity="warning" message="&apos;6&apos; is a magic number." source="com.puppycrawl.tools.checkstyle.checks.coding.MagicNumberCheck"/>
+</file>
+<file name="/home/claude/swapience-v2/src/main/java/com/swapience/boundary/TutorDashboardUI.java">
+<error line="74" column="36" severity="warning" message="&apos;8&apos; is a magic number." source="com.puppycrawl.tools.checkstyle.checks.coding.MagicNumberCheck"/>
+<error line="74" column="39" severity="warning" message="&apos;8&apos; is a magic number." source="com.puppycrawl.tools.checkstyle.checks.coding.MagicNumberCheck"/>
+<error line="75" column="51" severity="warning" message="&apos;12&apos; is a magic number." source="com.puppycrawl.tools.checkstyle.checks.coding.MagicNumberCheck"/>
+<error line="75" column="55" severity="warning" message="&apos;12&apos; is a magic number." source="com.puppycrawl.tools.checkstyle.checks.coding.MagicNumberCheck"/>
+<error line="75" column="59" severity="warning" message="&apos;12&apos; is a magic number." source="com.puppycrawl.tools.checkstyle.checks.coding.MagicNumberCheck"/>
+<error line="75" column="63" severity="warning" message="&apos;12&apos; is a magic number." source="com.puppycrawl.tools.checkstyle.checks.coding.MagicNumberCheck"/>
+</file>
+<file name="/home/claude/swapience-v2/src/main/java/com/swapience/boundary/LoginUI.java">
+<error line="43" column="36" severity="warning" message="&apos;10&apos; is a magic number." source="com.puppycrawl.tools.checkstyle.checks.coding.MagicNumberCheck"/>
+<error line="43" column="40" severity="warning" message="&apos;10&apos; is a magic number." source="com.puppycrawl.tools.checkstyle.checks.coding.MagicNumberCheck"/>
+<error line="44" column="51" severity="warning" message="&apos;20&apos; is a magic number." source="com.puppycrawl.tools.checkstyle.checks.coding.MagicNumberCheck"/>
+<error line="44" column="55" severity="warning" message="&apos;20&apos; is a magic number." source="com.puppycrawl.tools.checkstyle.checks.coding.MagicNumberCheck"/>
+<error line="44" column="59" severity="warning" message="&apos;20&apos; is a magic number." source="com.puppycrawl.tools.checkstyle.checks.coding.MagicNumberCheck"/>
+<error line="44" column="63" severity="warning" message="&apos;20&apos; is a magic number." source="com.puppycrawl.tools.checkstyle.checks.coding.MagicNumberCheck"/>
+</file>
+<file name="/home/claude/swapience-v2/src/main/java/com/swapience/boundary/SearchUI.java">
+<error line="71" column="36" severity="warning" message="&apos;8&apos; is a magic number." source="com.puppycrawl.tools.checkstyle.checks.coding.MagicNumberCheck"/>
+<error line="71" column="39" severity="warning" message="&apos;8&apos; is a magic number." source="com.puppycrawl.tools.checkstyle.checks.coding.MagicNumberCheck"/>
+<error line="72" column="51" severity="warning" message="&apos;12&apos; is a magic number." source="com.puppycrawl.tools.checkstyle.checks.coding.MagicNumberCheck"/>
+<error line="72" column="55" severity="warning" message="&apos;12&apos; is a magic number." source="com.puppycrawl.tools.checkstyle.checks.coding.MagicNumberCheck"/>
+<error line="72" column="59" severity="warning" message="&apos;12&apos; is a magic number." source="com.puppycrawl.tools.checkstyle.checks.coding.MagicNumberCheck"/>
+<error line="72" column="63" severity="warning" message="&apos;12&apos; is a magic number." source="com.puppycrawl.tools.checkstyle.checks.coding.MagicNumberCheck"/>
+<error line="146" column="28" severity="warning" message="&apos;3.0d&apos; is a magic number." source="com.puppycrawl.tools.checkstyle.checks.coding.MagicNumberCheck"/>
+<error line="147" column="28" severity="warning" message="&apos;4.0d&apos; is a magic number." source="com.puppycrawl.tools.checkstyle.checks.coding.MagicNumberCheck"/>
+<error line="148" column="18" severity="warning" message="&apos;3&apos; is a magic number." source="com.puppycrawl.tools.checkstyle.checks.coding.MagicNumberCheck"/>
+<error line="148" column="28" severity="warning" message="&apos;4.5d&apos; is a magic number." source="com.puppycrawl.tools.checkstyle.checks.coding.MagicNumberCheck"/>
+</file>
+<file name="/home/claude/swapience-v2/src/main/java/com/swapience/boundary/AdminDashboardUI.java">
+<error line="82" column="36" severity="warning" message="&apos;8&apos; is a magic number." source="com.puppycrawl.tools.checkstyle.checks.coding.MagicNumberCheck"/>
+<error line="82" column="39" severity="warning" message="&apos;8&apos; is a magic number." source="com.puppycrawl.tools.checkstyle.checks.coding.MagicNumberCheck"/>
+<error line="83" column="51" severity="warning" message="&apos;12&apos; is a magic number." source="com.puppycrawl.tools.checkstyle.checks.coding.MagicNumberCheck"/>
+<error line="83" column="55" severity="warning" message="&apos;12&apos; is a magic number." source="com.puppycrawl.tools.checkstyle.checks.coding.MagicNumberCheck"/>
+<error line="83" column="59" severity="warning" message="&apos;12&apos; is a magic number." source="com.puppycrawl.tools.checkstyle.checks.coding.MagicNumberCheck"/>
+<error line="83" column="63" severity="warning" message="&apos;12&apos; is a magic number." source="com.puppycrawl.tools.checkstyle.checks.coding.MagicNumberCheck"/>
+<error line="97" column="31" severity="warning" message="&apos;0.5d&apos; is a magic number." source="com.puppycrawl.tools.checkstyle.checks.coding.MagicNumberCheck"/>
+<error line="198" severity="warning" message="Line is longer than 100 characters (found 102)." source="com.puppycrawl.tools.checkstyle.checks.sizes.LineLengthCheck"/>
+</file>
+<file name="/home/claude/swapience-v2/src/main/java/com/swapience/boundary/UiSupport.java">
+<error line="67" column="61" severity="warning" message="&apos;16f&apos; is a magic number." source="com.puppycrawl.tools.checkstyle.checks.coding.MagicNumberCheck"/>
+<error line="79" column="62" severity="warning" message="&apos;12f&apos; is a magic number." source="com.puppycrawl.tools.checkstyle.checks.coding.MagicNumberCheck"/>
+</file>
+<file name="/home/claude/swapience-v2/src/main/java/com/swapience/boundary/MainWindow.java">
+<error line="68" column="40" severity="warning" message="&apos;1040&apos; is a magic number." source="com.puppycrawl.tools.checkstyle.checks.coding.MagicNumberCheck"/>
+<error line="68" column="46" severity="warning" message="&apos;680&apos; is a magic number." source="com.puppycrawl.tools.checkstyle.checks.coding.MagicNumberCheck"/>
+</file>
+<file name="/home/claude/swapience-v2/src/main/java/com/swapience/boundary/PaymentUI.java">
+<error line="59" column="36" severity="warning" message="&apos;8&apos; is a magic number." source="com.puppycrawl.tools.checkstyle.checks.coding.MagicNumberCheck"/>
+<error line="59" column="39" severity="warning" message="&apos;8&apos; is a magic number." source="com.puppycrawl.tools.checkstyle.checks.coding.MagicNumberCheck"/>
+<error line="60" column="51" severity="warning" message="&apos;12&apos; is a magic number." source="com.puppycrawl.tools.checkstyle.checks.coding.MagicNumberCheck"/>
+<error line="60" column="55" severity="warning" message="&apos;12&apos; is a magic number." source="com.puppycrawl.tools.checkstyle.checks.coding.MagicNumberCheck"/>
+<error line="60" column="59" severity="warning" message="&apos;12&apos; is a magic number." source="com.puppycrawl.tools.checkstyle.checks.coding.MagicNumberCheck"/>
+<error line="60" column="63" severity="warning" message="&apos;12&apos; is a magic number." source="com.puppycrawl.tools.checkstyle.checks.coding.MagicNumberCheck"/>
+</file>
+<file name="/home/claude/swapience-v2/src/main/java/com/swapience/boundary/ReviewUI.java">
+<error line="56" column="46" severity="warning" message="&apos;booking&apos; hides a field." source="com.puppycrawl.tools.checkstyle.checks.coding.HiddenFieldCheck"/>
+<error line="58" column="35" severity="warning" message="&apos;5&apos; is a magic number." source="com.puppycrawl.tools.checkstyle.checks.coding.MagicNumberCheck"/>
+</file>
+<file name="/home/claude/swapience-v2/src/main/java/com/swapience/boundary/RegistrationUI.java">
+<error line="54" column="36" severity="warning" message="&apos;10&apos; is a magic number." source="com.puppycrawl.tools.checkstyle.checks.coding.MagicNumberCheck"/>
+<error line="54" column="40" severity="warning" message="&apos;10&apos; is a magic number." source="com.puppycrawl.tools.checkstyle.checks.coding.MagicNumberCheck"/>
+<error line="55" column="51" severity="warning" message="&apos;20&apos; is a magic number." source="com.puppycrawl.tools.checkstyle.checks.coding.MagicNumberCheck"/>
+<error line="55" column="55" severity="warning" message="&apos;20&apos; is a magic number." source="com.puppycrawl.tools.checkstyle.checks.coding.MagicNumberCheck"/>
+<error line="55" column="59" severity="warning" message="&apos;20&apos; is a magic number." source="com.puppycrawl.tools.checkstyle.checks.coding.MagicNumberCheck"/>
+<error line="55" column="63" severity="warning" message="&apos;20&apos; is a magic number." source="com.puppycrawl.tools.checkstyle.checks.coding.MagicNumberCheck"/>
+</file>
+<file name="/home/claude/swapience-v2/src/main/java/com/swapience/boundary/BookingUI.java">
+<error line="76" column="36" severity="warning" message="&apos;8&apos; is a magic number." source="com.puppycrawl.tools.checkstyle.checks.coding.MagicNumberCheck"/>
+<error line="76" column="39" severity="warning" message="&apos;8&apos; is a magic number." source="com.puppycrawl.tools.checkstyle.checks.coding.MagicNumberCheck"/>
+<error line="77" column="51" severity="warning" message="&apos;12&apos; is a magic number." source="com.puppycrawl.tools.checkstyle.checks.coding.MagicNumberCheck"/>
+<error line="77" column="55" severity="warning" message="&apos;12&apos; is a magic number." source="com.puppycrawl.tools.checkstyle.checks.coding.MagicNumberCheck"/>
+<error line="77" column="59" severity="warning" message="&apos;12&apos; is a magic number." source="com.puppycrawl.tools.checkstyle.checks.coding.MagicNumberCheck"/>
+<error line="77" column="63" severity="warning" message="&apos;12&apos; is a magic number." source="com.puppycrawl.tools.checkstyle.checks.coding.MagicNumberCheck"/>
+</file>
+<file name="/home/claude/swapience-v2/src/main/java/com/swapience/exception/InvalidEmailDomainException.java">
+</file>
+<file name="/home/claude/swapience-v2/src/main/java/com/swapience/exception/DisputeException.java">
+</file>
+<file name="/home/claude/swapience-v2/src/main/java/com/swapience/exception/SlotUnavailableException.java">
+</file>
+<file name="/home/claude/swapience-v2/src/main/java/com/swapience/exception/SwapienceException.java">
+</file>
+<file name="/home/claude/swapience-v2/src/main/java/com/swapience/exception/InsufficientBalanceException.java">
+</file>
+<file name="/home/claude/swapience-v2/src/main/java/com/swapience/exception/IllegalBookingStateException.java">
+</file>
+<file name="/home/claude/swapience-v2/src/main/java/com/swapience/pattern/facade/SwapienceFacade.java">
+</file>
+<file name="/home/claude/swapience-v2/src/main/java/com/swapience/pattern/singleton/AppConfig.java">
+<error line="60" column="82" severity="warning" message="&apos;48&apos; is a magic number." source="com.puppycrawl.tools.checkstyle.checks.coding.MagicNumberCheck"/>
+<error line="61" column="92" severity="warning" message="&apos;24&apos; is a magic number." source="com.puppycrawl.tools.checkstyle.checks.coding.MagicNumberCheck"/>
+<error line="62" column="85" severity="warning" message="&apos;15&apos; is a magic number." source="com.puppycrawl.tools.checkstyle.checks.coding.MagicNumberCheck"/>
+<error line="63" column="76" severity="warning" message="&apos;15&apos; is a magic number." source="com.puppycrawl.tools.checkstyle.checks.coding.MagicNumberCheck"/>
+</file>
+<file name="/home/claude/swapience-v2/src/main/java/com/swapience/pattern/adapter/JazzCashGateway.java">
+<error line="77" severity="warning" message="Line is longer than 100 characters (found 102)." source="com.puppycrawl.tools.checkstyle.checks.sizes.LineLengthCheck"/>
+</file>
+<file name="/home/claude/swapience-v2/src/main/java/com/swapience/pattern/adapter/GatewayResult.java">
+</file>
+<file name="/home/claude/swapience-v2/src/main/java/com/swapience/pattern/adapter/PaymentGateway.java">
+</file>
+<file name="/home/claude/swapience-v2/src/main/java/com/swapience/pattern/adapter/DemoPaymentGateway.java">
+</file>
+<file name="/home/claude/swapience-v2/src/main/java/com/swapience/pattern/adapter/JazzCashMerchantApi.java">
+</file>
+<file name="/home/claude/swapience-v2/src/main/java/com/swapience/pattern/state/AwaitingConfirmationState.java">
+</file>
+<file name="/home/claude/swapience-v2/src/main/java/com/swapience/pattern/state/PendingState.java">
+</file>
+<file name="/home/claude/swapience-v2/src/main/java/com/swapience/pattern/state/ConfirmedState.java">
+</file>
+<file name="/home/claude/swapience-v2/src/main/java/com/swapience/pattern/state/BookingState.java">
+</file>
+<file name="/home/claude/swapience-v2/src/main/java/com/swapience/pattern/state/InProgressState.java">
+</file>
+<file name="/home/claude/swapience-v2/src/main/java/com/swapience/pattern/state/BookingStates.java">
+</file>
+<file name="/home/claude/swapience-v2/src/main/java/com/swapience/pattern/state/DisputedState.java">
+</file>
+<file name="/home/claude/swapience-v2/src/main/java/com/swapience/pattern/state/ClosedState.java">
+</file>
+<file name="/home/claude/swapience-v2/src/main/java/com/swapience/pattern/observer/ModelEvent.java">
+</file>
+<file name="/home/claude/swapience-v2/src/main/java/com/swapience/pattern/observer/ModelEventType.java">
+</file>
+<file name="/home/claude/swapience-v2/src/main/java/com/swapience/pattern/observer/ModelListener.java">
+</file>
+<file name="/home/claude/swapience-v2/src/main/java/com/swapience/pattern/observer/Observable.java">
+</file>
+<file name="/home/claude/swapience-v2/src/main/java/com/swapience/pattern/strategy/FullRefundPolicy.java">
+</file>
+<file name="/home/claude/swapience-v2/src/main/java/com/swapience/pattern/strategy/RefundPolicy.java">
+</file>
+<file name="/home/claude/swapience-v2/src/main/java/com/swapience/pattern/strategy/NoRefundPolicy.java">
+</file>
+<file name="/home/claude/swapience-v2/src/main/java/com/swapience/pattern/strategy/RefundPolicySelector.java">
+</file>
+<file name="/home/claude/swapience-v2/src/main/java/com/swapience/pattern/factory/PaymentFactory.java">
+</file>
+<file name="/home/claude/swapience-v2/src/main/java/com/swapience/control/SearchController.java">
+</file>
+<file name="/home/claude/swapience-v2/src/main/java/com/swapience/control/BookingController.java">
+<error line="181" column="35" severity="warning" message="&apos;24&apos; is a magic number." source="com.puppycrawl.tools.checkstyle.checks.coding.MagicNumberCheck"/>
+<error line="181" column="40" severity="warning" message="&apos;7&apos; is a magic number." source="com.puppycrawl.tools.checkstyle.checks.coding.MagicNumberCheck"/>
+<error line="301" severity="warning" message="Line is longer than 100 characters (found 101)." source="com.puppycrawl.tools.checkstyle.checks.sizes.LineLengthCheck"/>
+</file>
+<file name="/home/claude/swapience-v2/src/main/java/com/swapience/control/ReviewController.java">
+</file>
+<file name="/home/claude/swapience-v2/src/main/java/com/swapience/control/ProfileController.java">
+</file>
+<file name="/home/claude/swapience-v2/src/main/java/com/swapience/control/AuthController.java">
+</file>
+<file name="/home/claude/swapience-v2/src/main/java/com/swapience/control/PaymentController.java">
+<error line="107" column="43" severity="warning" message="&apos;0.005d&apos; is a magic number." source="com.puppycrawl.tools.checkstyle.checks.coding.MagicNumberCheck"/>
+<error line="172" column="57" severity="warning" message="&apos;0.005d&apos; is a magic number." source="com.puppycrawl.tools.checkstyle.checks.coding.MagicNumberCheck"/>
+</file>
+<file name="/home/claude/swapience-v2/src/main/java/com/swapience/control/NotificationService.java">
+</file>
+<file name="/home/claude/swapience-v2/src/main/java/com/swapience/control/AutoConfirmWorker.java">
+</file>
+<file name="/home/claude/swapience-v2/src/main/java/com/swapience/Main.java">
+</file>
+<file name="/home/claude/swapience-v2/src/main/java/com/swapience/entity/Wallet.java">
+<error line="88" column="50" severity="warning" message="&apos;0.005d&apos; is a magic number." source="com.puppycrawl.tools.checkstyle.checks.coding.MagicNumberCheck"/>
+<error line="92" column="27" severity="warning" message="&apos;-0.005d&apos; is a magic number." source="com.puppycrawl.tools.checkstyle.checks.coding.MagicNumberCheck"/>
+<error line="117" column="53" severity="warning" message="&apos;0.005d&apos; is a magic number." source="com.puppycrawl.tools.checkstyle.checks.coding.MagicNumberCheck"/>
+<error line="131" column="53" severity="warning" message="&apos;0.005d&apos; is a magic number." source="com.puppycrawl.tools.checkstyle.checks.coding.MagicNumberCheck"/>
+<error line="135" column="30" severity="warning" message="&apos;-0.005d&apos; is a magic number." source="com.puppycrawl.tools.checkstyle.checks.coding.MagicNumberCheck"/>
+</file>
+<file name="/home/claude/swapience-v2/src/main/java/com/swapience/entity/SessionListing.java">
+</file>
+<file name="/home/claude/swapience-v2/src/main/java/com/swapience/entity/BookingStatus.java">
+</file>
+<file name="/home/claude/swapience-v2/src/main/java/com/swapience/entity/ProfileData.java">
+</file>
+<file name="/home/claude/swapience-v2/src/main/java/com/swapience/entity/TutorProfile.java">
+</file>
+<file name="/home/claude/swapience-v2/src/main/java/com/swapience/entity/User.java">
+<error line="77" column="39" severity="warning" message="&apos;email&apos; hides a field." source="com.puppycrawl.tools.checkstyle.checks.coding.HiddenFieldCheck"/>
+</file>
+<file name="/home/claude/swapience-v2/src/main/java/com/swapience/entity/Notification.java">
+</file>
+<file name="/home/claude/swapience-v2/src/main/java/com/swapience/entity/Skill.java">
+<error line="36" severity="warning" message="Line is longer than 100 characters (found 101)." source="com.puppycrawl.tools.checkstyle.checks.sizes.LineLengthCheck"/>
+</file>
+<file name="/home/claude/swapience-v2/src/main/java/com/swapience/entity/Review.java">
+</file>
+<file name="/home/claude/swapience-v2/src/main/java/com/swapience/entity/SwapOffer.java">
+<error line="39" severity="warning" message="Line is longer than 100 characters (found 101)." source="com.puppycrawl.tools.checkstyle.checks.sizes.LineLengthCheck"/>
+<error line="125" column="39" severity="warning" message="&apos;accepted&apos; hides a field." source="com.puppycrawl.tools.checkstyle.checks.coding.HiddenFieldCheck"/>
+<error line="125" column="63" severity="warning" message="&apos;answered&apos; hides a field." source="com.puppycrawl.tools.checkstyle.checks.coding.HiddenFieldCheck"/>
+<error line="148" severity="warning" message="Line is longer than 100 characters (found 102)." source="com.puppycrawl.tools.checkstyle.checks.sizes.LineLengthCheck"/>
+</file>
+<file name="/home/claude/swapience-v2/src/main/java/com/swapience/entity/Payment.java">
+</file>
+<file name="/home/claude/swapience-v2/src/main/java/com/swapience/entity/Student.java">
+</file>
+<file name="/home/claude/swapience-v2/src/main/java/com/swapience/entity/Booking.java">
+<error line="114" column="54" severity="warning" message="&apos;100000&apos; is a magic number." source="com.puppycrawl.tools.checkstyle.checks.coding.MagicNumberCheck"/>
+<error line="124" column="40" severity="warning" message="&apos;reason&apos; hides a field." source="com.puppycrawl.tools.checkstyle.checks.coding.HiddenFieldCheck"/>
+</file>
+<file name="/home/claude/swapience-v2/src/main/java/com/swapience/entity/Admin.java">
+</file>
+</checkstyle>
