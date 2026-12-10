@@ -1,0 +1,17 @@
+# Build output
+target/
+*.class
+
+# Runtime data and logs, which belong to whoever ran the application, not to the repository
+data/
+logs/
+
+# Editor and operating system files
+.idea/
+*.iml
+.vscode/
+.DS_Store
+nbproject/
+.settings/
+.classpath
+.project

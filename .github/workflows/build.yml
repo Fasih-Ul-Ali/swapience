@@ -1,0 +1,58 @@
+name: build
+
+# Runs on every push and on every pull request into main, so a change that breaks the
+# build or a test is caught before anybody merges it rather than on the demonstration day.
+on:
+  push:
+    branches: [main, 'release/**']
+  pull_request:
+    branches: [main]
+
+jobs:
+  build:
+    name: compile, test and analyse
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@v4
+
+      - name: Set up Java 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+          cache: maven
+
+      - name: Compile and run the tests
+        run: mvn --batch-mode --no-transfer-progress test
+
+      - name: Run the quality gates
+        run: mvn --batch-mode --no-transfer-progress verify
+
+      - name: Build the runnable jar
+        run: mvn --batch-mode --no-transfer-progress package -DskipTests
+
+      - name: Keep the coverage report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: jacoco-coverage-report
+          path: target/site/jacoco/
+
+      - name: Keep the analysis reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: static-analysis-reports
+          path: |
+            target/checkstyle-result.xml
+            target/pmd.xml
+            target/cpd.xml
+            target/spotbugsXml.xml
+
+      - name: Keep the jar
+        uses: actions/upload-artifact@v4
+        with:
+          name: swapience-jar
+          path: target/swapience-*.jar

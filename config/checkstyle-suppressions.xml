@@ -1,0 +1,28 @@
+<?xml version="1.0"?>
+<!DOCTYPE suppressions PUBLIC
+    "-//Checkstyle//DTD SuppressionFilter Configuration 1.2//EN"
+    "https://checkstyle.org/dtds/suppressions_1_2.dtd">
+
+<!--
+  Four checks are relaxed inside src/test, and only there.
+
+    MethodName             Test methods are named thing_underWhatCondition_doesWhat, with
+                           underscores separating the three parts. The name is the
+                           specification, so it is written to be read in a failure report
+                           rather than to match the naming rule for production methods.
+
+    MagicNumber            A test is a worked example. Writing 300.0 as a named constant
+                           would hide the very number the test exists to pin down.
+
+    MissingJavadocMethod   Each test class carries a class comment explaining what it
+                           covers and why those cases were chosen. A comment on every
+                           individual test on top of its name would repeat the name.
+
+    JavadocVariable        The same, for the one or two fixture fields a test class holds.
+-->
+<suppressions>
+  <suppress files="[\\/]src[\\/]test[\\/]" checks="MethodName"/>
+  <suppress files="[\\/]src[\\/]test[\\/]" checks="MagicNumber"/>
+  <suppress files="[\\/]src[\\/]test[\\/]" checks="MissingJavadocMethod"/>
+  <suppress files="[\\/]src[\\/]test[\\/]" checks="JavadocVariable"/>
+</suppressions>
