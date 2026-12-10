@@ -17,6 +17,23 @@ public class SkillRepository extends CsvRepository<Skill> {
         super(directory, "skills.csv");
     }
 
+    /*
+     * The column each field sits in, in the order header() writes them. Named so
+     * that a reader can see which field is being read, and so that inserting a
+     * column does not mean shifting numbers by hand across the class.
+     */
+
+    /** Column holding the skill id. */
+    private static final int SKILL_ID = 0;
+
+    /** Column holding the title. */
+    private static final int TITLE = 1;
+
+    /** Column holding the category. */
+    private static final int CATEGORY = 2;
+
+    /** Column holding the level. */
+    private static final int LEVEL = 3;
     @Override
     protected long idOf(final Skill item) {
         return item.getSkillId();
@@ -35,7 +52,8 @@ public class SkillRepository extends CsvRepository<Skill> {
 
     @Override
     protected Skill fromRow(final List<String> row) {
-        return new Skill(Integer.parseInt(row.get(0)), row.get(1), row.get(2), row.get(3));
+        return new Skill(Integer.parseInt(row.get(SKILL_ID)), row.get(TITLE),
+                row.get(CATEGORY), row.get(LEVEL));
     }
 
     /**

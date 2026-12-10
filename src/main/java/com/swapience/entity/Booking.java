@@ -18,6 +18,14 @@ import java.util.Objects;
  */
 public class Booking {
 
+    /**
+     * The meeting code is taken modulo this, giving a five digit room number.
+     *
+     * <p>Five digits is enough to tell two sessions apart and short enough for a student
+     * to read out over the phone.</p>
+     */
+    private static final int MEETING_CODE_RANGE = 100_000;
+
     /** Identifier, unique across bookings. */
     private final int bookingId;
 
@@ -111,7 +119,7 @@ public class Booking {
         }
         status = BookingStatus.CONFIRMED;
         meetingLink = "https://meet.swapience.pk/" + bookingId + "-" + Math.abs(
-                Objects.hash(bookingId, createdAt) % 100000);
+                Objects.hash(bookingId, createdAt) % MEETING_CODE_RANGE);
         return true;
     }
 

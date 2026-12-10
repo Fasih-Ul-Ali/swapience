@@ -66,14 +66,16 @@ public class AuthControllerTest {
     @Test
     public void register_theSameAddressTwice_isRefused() throws Exception {
         auth.register(data("242101@students.au.edu.pk"));
-        assertThrows(SwapienceException.class, () -> auth.register(data("242101@students.au.edu.pk")));
+        assertThrows(SwapienceException.class,
+            () -> auth.register(data("242101@students.au.edu.pk")));
         assertEquals(1, fixture.facade().store().users().count());
     }
 
     @Test
     public void register_isNotCaseSensitiveAboutAnAddressAlreadyTaken() throws Exception {
         auth.register(data("242101@students.au.edu.pk"));
-        assertThrows(SwapienceException.class, () -> auth.register(data("242101@STUDENTS.AU.EDU.PK")));
+        assertThrows(SwapienceException.class,
+            () -> auth.register(data("242101@STUDENTS.AU.EDU.PK")));
     }
 
     @Test

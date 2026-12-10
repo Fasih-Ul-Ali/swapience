@@ -33,7 +33,8 @@ public class Skill {
      */
     public Skill(final int skillId, final String title, final String category, final String level) {
         if (skillId <= 0) {
-            throw new IllegalArgumentException("Skill id must be positive but was " + skillId + ".");
+            throw new IllegalArgumentException(
+                    "Skill id must be positive but was " + skillId + ".");
         }
         this.skillId = skillId;
         this.title = Validation.requireText(title, "Skill title");

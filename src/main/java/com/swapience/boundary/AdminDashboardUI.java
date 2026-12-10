@@ -195,7 +195,8 @@ public class AdminDashboardUI extends JPanel implements ModelListener {
         final Optional<Admin> admin = currentAdmin();
         if (admin.isEmpty() || !admin.get().resolveDispute(booking.getBookingId())) {
             UiSupport.showError(this,
-                    "Only a senior administrator can settle a dispute, because it moves held money.");
+                    "Only a senior administrator can settle a dispute, because it moves"
+                            + " held money.");
             return;
         }
         final int answer = JOptionPane.showConfirmDialog(this,

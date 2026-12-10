@@ -27,6 +27,44 @@ public class BookingRepository extends CsvRepository<Booking> {
         super(directory, "bookings.csv");
     }
 
+    /*
+     * The column each field sits in, in the order header() writes them. Named so
+     * that a reader can see which field is being read, and so that inserting a
+     * column does not mean shifting numbers by hand across the class.
+     */
+
+    /** Column holding the booking id. */
+    private static final int BOOKING_ID = 0;
+
+    /** Column holding the listing id. */
+    private static final int LISTING_ID = 1;
+
+    /** Column holding the learner id. */
+    private static final int LEARNER_ID = 2;
+
+    /** Column holding the tutor id. */
+    private static final int TUTOR_ID = 3;
+
+    /** Column holding the scheduled at. */
+    private static final int SCHEDULED_AT = 4;
+
+    /** Column holding the duration minutes. */
+    private static final int DURATION_MINUTES = 5;
+
+    /** Column holding the status. */
+    private static final int STATUS = 6;
+
+    /** Column holding the created at. */
+    private static final int CREATED_AT = 7;
+
+    /** Column holding the meeting link. */
+    private static final int MEETING_LINK = 8;
+
+    /** Column holding the completed at. */
+    private static final int COMPLETED_AT = 9;
+
+    /** Column holding the reason. */
+    private static final int REASON = 10;
     @Override
     protected long idOf(final Booking item) {
         return item.getBookingId();
@@ -52,16 +90,17 @@ public class BookingRepository extends CsvRepository<Booking> {
     @Override
     protected Booking fromRow(final List<String> row) {
         final Booking booking = new Booking(
-                Integer.parseInt(row.get(0)), Integer.parseInt(row.get(1)),
-                Integer.parseInt(row.get(2)), Integer.parseInt(row.get(3)),
-                LocalDateTime.parse(row.get(4)), Integer.parseInt(row.get(5)),
-                LocalDateTime.parse(row.get(7)));
-        booking.setStatus(BookingStatus.valueOf(row.get(6)));
-        booking.setMeetingLink(row.get(8));
-        if (!row.get(9).isEmpty()) {
-            booking.setCompletedAt(LocalDateTime.parse(row.get(9)));
+                Integer.parseInt(row.get(BOOKING_ID)), Integer.parseInt(row.get(LISTING_ID)),
+                Integer.parseInt(row.get(LEARNER_ID)), Integer.parseInt(row.get(TUTOR_ID)),
+                LocalDateTime.parse(row.get(SCHEDULED_AT)),
+                Integer.parseInt(row.get(DURATION_MINUTES)),
+                LocalDateTime.parse(row.get(CREATED_AT)));
+        booking.setStatus(BookingStatus.valueOf(row.get(STATUS)));
+        booking.setMeetingLink(row.get(MEETING_LINK));
+        if (!row.get(COMPLETED_AT).isEmpty()) {
+            booking.setCompletedAt(LocalDateTime.parse(row.get(COMPLETED_AT)));
         }
-        booking.setReason(row.get(10));
+        booking.setReason(row.get(REASON));
         return booking;
     }
 

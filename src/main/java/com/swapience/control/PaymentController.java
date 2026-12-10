@@ -205,7 +205,7 @@ public class PaymentController extends Observable {
             store.users().save(learner);
             store.users().save(tutor);
 
-            assert payment.getPlatformFee() <= amount + 0.005d
+            assert payment.getPlatformFee() <= amount + Money.TOLERANCE
                     : "The platform fee came out larger than the payment.";
             assert Payment.STATE_RELEASED.equals(payment.getState())
                     : "A payment was paid out but not marked released.";

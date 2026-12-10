@@ -36,7 +36,8 @@ public class SwapOffer {
      */
     public SwapOffer(final int offerId, final String offeredSkill, final String note) {
         if (offerId <= 0) {
-            throw new IllegalArgumentException("Offer id must be positive but was " + offerId + ".");
+            throw new IllegalArgumentException(
+                    "Offer id must be positive but was " + offerId + ".");
         }
         this.offerId = offerId;
         this.offeredSkill = Validation.requireText(offeredSkill, "Offered skill");
@@ -145,6 +146,7 @@ public class SwapOffer {
 
     @Override
     public String toString() {
-        return "Swap: " + offeredSkill + (answered ? (accepted ? " (accepted)" : " (rejected)") : "");
+        final String answer = answered ? (accepted ? " (accepted)" : " (rejected)") : "";
+        return "Swap: " + offeredSkill + answer;
     }
 }

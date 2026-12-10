@@ -74,7 +74,8 @@ public class JazzCashGateway implements PaymentGateway {
                 LOG.log(Level.WARNING, "The merchant account is not active yet, reference {0}.",
                         reference);
                 return GatewayResult.failure(
-                        "Live payments are not switched on yet. The demonstration wallet is in use.");
+                        "Live payments are not switched on yet. The demonstration wallet"
+                                + " is in use.");
             default:
                 LOG.log(Level.SEVERE, "The gateway returned an unknown code {0}.", code);
                 return GatewayResult.failure("The payment service returned an error.");

@@ -21,6 +21,24 @@
     JavadocVariable        The same, for the one or two fixture fields a test class holds.
 -->
 <suppressions>
+  <!--
+    MagicNumber is also relaxed in src/main/java/com/swapience/boundary, the Swing panels.
+    The numbers there are pixel sizes, grid positions, column widths and insets. A
+    GridLayout(3, 2) says what it is; naming those three and two would add two constants
+    and take the shape of the grid out of the line that builds it. The numbers that carry
+    a rule, such as the fee rate, the rate bands and the two windows, live in AppConfig,
+    Payment and TutorProfile, where MagicNumber is on and they are named.
+  -->
+  <suppress files="[\\/]com[\\/]swapience[\\/]boundary[\\/]" checks="MagicNumber"/>
+
+  <!--
+    SampleData is relaxed for the same reason. The numbers in it are the seeded
+    demonstration records, a 60 minute session at 250 rupees and a wallet holding 2000.
+    They are sample data rather than a rule the platform enforces, so naming them would
+    read as though they meant something.
+  -->
+  <suppress files="SampleData\.java" checks="MagicNumber"/>
+
   <suppress files="[\\/]src[\\/]test[\\/]" checks="MethodName"/>
   <suppress files="[\\/]src[\\/]test[\\/]" checks="MagicNumber"/>
   <suppress files="[\\/]src[\\/]test[\\/]" checks="MissingJavadocMethod"/>

@@ -17,6 +17,26 @@ public class ReviewRepository extends CsvRepository<Review> {
         super(directory, "reviews.csv");
     }
 
+    /*
+     * The column each field sits in, in the order header() writes them. Named so
+     * that a reader can see which field is being read, and so that inserting a
+     * column does not mean shifting numbers by hand across the class.
+     */
+
+    /** Column holding the review id. */
+    private static final int REVIEW_ID = 0;
+
+    /** Column holding the booking id. */
+    private static final int BOOKING_ID = 1;
+
+    /** Column holding the rating. */
+    private static final int RATING = 2;
+
+    /** Column holding the comment. */
+    private static final int COMMENT = 3;
+
+    /** Column holding the posted at. */
+    private static final int POSTED_AT = 4;
     @Override
     protected long idOf(final Review item) {
         return item.getReviewId();
@@ -37,10 +57,11 @@ public class ReviewRepository extends CsvRepository<Review> {
 
     @Override
     protected Review fromRow(final List<String> row) {
-        final Review review = new Review(Integer.parseInt(row.get(0)),
-                Integer.parseInt(row.get(1)), Integer.parseInt(row.get(2)), row.get(3));
-        if (!row.get(4).isEmpty()) {
-            review.setPostedAt(LocalDateTime.parse(row.get(4)));
+        final Review review = new Review(Integer.parseInt(row.get(REVIEW_ID)),
+                Integer.parseInt(row.get(BOOKING_ID)), Integer.parseInt(row.get(RATING)),
+                row.get(COMMENT));
+        if (!row.get(POSTED_AT).isEmpty()) {
+            review.setPostedAt(LocalDateTime.parse(row.get(POSTED_AT)));
         }
         return review;
     }

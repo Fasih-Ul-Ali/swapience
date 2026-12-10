@@ -2,7 +2,6 @@ package com.swapience.util;
 
 import static org.junit.Assert.assertEquals;
 
-
 import java.util.List;
 import org.junit.Test;
 
@@ -22,7 +21,8 @@ public class CsvUtilTest {
 
     @Test
     public void join_whenAFieldHoldsAComma_wrapsThatFieldInQuotes() {
-        assertEquals("1,\"Figma, from scratch\"", CsvUtil.join(List.of("1", "Figma, from scratch")));
+        assertEquals("1,\"Figma, from scratch\"",
+                CsvUtil.join(List.of("1", "Figma, from scratch")));
     }
 
     @Test

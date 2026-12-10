@@ -38,6 +38,14 @@ public class BookingController extends Observable {
     /** Logger for this class. */
     private static final Logger LOG = Logger.getLogger(BookingController.class.getName());
 
+    /**
+     * How far ahead checkAvailability looks for a free slot.
+     *
+     * <p>A week, because a learner browsing today wants to know whether the tutor has any
+     * time at all, not whether they are free in March.</p>
+     */
+    private static final int HOURS_IN_A_WEEK = 24 * 7;
+
     /** Every store. */
     private final DataStore store;
 
@@ -209,7 +217,7 @@ public class BookingController extends Observable {
         }
         LocalDateTime slot = LocalDateTime.now().plusHours(1).withMinute(0).withSecond(0)
                 .withNano(0);
-        for (int hour = 0; hour < 24 * 7; hour++) {
+        for (int hour = 0; hour < HOURS_IN_A_WEEK; hour++) {
             if (l.isAvailable(slot)) {
                 return true;
             }
@@ -329,7 +337,8 @@ public class BookingController extends Observable {
         LOG.log(Level.WARNING, "Booking {0} was disputed: {1}",
                 new Object[]{b.getBookingId(), reason});
         tutorStudent(b).ifPresent(t -> notifications.send(t,
-                "Session " + b.getBookingId() + " has been disputed and is with an administrator."));
+                "Session " + b.getBookingId()
+                        + " has been disputed and is with an administrator."));
         fireEvent(new ModelEvent(ModelEventType.BOOKING_CHANGED, b, "Sent to an administrator."));
         return true;
     }

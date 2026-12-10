@@ -55,7 +55,8 @@ public final class Validation {
      */
     public static double requirePositive(final double amount, final String name) {
         if (amount <= 0.0d) {
-            throw new IllegalArgumentException(name + " must be above zero but was " + amount + ".");
+            throw new IllegalArgumentException(
+                    name + " must be above zero but was " + amount + ".");
         }
         return Money.round(amount);
     }

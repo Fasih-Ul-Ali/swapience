@@ -21,6 +21,25 @@ import java.util.logging.Logger;
  */
 public final class AppConfig {
 
+    /*
+     * The settings the platform falls back on when config.properties is absent, which is
+     * how it behaves on a machine that has only the jar. Each one is the figure the
+     * approved design states, so the application behaves the same with or without the
+     * file.
+     */
+
+    /** Hours a learner has to confirm a session before it settles on its own. */
+    private static final int DEFAULT_AUTOCONFIRM_HOURS = 48;
+
+    /** Hours before a session during which a learner may still cancel for free. */
+    private static final int DEFAULT_FREE_CANCELLATION_HOURS = 24;
+
+    /** Minutes a booking may sit unpaid before it is cancelled. */
+    private static final int DEFAULT_PAYMENT_TIMEOUT_MINUTES = 15;
+
+    /** Minutes a learner waits for a tutor before it counts as a no show. */
+    private static final int DEFAULT_NO_SHOW_MINUTES = 15;
+
     /** Logger for this class. */
     private static final Logger LOG = Logger.getLogger(AppConfig.class.getName());
 
@@ -57,10 +76,13 @@ public final class AppConfig {
         } catch (final IOException e) {
             LOG.log(Level.WARNING, "Could not read the settings file, using the built in ones.", e);
         }
-        this.autoConfirmHours = readInt(properties, "booking.autoconfirm.hours", 48);
-        this.freeCancellationHours = readInt(properties, "booking.freecancellation.hours", 24);
-        this.paymentTimeoutMinutes = readInt(properties, "payment.timeout.minutes", 15);
-        this.noShowMinutes = readInt(properties, "booking.noshow.minutes", 15);
+        this.autoConfirmHours = readInt(properties, "booking.autoconfirm.hours",
+                DEFAULT_AUTOCONFIRM_HOURS);
+        this.freeCancellationHours = readInt(properties, "booking.freecancellation.hours",
+                DEFAULT_FREE_CANCELLATION_HOURS);
+        this.paymentTimeoutMinutes = readInt(properties, "payment.timeout.minutes",
+                DEFAULT_PAYMENT_TIMEOUT_MINUTES);
+        this.noShowMinutes = readInt(properties, "booking.noshow.minutes", DEFAULT_NO_SHOW_MINUTES);
         this.dataDirectory = properties.getProperty("data.directory", "data");
         this.minimumPrice = readInt(properties, "session.price.minimum", 100);
     }

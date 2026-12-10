@@ -17,6 +17,26 @@ public class NotificationRepository extends CsvRepository<Notification> {
         super(directory, "notifications.csv");
     }
 
+    /*
+     * The column each field sits in, in the order header() writes them. Named so
+     * that a reader can see which field is being read, and so that inserting a
+     * column does not mean shifting numbers by hand across the class.
+     */
+
+    /** Column holding the notification id. */
+    private static final int NOTIFICATION_ID = 0;
+
+    /** Column holding the user id. */
+    private static final int USER_ID = 1;
+
+    /** Column holding the message. */
+    private static final int MESSAGE = 2;
+
+    /** Column holding the is read. */
+    private static final int IS_READ = 3;
+
+    /** Column holding the created at. */
+    private static final int CREATED_AT = 4;
     @Override
     protected long idOf(final Notification item) {
         return item.getNotificationId();
@@ -36,9 +56,11 @@ public class NotificationRepository extends CsvRepository<Notification> {
 
     @Override
     protected Notification fromRow(final List<String> row) {
-        final Notification notification = new Notification(Integer.parseInt(row.get(0)),
-                Integer.parseInt(row.get(1)), row.get(2), LocalDateTime.parse(row.get(4)));
-        notification.setRead(Boolean.parseBoolean(row.get(3)));
+        final Notification notification = new Notification(
+                Integer.parseInt(row.get(NOTIFICATION_ID)),
+                Integer.parseInt(row.get(USER_ID)), row.get(MESSAGE),
+                LocalDateTime.parse(row.get(CREATED_AT)));
+        notification.setRead(Boolean.parseBoolean(row.get(IS_READ)));
         return notification;
     }
 

@@ -20,6 +20,32 @@ public class PaymentRepository extends CsvRepository<Payment> {
         super(directory, "payments.csv");
     }
 
+    /*
+     * The column each field sits in, in the order header() writes them. Named so
+     * that a reader can see which field is being read, and so that inserting a
+     * column does not mean shifting numbers by hand across the class.
+     */
+
+    /** Column holding the payment id. */
+    private static final int PAYMENT_ID = 0;
+
+    /** Column holding the booking id. */
+    private static final int BOOKING_ID = 1;
+
+    /** Column holding the amount. */
+    private static final int AMOUNT = 2;
+
+    /** Column holding the platform fee. */
+    private static final int PLATFORM_FEE = 3;
+
+    /** Column holding the method. */
+    private static final int METHOD = 4;
+
+    /** Column holding the state. */
+    private static final int STATE = 5;
+
+    /** Column holding the paid at. */
+    private static final int PAID_AT = 6;
     @Override
     protected long idOf(final Payment item) {
         return item.getPaymentId();
@@ -42,14 +68,14 @@ public class PaymentRepository extends CsvRepository<Payment> {
 
     @Override
     protected Payment fromRow(final List<String> row) {
-        final Payment payment = new Payment(Integer.parseInt(row.get(0)),
-                Double.parseDouble(row.get(2)), row.get(4));
-        payment.setPlatformFee(Double.parseDouble(row.get(3)));
-        payment.setState(row.get(5));
-        if (!row.get(6).isEmpty()) {
-            payment.setPaidAt(LocalDateTime.parse(row.get(6)));
+        final Payment payment = new Payment(Integer.parseInt(row.get(PAYMENT_ID)),
+                Double.parseDouble(row.get(AMOUNT)), row.get(METHOD));
+        payment.setPlatformFee(Double.parseDouble(row.get(PLATFORM_FEE)));
+        payment.setState(row.get(STATE));
+        if (!row.get(PAID_AT).isEmpty()) {
+            payment.setPaidAt(LocalDateTime.parse(row.get(PAID_AT)));
         }
-        bookingOf.put(payment.getPaymentId(), Integer.parseInt(row.get(1)));
+        bookingOf.put(payment.getPaymentId(), Integer.parseInt(row.get(BOOKING_ID)));
         return payment;
     }
 

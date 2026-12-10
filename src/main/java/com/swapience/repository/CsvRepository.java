@@ -125,7 +125,8 @@ public abstract class CsvRepository<T> implements Repository<T> {
     public void load() throws IOException {
         items.clear();
         if (!Files.exists(file)) {
-            LOG.info("No file at " + file + " yet, starting with an empty " + getClass().getSimpleName() + ".");
+            LOG.info("No file at " + file + " yet, starting with an empty "
+                    + getClass().getSimpleName() + ".");
             return;
         }
         final List<String> lines = Files.readAllLines(file, StandardCharsets.UTF_8);

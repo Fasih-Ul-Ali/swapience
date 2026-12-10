@@ -54,7 +54,8 @@ public final class PasswordHasher {
         final byte[] salt = new byte[SALT_LENGTH];
         RANDOM.nextBytes(salt);
         final byte[] key = derive(password, salt);
-        return Base64.getEncoder().encodeToString(salt) + ":" + Base64.getEncoder().encodeToString(key);
+        return Base64.getEncoder().encodeToString(salt) + ":"
+                + Base64.getEncoder().encodeToString(key);
     }
 
     /**

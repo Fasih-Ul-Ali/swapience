@@ -85,11 +85,11 @@ public class Wallet {
      * @return true when the money was taken
      */
     public boolean debit(final double amount) {
-        if (amount <= 0.0d || amount > balance + 0.005d) {
+        if (amount <= 0.0d || amount > balance + Money.TOLERANCE) {
             return false;
         }
         balance = Money.round(balance - amount);
-        assert balance >= -0.005d : "A debit drove a wallet below zero.";
+        assert balance >= -Money.TOLERANCE : "A debit drove a wallet below zero.";
         return true;
     }
 
@@ -114,7 +114,7 @@ public class Wallet {
      * @return true when the money was released
      */
     public boolean releaseHold(final double amount) {
-        if (amount <= 0.0d || amount > heldAmount + 0.005d) {
+        if (amount <= 0.0d || amount > heldAmount + Money.TOLERANCE) {
             return false;
         }
         heldAmount = Money.round(heldAmount - amount);
@@ -128,11 +128,11 @@ public class Wallet {
      * @return true when the hold was dropped
      */
     public boolean settleHold(final double amount) {
-        if (amount <= 0.0d || amount > heldAmount + 0.005d) {
+        if (amount <= 0.0d || amount > heldAmount + Money.TOLERANCE) {
             return false;
         }
         heldAmount = Money.round(heldAmount - amount);
-        assert heldAmount >= -0.005d : "A settlement drove the held amount below zero.";
+        assert heldAmount >= -Money.TOLERANCE : "A settlement drove the held amount below zero.";
         return true;
     }
 

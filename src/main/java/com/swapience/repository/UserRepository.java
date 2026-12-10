@@ -26,6 +26,55 @@ public class UserRepository extends CsvRepository<User> {
         super(directory, "users.csv");
     }
 
+    /*
+     * The column each field sits in, in the order header() writes them. Named rather than
+     * written as numbers at the point of use, because reading row.get(8) tells a reader
+     * nothing, and a column inserted in the middle of the file would otherwise mean
+     * finding and shifting every index by hand.
+     */
+
+    /** Column holding the user id. */
+    private static final int ID = 0;
+
+    /** Column holding STUDENT or ADMIN. */
+    private static final int ROLE = 1;
+
+    /** Column holding the name. */
+    private static final int FULL_NAME = 2;
+
+    /** Column holding the university address. */
+    private static final int EMAIL = 3;
+
+    /** Column holding the salted hash of the password. */
+    private static final int PASSWORD_HASH = 4;
+
+    /** Column holding the semester. */
+    private static final int SEMESTER = 5;
+
+    /** Column holding whether the address has been confirmed. */
+    private static final int IS_VERIFIED = 6;
+
+    /** Column holding the roll number. */
+    private static final int STUDENT_ID = 7;
+
+    /** Column holding the department. */
+    private static final int DEPARTMENT = 8;
+
+    /** Column holding the date the account was opened. */
+    private static final int JOIN_DATE = 9;
+
+    /** Column holding the wallet id. */
+    private static final int WALLET_ID = 10;
+
+    /** Column holding the spendable balance. */
+    private static final int BALANCE = 11;
+
+    /** Column holding the amount held against open bookings. */
+    private static final int HELD_AMOUNT = 12;
+
+    /** Column holding the administrator level, empty for a student. */
+    private static final int ADMIN_LEVEL = 13;
+
     @Override
     protected long idOf(final User item) {
         return item.getUserId();
@@ -58,20 +107,21 @@ public class UserRepository extends CsvRepository<User> {
 
     @Override
     protected User fromRow(final List<String> row) {
-        final int id = Integer.parseInt(row.get(0));
-        final String role = row.get(1).toUpperCase(Locale.ROOT);
+        final int id = Integer.parseInt(row.get(ID));
+        final String role = row.get(ROLE).toUpperCase(Locale.ROOT);
         final User user;
         if (Admin.ROLE.equals(role)) {
-            user = new Admin(id, row.get(2), row.get(3), row.get(4),
-                    Integer.parseInt(row.get(5)), row.get(13));
+            user = new Admin(id, row.get(FULL_NAME), row.get(EMAIL), row.get(PASSWORD_HASH),
+                    Integer.parseInt(row.get(SEMESTER)), row.get(ADMIN_LEVEL));
         } else {
-            final Wallet wallet = new Wallet(Integer.parseInt(row.get(10)),
-                    Double.parseDouble(row.get(11)), Double.parseDouble(row.get(12)));
-            user = new Student(id, row.get(2), row.get(3), row.get(4),
-                    Integer.parseInt(row.get(5)), row.get(7), row.get(8),
-                    LocalDate.parse(row.get(9)), wallet);
+            final Wallet wallet = new Wallet(Integer.parseInt(row.get(WALLET_ID)),
+                    Double.parseDouble(row.get(BALANCE)),
+                    Double.parseDouble(row.get(HELD_AMOUNT)));
+            user = new Student(id, row.get(FULL_NAME), row.get(EMAIL), row.get(PASSWORD_HASH),
+                    Integer.parseInt(row.get(SEMESTER)), row.get(STUDENT_ID),
+                    row.get(DEPARTMENT), LocalDate.parse(row.get(JOIN_DATE)), wallet);
         }
-        user.setVerified(Boolean.parseBoolean(row.get(6)));
+        user.setVerified(Boolean.parseBoolean(row.get(IS_VERIFIED)));
         return user;
     }
 
