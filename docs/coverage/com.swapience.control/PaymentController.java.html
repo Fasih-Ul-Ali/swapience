@@ -1,0 +1,345 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>PaymentController.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">JaCoCo Coverage Report</a> &gt; <a href="index.source.html" class="el_package">com.swapience.control</a> &gt; <span class="el_source">PaymentController.java</span></div><h1>PaymentController.java</h1><pre class="source lang-java linenums">package com.swapience.control;
+
+import com.swapience.entity.Booking;
+import com.swapience.entity.Payment;
+import com.swapience.entity.Student;
+import com.swapience.entity.Wallet;
+import com.swapience.exception.InsufficientBalanceException;
+import com.swapience.exception.SwapienceException;
+import com.swapience.pattern.adapter.GatewayResult;
+import com.swapience.pattern.adapter.PaymentGateway;
+import com.swapience.pattern.factory.PaymentFactory;
+import com.swapience.pattern.observer.ModelEvent;
+import com.swapience.pattern.observer.ModelEventType;
+import com.swapience.pattern.observer.Observable;
+import com.swapience.repository.DataStore;
+import com.swapience.util.Money;
+import com.swapience.util.Validation;
+import java.util.Optional;
+import java.util.concurrent.locks.ReentrantLock;
+import java.util.logging.Level;
+import java.util.logging.Logger;
+
+/**
+ * Moves money: holds it on booking, releases it on delivery, and returns it on a refund.
+ *
+ * &lt;p&gt;Requirements FR9, FR11 and FR12. Every movement runs inside one lock, so a learner
+ * confirming on the interface thread and the background worker confirming for them can
+ * never both pay the same tutor.&lt;/p&gt;
+ */
+public class PaymentController extends Observable {
+
+    /** Logger for this class. */
+<span class="fc" id="L33">    private static final Logger LOG = Logger.getLogger(PaymentController.class.getName());</span>
+
+    /** Every store. */
+    private final DataStore store;
+
+    /** Builds the payment that belongs to a booking. */
+    private final PaymentFactory factory;
+
+    /** Whatever is standing in for real money today. */
+    private final PaymentGateway gateway;
+
+    /** Tells both sides what happened, requirement FR17. */
+    private final NotificationService notifications;
+
+    /** Held while a payment is moved. */
+<span class="fc" id="L48">    private final ReentrantLock lock = new ReentrantLock();</span>
+
+    /**
+     * Creates the controller.
+     *
+     * @param store         every store
+     * @param factory       the payment factory
+     * @param gateway       whatever moves real money, or the demonstration stand in
+     * @param notifications the notification service
+     */
+    public PaymentController(final DataStore store, final PaymentFactory factory,
+                             final PaymentGateway gateway,
+<span class="fc" id="L60">                             final NotificationService notifications) {</span>
+<span class="fc" id="L61">        this.store = Validation.requireNotNull(store, &quot;Store&quot;);</span>
+<span class="fc" id="L62">        this.factory = Validation.requireNotNull(factory, &quot;Factory&quot;);</span>
+<span class="fc" id="L63">        this.gateway = Validation.requireNotNull(gateway, &quot;Gateway&quot;);</span>
+<span class="fc" id="L64">        this.notifications = Validation.requireNotNull(notifications, &quot;Notifications&quot;);</span>
+<span class="fc" id="L65">    }</span>
+
+    /**
+     * Takes the session price from the learner's wallet and holds it, requirement FR9.
+     *
+     * &lt;p&gt;&lt;b&gt;Preconditions.&lt;/b&gt; The booking exists and carries no held payment yet, the
+     * learner has a wallet, and that wallet holds at least the price. A swap booking
+     * passes with a price of zero.&lt;/p&gt;
+     *
+     * &lt;p&gt;&lt;b&gt;Postconditions.&lt;/b&gt; The learner's spendable balance is lower by exactly the
+     * price, the same amount sits in the held part of the wallet, and the payment reads
+     * HELD. If the wallet is short, nothing moves at all and the method throws.&lt;/p&gt;
+     *
+     * &lt;p&gt;&lt;b&gt;Invariant.&lt;/b&gt; Across the call, the learner's balance plus held amount is
+     * unchanged, because the money moved between the two and not out of the wallet.&lt;/p&gt;
+     *
+     * @param b the booking being paid for
+     * @return the held payment
+     * @throws InsufficientBalanceException when the wallet is short
+     * @throws SwapienceException           when the learner or the listing is missing
+     */
+    public Payment holdPayment(final Booking b) throws SwapienceException {
+<span class="fc" id="L87">        Validation.requireNotNull(b, &quot;Booking&quot;);</span>
+<span class="fc" id="L88">        lock.lock();</span>
+        try {
+<span class="fc" id="L90">            final Student learner = learnerOf(b);</span>
+<span class="fc" id="L91">            final Wallet wallet = learner.getWallet();</span>
+<span class="fc" id="L92">            final double totalBefore = Money.round(wallet.getBalance() + wallet.getHeldAmount());</span>
+
+<span class="fc" id="L94">            final Payment payment = paymentFor(b);</span>
+<span class="fc bfc" id="L95" title="All 2 branches covered.">            if (!Payment.STATE_PENDING.equals(payment.getState())) {</span>
+<span class="fc" id="L96">                throw new SwapienceException(&quot;This booking has already been paid for.&quot;);</span>
+            }
+
+<span class="fc" id="L99">            final double amount = payment.getAmount();</span>
+<span class="fc bfc" id="L100" title="All 2 branches covered.">            if (amount &gt; 0.0d) {</span>
+<span class="fc" id="L101">                takeFromWallet(learner, wallet, amount, b.getBookingId());</span>
+            }
+<span class="fc" id="L103">            payment.hold();</span>
+<span class="fc" id="L104">            store.payments().save(payment);</span>
+<span class="fc" id="L105">            store.users().save(learner);</span>
+
+<span class="pc bnc" id="L107" title="All 2 branches missed.">            assert Money.equal(Money.round(wallet.getBalance() + wallet.getHeldAmount()),</span>
+                    totalBefore) : &quot;Holding a payment changed the money in the wallet.&quot;;
+<span class="pc bnc" id="L109" title="All 2 branches missed.">            assert Payment.STATE_HELD.equals(payment.getState())</span>
+                    : &quot;A payment was taken but not marked held.&quot;;
+<span class="fc" id="L111">            LOG.log(Level.INFO, &quot;Held {0} for booking {1}.&quot;,</span>
+<span class="fc" id="L112">                    new Object[]{Money.format(amount), b.getBookingId()});</span>
+<span class="fc" id="L113">            fireEvent(new ModelEvent(ModelEventType.BALANCE_CHANGED, payment,</span>
+<span class="fc" id="L114">                    Money.format(amount) + &quot; is held until the session is confirmed.&quot;));</span>
+<span class="fc" id="L115">            return payment;</span>
+        } finally {
+<span class="fc" id="L117">            lock.unlock();</span>
+        }
+    }
+
+    /**
+     * Returns the booking's payment, creating it on the first attempt.
+     *
+     * &lt;p&gt;The factory decides whether it is a money payment or a swap, so this method does
+     * not need to know which, requirement FR8.&lt;/p&gt;
+     *
+     * @param b the booking
+     * @return the payment, saved and linked to the booking
+     * @throws SwapienceException when the listing behind the booking is missing
+     */
+    private Payment paymentFor(final Booking b) throws SwapienceException {
+<span class="fc" id="L132">        final Payment existing = b.getPayment();</span>
+<span class="fc bfc" id="L133" title="All 2 branches covered.">        if (existing != null) {</span>
+<span class="fc" id="L134">            return existing;</span>
+        }
+<span class="fc" id="L136">        final Payment payment = factory.createFor(listingOf(b), b.getSwapOffer());</span>
+<span class="fc" id="L137">        b.setPayment(payment);</span>
+<span class="fc" id="L138">        store.payments().save(payment);</span>
+<span class="fc" id="L139">        store.payments().link(payment.getPaymentId(), b.getBookingId());</span>
+<span class="fc" id="L140">        return payment;</span>
+    }
+
+    /**
+     * Moves the price out of the learner's spendable balance and into the held part.
+     *
+     * &lt;p&gt;The balance is checked before the gateway is called so that a short wallet never
+     * reaches the payment service, and checked again by the wallet itself, which is the
+     * check that actually moves the money. Extracted from {@link #holdPayment} so that
+     * the three steps, check, capture, hold, are visible as three steps.&lt;/p&gt;
+     *
+     * @param learner   the learner paying
+     * @param wallet    the learner's wallet
+     * @param amount    the price, above zero
+     * @param bookingId the booking the money is held against, used as the reference
+     * @throws InsufficientBalanceException when the wallet is short
+     * @throws SwapienceException           when the payment service refuses the capture
+     */
+    private void takeFromWallet(final Student learner, final Wallet wallet, final double amount,
+                                final int bookingId) throws SwapienceException {
+<span class="fc bfc" id="L160" title="All 2 branches covered.">        if (wallet.getBalance() + Money.TOLERANCE &lt; amount) {</span>
+<span class="fc" id="L161">            throw new InsufficientBalanceException(wallet.getBalance(), amount);</span>
+        }
+<span class="fc" id="L163">        final GatewayResult result = gateway.capture(learner.getEmail(), amount,</span>
+                &quot;booking-&quot; + bookingId);
+<span class="pc bpc" id="L165" title="1 of 2 branches missed.">        if (!result.isSuccessful()) {</span>
+<span class="nc" id="L166">            throw new SwapienceException(result.getMessage());</span>
+        }
+<span class="pc bpc" id="L168" title="1 of 2 branches missed.">        if (!wallet.hold(amount)) {</span>
+<span class="nc" id="L169">            throw new InsufficientBalanceException(wallet.getBalance(), amount);</span>
+        }
+<span class="fc" id="L171">    }</span>
+
+    /**
+     * Pays the held money to the tutor less the platform fee, requirement FR11.
+     *
+     * &lt;p&gt;&lt;b&gt;Preconditions.&lt;/b&gt; The booking carries a held payment, and both students
+     * still exist.&lt;/p&gt;
+     *
+     * &lt;p&gt;&lt;b&gt;Postconditions.&lt;/b&gt; The learner's held amount is lower by the full price, the
+     * tutor's balance is higher by the price less the fee, and the payment reads RELEASED.
+     * The fee the platform keeps is never larger than the payment.&lt;/p&gt;
+     *
+     * @param b the booking being settled
+     * @return true when the money moved
+     * @throws SwapienceException when the booking carries no held payment
+     */
+    public boolean releaseToTutor(final Booking b) throws SwapienceException {
+<span class="fc" id="L188">        Validation.requireNotNull(b, &quot;Booking&quot;);</span>
+<span class="fc" id="L189">        lock.lock();</span>
+        try {
+<span class="fc" id="L191">            final Payment payment = heldPaymentOf(b);</span>
+<span class="fc" id="L192">            final Student learner = learnerOf(b);</span>
+<span class="fc" id="L193">            final Student tutor = tutorOf(b);</span>
+<span class="fc" id="L194">            final double amount = payment.getAmount();</span>
+
+<span class="pc bpc" id="L196" title="1 of 4 branches missed.">            if (amount &gt; 0.0d &amp;&amp; !learner.getWallet().settleHold(amount)) {</span>
+<span class="nc" id="L197">                throw new SwapienceException(&quot;The money for this booking is no longer held.&quot;);</span>
+            }
+<span class="fc" id="L199">            payment.release();</span>
+<span class="fc" id="L200">            final double share = payment.tutorShare();</span>
+<span class="fc bfc" id="L201" title="All 2 branches covered.">            if (share &gt; 0.0d) {</span>
+<span class="fc" id="L202">                tutor.getWallet().credit(share);</span>
+            }
+<span class="fc" id="L204">            store.payments().save(payment);</span>
+<span class="fc" id="L205">            store.users().save(learner);</span>
+<span class="fc" id="L206">            store.users().save(tutor);</span>
+
+<span class="pc bnc" id="L208" title="All 2 branches missed.">            assert payment.getPlatformFee() &lt;= amount + Money.TOLERANCE</span>
+                    : &quot;The platform fee came out larger than the payment.&quot;;
+<span class="pc bnc" id="L210" title="All 2 branches missed.">            assert Payment.STATE_RELEASED.equals(payment.getState())</span>
+                    : &quot;A payment was paid out but not marked released.&quot;;
+<span class="fc" id="L212">            LOG.log(Level.INFO, &quot;Released {0} to tutor {1}, fee {2}.&quot;,</span>
+<span class="fc" id="L213">                    new Object[]{Money.format(share), tutor.getEmail(),</span>
+<span class="fc" id="L214">                        Money.format(payment.getPlatformFee())});</span>
+<span class="fc" id="L215">            notifications.send(tutor, &quot;You have been paid &quot; + Money.format(share)</span>
+<span class="fc" id="L216">                    + &quot; for session &quot; + b.getBookingId() + &quot;.&quot;);</span>
+<span class="fc" id="L217">            notifications.send(learner, &quot;Session &quot; + b.getBookingId()</span>
+                    + &quot; is complete and the tutor has been paid.&quot;);
+<span class="fc" id="L219">            fireEvent(new ModelEvent(ModelEventType.BALANCE_CHANGED, payment,</span>
+                    &quot;Payment released to the tutor.&quot;));
+<span class="fc" id="L221">            return true;</span>
+        } finally {
+<span class="fc" id="L223">            lock.unlock();</span>
+        }
+    }
+
+    /**
+     * Returns the held money to the learner, requirement FR12.
+     *
+     * &lt;p&gt;&lt;b&gt;Preconditions.&lt;/b&gt; The booking carries a held payment and the learner exists.&lt;/p&gt;
+     *
+     * &lt;p&gt;&lt;b&gt;Postconditions.&lt;/b&gt; The learner's held amount is lower by the price and their
+     * spendable balance is higher by the same, so the wallet total is unchanged. The
+     * payment reads REFUNDED and the platform keeps nothing.&lt;/p&gt;
+     *
+     * @param b the booking being refunded
+     * @return true when the money moved
+     * @throws SwapienceException when the booking carries no held payment
+     */
+    public boolean processRefund(final Booking b) throws SwapienceException {
+<span class="fc" id="L241">        Validation.requireNotNull(b, &quot;Booking&quot;);</span>
+<span class="fc" id="L242">        lock.lock();</span>
+        try {
+<span class="fc" id="L244">            final Payment payment = heldPaymentOf(b);</span>
+<span class="fc" id="L245">            final Student learner = learnerOf(b);</span>
+<span class="fc" id="L246">            final double amount = payment.getAmount();</span>
+<span class="fc" id="L247">            final double totalBefore = Money.round(</span>
+<span class="fc" id="L248">                    learner.getWallet().getBalance() + learner.getWallet().getHeldAmount());</span>
+
+<span class="pc bpc" id="L250" title="1 of 2 branches missed.">            if (amount &gt; 0.0d) {</span>
+<span class="fc" id="L251">                final GatewayResult result = gateway.refund(&quot;booking-&quot; + b.getBookingId(), amount);</span>
+<span class="pc bpc" id="L252" title="1 of 2 branches missed.">                if (!result.isSuccessful()) {</span>
+<span class="nc" id="L253">                    throw new SwapienceException(result.getMessage());</span>
+                }
+<span class="pc bpc" id="L255" title="1 of 2 branches missed.">                if (!learner.getWallet().releaseHold(amount)) {</span>
+<span class="nc" id="L256">                    throw new SwapienceException(&quot;The money for this booking is no longer held.&quot;);</span>
+                }
+            }
+<span class="fc" id="L259">            payment.refund();</span>
+<span class="fc" id="L260">            store.payments().save(payment);</span>
+<span class="fc" id="L261">            store.users().save(learner);</span>
+
+<span class="pc bnc" id="L263" title="All 2 branches missed.">            assert Money.equal(Money.round(learner.getWallet().getBalance()</span>
+<span class="nc" id="L264">                    + learner.getWallet().getHeldAmount()), totalBefore)</span>
+                    : &quot;A refund changed the money in the wallet.&quot;;
+<span class="pc bnc" id="L266" title="All 2 branches missed.">            assert payment.getPlatformFee() == 0.0d : &quot;A refund left a fee behind.&quot;;</span>
+<span class="fc" id="L267">            LOG.log(Level.INFO, &quot;Refunded {0} for booking {1}.&quot;,</span>
+<span class="fc" id="L268">                    new Object[]{Money.format(amount), b.getBookingId()});</span>
+<span class="fc" id="L269">            notifications.send(learner, Money.format(amount)</span>
+<span class="fc" id="L270">                    + &quot; has been returned to your wallet for session &quot; + b.getBookingId() + &quot;.&quot;);</span>
+<span class="fc" id="L271">            fireEvent(new ModelEvent(ModelEventType.BALANCE_CHANGED, payment, &quot;Payment returned.&quot;));</span>
+<span class="fc" id="L272">            return true;</span>
+        } finally {
+<span class="fc" id="L274">            lock.unlock();</span>
+        }
+    }
+
+    /**
+     * Adds money to a student's wallet, so a learner has something to pay with.
+     *
+     * @param student the student
+     * @param amount  the amount to add, above zero
+     * @return the new spendable balance
+     * @throws SwapienceException when the gateway refuses
+     */
+    public double topUp(final Student student, final double amount) throws SwapienceException {
+<span class="fc" id="L287">        Validation.requireNotNull(student, &quot;Student&quot;);</span>
+<span class="fc" id="L288">        Validation.requirePositive(amount, &quot;Amount&quot;);</span>
+<span class="fc" id="L289">        final GatewayResult result = gateway.capture(student.getEmail(), amount,</span>
+<span class="fc" id="L290">                &quot;topup-&quot; + student.getUserId());</span>
+<span class="pc bpc" id="L291" title="1 of 2 branches missed.">        if (!result.isSuccessful()) {</span>
+<span class="nc" id="L292">            throw new SwapienceException(result.getMessage());</span>
+        }
+<span class="fc" id="L294">        student.getWallet().credit(amount);</span>
+<span class="fc" id="L295">        store.users().save(student);</span>
+<span class="fc" id="L296">        LOG.log(Level.INFO, &quot;Topped up {0} by {1}.&quot;,</span>
+<span class="fc" id="L297">                new Object[]{student.getEmail(), Money.format(amount)});</span>
+<span class="fc" id="L298">        fireEvent(new ModelEvent(ModelEventType.BALANCE_CHANGED, student.getWallet(),</span>
+                &quot;Wallet topped up.&quot;));
+<span class="fc" id="L300">        return student.getWallet().getBalance();</span>
+    }
+
+    /**
+     * Returns the gateway in use, so a screen can say whether real money moves.
+     *
+     * @return the payment gateway
+     */
+    public PaymentGateway getGateway() {
+<span class="nc" id="L309">        return gateway;</span>
+    }
+
+    private Payment heldPaymentOf(final Booking b) throws SwapienceException {
+<span class="fc" id="L313">        final Payment payment = b.getPayment();</span>
+<span class="pc bpc" id="L314" title="1 of 4 branches missed.">        if (payment == null || !Payment.STATE_HELD.equals(payment.getState())) {</span>
+<span class="fc" id="L315">            throw new SwapienceException(&quot;Booking &quot; + b.getBookingId()</span>
+                    + &quot; does not have a payment waiting to be settled.&quot;);
+        }
+<span class="fc" id="L318">        return payment;</span>
+    }
+
+    private Student learnerOf(final Booking b) throws SwapienceException {
+<span class="fc" id="L322">        return studentOf(b.getLearnerId(), &quot;learner&quot;);</span>
+    }
+
+    private Student tutorOf(final Booking b) throws SwapienceException {
+<span class="fc" id="L326">        return studentOf(b.getTutorId(), &quot;tutor&quot;);</span>
+    }
+
+    private Student studentOf(final int userId, final String role) throws SwapienceException {
+<span class="fc" id="L330">        final Optional&lt;Student&gt; student = store.users().findById(userId)</span>
+<span class="fc" id="L331">                .filter(Student.class::isInstance)</span>
+<span class="fc" id="L332">                .map(Student.class::cast);</span>
+<span class="pc bpc" id="L333" title="1 of 2 branches missed.">        if (student.isEmpty()) {</span>
+<span class="nc" id="L334">            throw new SwapienceException(&quot;The &quot; + role + &quot; on this booking no longer exists.&quot;);</span>
+        }
+<span class="fc" id="L336">        return student.get();</span>
+    }
+
+    private com.swapience.entity.SessionListing listingOf(final Booking b)
+            throws SwapienceException {
+<span class="fc" id="L341">        return store.listings().findById(b.getListingId())</span>
+<span class="pc" id="L342">                .orElseThrow(() -&gt; new SwapienceException(&quot;That listing no longer exists.&quot;));</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.12.202403310830</span></div></body></html>

@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>ProfileData.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">JaCoCo Coverage Report</a> &gt; <a href="index.source.html" class="el_package">com.swapience.entity</a> &gt; <span class="el_source">ProfileData.java</span></div><h1>ProfileData.java</h1><pre class="source lang-java linenums">package com.swapience.entity;
+
+import com.swapience.util.Validation;
+
+/**
+ * The details a student types on the registration or profile screen.
+ *
+ * &lt;p&gt;Carried as one object because {@code AuthController.register} and
+ * {@code User.updateProfile} both take it in the approved design. Passing one object
+ * rather than five separate strings also means adding a field later does not change
+ * either signature.&lt;/p&gt;
+ */
+public class ProfileData {
+
+    /** The student's full name. */
+    private final String fullName;
+
+    /** The university address. */
+    private final String email;
+
+    /** The password typed on the form, never stored in this form. */
+    private final char[] password;
+
+    /** The semester the student is in. */
+    private final int semester;
+
+    /** The department the student belongs to. */
+    private final String department;
+
+    /**
+     * Creates the details.
+     *
+     * @param fullName   the student's full name
+     * @param email      the university address
+     * @param password   the password typed on the form
+     * @param semester   the semester the student is in
+     * @param department the department the student belongs to
+     */
+    public ProfileData(final String fullName, final String email, final char[] password,
+<span class="fc" id="L40">                       final int semester, final String department) {</span>
+<span class="fc" id="L41">        this.fullName = Validation.requireText(fullName, &quot;Full name&quot;);</span>
+<span class="fc" id="L42">        this.email = Validation.requireText(email, &quot;Email&quot;);</span>
+<span class="pc bpc" id="L43" title="1 of 2 branches missed.">        this.password = password == null ? new char[0] : password.clone();</span>
+<span class="fc" id="L44">        this.semester = semester;</span>
+<span class="pc bpc" id="L45" title="1 of 2 branches missed.">        this.department = department == null ? &quot;&quot; : department.trim();</span>
+<span class="fc" id="L46">    }</span>
+
+    /**
+     * Returns the student's full name.
+     *
+     * @return the full name
+     */
+    public String getFullName() {
+<span class="fc" id="L54">        return fullName;</span>
+    }
+
+    /**
+     * Returns the university address.
+     *
+     * @return the email
+     */
+    public String getEmail() {
+<span class="fc" id="L63">        return email;</span>
+    }
+
+    /**
+     * Returns a copy of the password, so the caller cannot clear the original.
+     *
+     * @return the password
+     */
+    public char[] getPassword() {
+<span class="fc" id="L72">        return password.clone();</span>
+    }
+
+    /**
+     * Returns the semester the student is in.
+     *
+     * @return the semester
+     */
+    public int getSemester() {
+<span class="fc" id="L81">        return semester;</span>
+    }
+
+    /**
+     * Returns the department the student belongs to.
+     *
+     * @return the department, never null
+     */
+    public String getDepartment() {
+<span class="fc" id="L90">        return department;</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.12.202403310830</span></div></body></html>

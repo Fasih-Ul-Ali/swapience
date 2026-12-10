@@ -1,0 +1,171 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>CsvRepository.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">JaCoCo Coverage Report</a> &gt; <a href="index.source.html" class="el_package">com.swapience.repository</a> &gt; <span class="el_source">CsvRepository.java</span></div><h1>CsvRepository.java</h1><pre class="source lang-java linenums">package com.swapience.repository;
+
+import com.swapience.util.CsvUtil;
+import com.swapience.util.Validation;
+import java.io.IOException;
+import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.StandardCopyOption;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Map;
+import java.util.Optional;
+import java.util.concurrent.ConcurrentHashMap;
+import java.util.logging.Level;
+import java.util.logging.Logger;
+
+/**
+ * A store that keeps objects in memory and writes them to one comma separated file.
+ *
+ * &lt;p&gt;Reads are served from a {@link ConcurrentHashMap}, which is what lets the escrow
+ * worker read sessions while the interface thread writes one. Saving writes to a
+ * temporary file first and then moves it over the real one, so a crash halfway through
+ * leaves the previous file whole rather than half a file that cannot be read.&lt;/p&gt;
+ *
+ * @param &lt;T&gt; the kind of object stored
+ */
+public abstract class CsvRepository&lt;T&gt; implements Repository&lt;T&gt; {
+
+    /** Logger for this class. */
+<span class="fc" id="L31">    private static final Logger LOG = Logger.getLogger(CsvRepository.class.getName());</span>
+
+    /** The objects, by identifier. */
+<span class="fc" id="L34">    private final Map&lt;Long, T&gt; items = new ConcurrentHashMap&lt;&gt;();</span>
+
+    /** The file this store reads and writes. */
+    private final Path file;
+
+    /**
+     * Creates a store over one file.
+     *
+     * @param directory the folder holding the data files
+     * @param fileName  the file name, for example {@code users.csv}
+     */
+<span class="fc" id="L45">    protected CsvRepository(final String directory, final String fileName) {</span>
+<span class="fc" id="L46">        this.file = Path.of(Validation.requireText(directory, &quot;Data directory&quot;),</span>
+<span class="fc" id="L47">                Validation.requireText(fileName, &quot;File name&quot;));</span>
+<span class="fc" id="L48">    }</span>
+
+    /**
+     * Returns the identifier of an object.
+     *
+     * @param item the object
+     * @return its identifier
+     */
+    protected abstract long idOf(T item);
+
+    /**
+     * Returns the first line of the file, naming the columns.
+     *
+     * @return the header line
+     */
+    protected abstract String header();
+
+    /**
+     * Turns an object into its columns.
+     *
+     * @param item the object
+     * @return the column values, in the order the header names them
+     */
+    protected abstract List&lt;String&gt; toRow(T item);
+
+    /**
+     * Builds an object from its columns.
+     *
+     * @param row the column values
+     * @return the object
+     */
+    protected abstract T fromRow(List&lt;String&gt; row);
+
+    @Override
+    public T save(final T item) {
+<span class="fc" id="L83">        Validation.requireNotNull(item, &quot;Item&quot;);</span>
+<span class="fc" id="L84">        items.put(idOf(item), item);</span>
+<span class="fc" id="L85">        return item;</span>
+    }
+
+    @Override
+    public Optional&lt;T&gt; findById(final long id) {
+<span class="fc" id="L90">        return Optional.ofNullable(items.get(id));</span>
+    }
+
+    @Override
+    public List&lt;T&gt; findAll() {
+<span class="fc" id="L95">        return new ArrayList&lt;&gt;(items.values());</span>
+    }
+
+    @Override
+    public boolean deleteById(final long id) {
+<span class="nc bnc" id="L100" title="All 2 branches missed.">        return items.remove(id) != null;</span>
+    }
+
+    @Override
+    public int count() {
+<span class="fc" id="L105">        return items.size();</span>
+    }
+
+    /**
+     * Returns the file this store reads and writes.
+     *
+     * @return the path
+     */
+    public Path getFile() {
+<span class="nc" id="L114">        return file;</span>
+    }
+
+    /**
+     * Reads the file into memory.
+     *
+     * &lt;p&gt;A missing file is not an error: the first run of the application has no data
+     * yet, and an empty store is the right starting point.&lt;/p&gt;
+     *
+     * @throws IOException when the file exists but cannot be read
+     */
+    public void load() throws IOException {
+<span class="fc" id="L126">        items.clear();</span>
+<span class="fc bfc" id="L127" title="All 2 branches covered.">        if (!Files.exists(file)) {</span>
+<span class="fc" id="L128">            LOG.log(Level.INFO, &quot;No file at {0} yet, starting with an empty {1}.&quot;,</span>
+<span class="fc" id="L129">                    new Object[]{file, getClass().getSimpleName()});</span>
+<span class="fc" id="L130">            return;</span>
+        }
+<span class="fc" id="L132">        final List&lt;String&gt; lines = Files.readAllLines(file, StandardCharsets.UTF_8);</span>
+<span class="fc bfc" id="L133" title="All 2 branches covered.">        for (int i = 1; i &lt; lines.size(); i++) {</span>
+<span class="fc" id="L134">            final String line = lines.get(i);</span>
+<span class="pc bpc" id="L135" title="1 of 2 branches missed.">            if (line.trim().isEmpty()) {</span>
+<span class="nc" id="L136">                continue;</span>
+            }
+            try {
+<span class="fc" id="L139">                final T item = fromRow(CsvUtil.split(line));</span>
+<span class="fc" id="L140">                items.put(idOf(item), item);</span>
+<span class="fc" id="L141">            } catch (final RuntimeException e) {</span>
+                // One damaged row must not stop the application from opening. Report it
+                // and carry on, so the rest of the data is still usable.
+<span class="fc" id="L144">                LOG.log(Level.WARNING, &quot;Skipping line &quot; + (i + 1) + &quot; of &quot; + file + &quot;.&quot;, e);</span>
+<span class="fc" id="L145">            }</span>
+        }
+<span class="fc" id="L147">        LOG.log(Level.INFO, &quot;Loaded {0} rows from {1}.&quot;,</span>
+<span class="fc" id="L148">                new Object[]{items.size(), file});</span>
+<span class="fc" id="L149">    }</span>
+
+    /**
+     * Writes memory back to the file.
+     *
+     * @throws IOException when the file cannot be written
+     */
+    public void flush() throws IOException {
+<span class="fc" id="L157">        final Path directory = file.getParent();</span>
+<span class="pc bpc" id="L158" title="1 of 2 branches missed.">        if (directory != null) {</span>
+<span class="fc" id="L159">            Files.createDirectories(directory);</span>
+        }
+<span class="fc" id="L161">        final List&lt;String&gt; lines = new ArrayList&lt;&gt;(items.size() + 1);</span>
+<span class="fc" id="L162">        lines.add(header());</span>
+<span class="fc bfc" id="L163" title="All 2 branches covered.">        for (final T item : items.values()) {</span>
+<span class="fc" id="L164">            lines.add(CsvUtil.join(toRow(item)));</span>
+<span class="fc" id="L165">        }</span>
+<span class="fc" id="L166">        final Path temporary = file.resolveSibling(file.getFileName() + &quot;.tmp&quot;);</span>
+<span class="fc" id="L167">        Files.write(temporary, lines, StandardCharsets.UTF_8);</span>
+<span class="fc" id="L168">        Files.move(temporary, file, StandardCopyOption.REPLACE_EXISTING);</span>
+<span class="fc" id="L169">    }</span>
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.12.202403310830</span></div></body></html>

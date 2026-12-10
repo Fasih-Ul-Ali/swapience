@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>GatewayResult.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">JaCoCo Coverage Report</a> &gt; <a href="index.source.html" class="el_package">com.swapience.pattern.adapter</a> &gt; <span class="el_source">GatewayResult.java</span></div><h1>GatewayResult.java</h1><pre class="source lang-java linenums">package com.swapience.pattern.adapter;
+
+import com.swapience.util.Validation;
+
+/**
+ * What a payment gateway answers when money is taken or given back.
+ *
+ * &lt;p&gt;Immutable, so a result can be logged and returned with no chance of a caller
+ * changing it on the way out.&lt;/p&gt;
+ */
+public final class GatewayResult {
+
+    /** Whether the gateway accepted the movement. */
+    private final boolean successful;
+
+    /** The gateway's own reference for the movement. */
+    private final String reference;
+
+    /** A line to show the student or write to the log. */
+    private final String message;
+
+<span class="fc" id="L22">    private GatewayResult(final boolean successful, final String reference, final String message) {</span>
+<span class="fc" id="L23">        this.successful = successful;</span>
+<span class="pc bpc" id="L24" title="1 of 2 branches missed.">        this.reference = reference == null ? &quot;&quot; : reference;</span>
+<span class="fc" id="L25">        this.message = Validation.requireText(message, &quot;Message&quot;);</span>
+<span class="fc" id="L26">    }</span>
+
+    /**
+     * Builds a successful result.
+     *
+     * @param reference the gateway's reference
+     * @param message   a line to show or log
+     * @return the result
+     */
+    public static GatewayResult success(final String reference, final String message) {
+<span class="fc" id="L36">        return new GatewayResult(true, reference, message);</span>
+    }
+
+    /**
+     * Builds a failed result.
+     *
+     * @param message why the gateway refused
+     * @return the result
+     */
+    public static GatewayResult failure(final String message) {
+<span class="fc" id="L46">        return new GatewayResult(false, &quot;&quot;, message);</span>
+    }
+
+    /**
+     * Reports whether the gateway accepted the movement.
+     *
+     * @return true when the movement went through
+     */
+    public boolean isSuccessful() {
+<span class="fc" id="L55">        return successful;</span>
+    }
+
+    /**
+     * Returns the gateway's own reference.
+     *
+     * @return the reference, never null
+     */
+    public String getReference() {
+<span class="fc" id="L64">        return reference;</span>
+    }
+
+    /**
+     * Returns a line to show the student or write to the log.
+     *
+     * @return the message
+     */
+    public String getMessage() {
+<span class="fc" id="L73">        return message;</span>
+    }
+
+    @Override
+    public String toString() {
+<span class="nc bnc" id="L78" title="All 2 branches missed.">        return (successful ? &quot;accepted&quot; : &quot;refused&quot;) + &quot;: &quot; + message;</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.12.202403310830</span></div></body></html>

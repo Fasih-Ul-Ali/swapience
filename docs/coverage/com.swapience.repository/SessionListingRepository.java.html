@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>SessionListingRepository.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">JaCoCo Coverage Report</a> &gt; <a href="index.source.html" class="el_package">com.swapience.repository</a> &gt; <span class="el_source">SessionListingRepository.java</span></div><h1>SessionListingRepository.java</h1><pre class="source lang-java linenums">package com.swapience.repository;
+
+import com.swapience.entity.SessionListing;
+import java.util.List;
+
+/** Stores the tutors' offers in {@code listings.csv}. */
+public class SessionListingRepository extends CsvRepository&lt;SessionListing&gt; {
+
+    /**
+     * Creates the store.
+     *
+     * @param directory the folder holding the data files
+     */
+    public SessionListingRepository(final String directory) {
+<span class="fc" id="L15">        super(directory, &quot;listings.csv&quot;);</span>
+<span class="fc" id="L16">    }</span>
+
+    /*
+     * The column each field sits in, in the order header() writes them. Named so
+     * that a reader can see which field is being read, and so that inserting a
+     * column does not mean shifting numbers by hand across the class.
+     */
+
+    /** Column holding the listing id. */
+    private static final int LISTING_ID = 0;
+
+    /** Column holding the profile id. */
+    private static final int PROFILE_ID = 1;
+
+    /** Column holding the skill id. */
+    private static final int SKILL_ID = 2;
+
+    /** Column holding the title. */
+    private static final int TITLE = 3;
+
+    /** Column holding the description. */
+    private static final int DESCRIPTION = 4;
+
+    /** Column holding the duration minutes. */
+    private static final int DURATION_MINUTES = 5;
+
+    /** Column holding the price. */
+    private static final int PRICE = 6;
+
+    /** Column holding the accepts swap. */
+    private static final int ACCEPTS_SWAP = 7;
+
+    /** Column holding the is active. */
+    private static final int IS_ACTIVE = 8;
+    @Override
+    protected long idOf(final SessionListing item) {
+<span class="fc" id="L52">        return item.getListingId();</span>
+    }
+
+    @Override
+    protected String header() {
+<span class="fc" id="L57">        return &quot;listing_id,profile_id,skill_id,title,description,duration_minutes,&quot;</span>
+                + &quot;price,accepts_swap,is_active&quot;;
+    }
+
+    @Override
+    protected List&lt;String&gt; toRow(final SessionListing item) {
+<span class="fc" id="L63">        return List.of(</span>
+<span class="fc" id="L64">                String.valueOf(item.getListingId()), String.valueOf(item.getProfileId()),</span>
+<span class="fc" id="L65">                String.valueOf(item.getSkillId()), item.getTitle(), item.getDescription(),</span>
+<span class="fc" id="L66">                String.valueOf(item.getDurationMinutes()), String.valueOf(item.getPrice()),</span>
+<span class="fc" id="L67">                String.valueOf(item.isAcceptsSwap()), String.valueOf(item.isActive()));</span>
+    }
+
+    @Override
+    protected SessionListing fromRow(final List&lt;String&gt; row) {
+<span class="fc" id="L72">        final SessionListing listing = new SessionListing(</span>
+<span class="fc" id="L73">                Integer.parseInt(row.get(LISTING_ID)), Integer.parseInt(row.get(PROFILE_ID)),</span>
+<span class="fc" id="L74">                Integer.parseInt(row.get(SKILL_ID)), row.get(TITLE), row.get(DESCRIPTION),</span>
+<span class="fc" id="L75">                Integer.parseInt(row.get(DURATION_MINUTES)), Double.parseDouble(row.get(PRICE)),</span>
+<span class="fc" id="L76">                Boolean.parseBoolean(row.get(ACCEPTS_SWAP)));</span>
+<span class="fc" id="L77">        listing.setActive(Boolean.parseBoolean(row.get(IS_ACTIVE)));</span>
+<span class="fc" id="L78">        return listing;</span>
+    }
+
+    /**
+     * Returns the listings published from one profile.
+     *
+     * @param profileId the profile
+     * @return the listings
+     */
+    public List&lt;SessionListing&gt; findByProfile(final int profileId) {
+<span class="pc bpc" id="L88" title="1 of 2 branches missed.">        return findAll().stream().filter(l -&gt; l.getProfileId() == profileId).toList();</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.12.202403310830</span></div></body></html>

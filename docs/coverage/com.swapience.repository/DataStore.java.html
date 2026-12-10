@@ -1,0 +1,425 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>DataStore.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">JaCoCo Coverage Report</a> &gt; <a href="index.source.html" class="el_package">com.swapience.repository</a> &gt; <span class="el_source">DataStore.java</span></div><h1>DataStore.java</h1><pre class="source lang-java linenums">package com.swapience.repository;
+
+import com.swapience.entity.Booking;
+import com.swapience.entity.Notification;
+import com.swapience.entity.Payment;
+import com.swapience.entity.Review;
+import com.swapience.entity.SessionListing;
+import com.swapience.entity.Skill;
+import com.swapience.entity.Student;
+import com.swapience.entity.SwapOffer;
+import com.swapience.entity.TutorProfile;
+import com.swapience.entity.User;
+import com.swapience.pattern.singleton.AppConfig;
+import com.swapience.util.IdGenerator;
+import java.io.IOException;
+import java.util.List;
+import java.util.Map;
+import java.util.logging.Level;
+import java.util.logging.Logger;
+import java.util.stream.Collectors;
+
+/**
+ * Holds every store, loads them in the right order, and puts the objects back together.
+ *
+ * &lt;p&gt;The files are flat, so a booking's payment, swap offer and review live in their own
+ * files with the booking's number beside them. Reading them is only half the job: the
+ * other half is {@link #rebuildRelationships()}, which hands each booking its payment,
+ * each student their tutor profile, and each profile its skills, so that the object graph
+ * after a restart is the one the class diagram draws.&lt;/p&gt;
+ */
+public class DataStore {
+
+    /** Logger for this class. */
+<span class="fc" id="L34">    private static final Logger LOG = Logger.getLogger(DataStore.class.getName());</span>
+
+    /** The students and administrators. */
+    private final UserRepository users;
+
+    /** The shared skill catalogue. */
+    private final SkillRepository skills;
+
+    /** The teaching side of student accounts. */
+    private final TutorProfileRepository profiles;
+
+    /** The tutors' offers. */
+    private final SessionListingRepository listings;
+
+    /** The booked sessions. */
+    private final BookingRepository bookings;
+
+    /** The money attached to bookings. */
+    private final PaymentRepository payments;
+
+    /** The skill swap offers. */
+    private final SwapOfferRepository swapOffers;
+
+    /** The learners' reviews. */
+    private final ReviewRepository reviews;
+
+    /** The messages sent to users. */
+    private final NotificationRepository notifications;
+
+    /** Identifiers for users. */
+<span class="fc" id="L64">    private final IdGenerator userIds = new IdGenerator(0L);</span>
+
+    /** Identifiers for skills. */
+<span class="fc" id="L67">    private final IdGenerator skillIds = new IdGenerator(0L);</span>
+
+    /** Identifiers for listings. */
+<span class="fc" id="L70">    private final IdGenerator listingIds = new IdGenerator(0L);</span>
+
+    /** Identifiers for bookings. */
+<span class="fc" id="L73">    private final IdGenerator bookingIds = new IdGenerator(0L);</span>
+
+    /** Identifiers for payments. */
+<span class="fc" id="L76">    private final IdGenerator paymentIds = new IdGenerator(0L);</span>
+
+    /** Identifiers for swap offers. */
+<span class="fc" id="L79">    private final IdGenerator offerIds = new IdGenerator(0L);</span>
+
+    /** Identifiers for reviews. */
+<span class="fc" id="L82">    private final IdGenerator reviewIds = new IdGenerator(0L);</span>
+
+    /** Identifiers for notifications. */
+<span class="fc" id="L85">    private final IdGenerator notificationIds = new IdGenerator(0L);</span>
+
+    /** Identifiers for wallets. */
+<span class="fc" id="L88">    private final IdGenerator walletIds = new IdGenerator(0L);</span>
+
+    /**
+     * Creates every store under one folder.
+     *
+     * @param directory the folder holding the data files
+     */
+<span class="fc" id="L95">    public DataStore(final String directory) {</span>
+<span class="fc" id="L96">        this.users = new UserRepository(directory);</span>
+<span class="fc" id="L97">        this.skills = new SkillRepository(directory);</span>
+<span class="fc" id="L98">        this.profiles = new TutorProfileRepository(directory);</span>
+<span class="fc" id="L99">        this.listings = new SessionListingRepository(directory);</span>
+<span class="fc" id="L100">        this.bookings = new BookingRepository(directory);</span>
+<span class="fc" id="L101">        this.payments = new PaymentRepository(directory);</span>
+<span class="fc" id="L102">        this.swapOffers = new SwapOfferRepository(directory);</span>
+<span class="fc" id="L103">        this.reviews = new ReviewRepository(directory);</span>
+<span class="fc" id="L104">        this.notifications = new NotificationRepository(directory);</span>
+<span class="fc" id="L105">    }</span>
+
+    /**
+     * Creates every store under the folder named in the settings.
+     *
+     * @return a store over the configured folder
+     */
+    public static DataStore fromConfig() {
+<span class="nc" id="L113">        return new DataStore(AppConfig.getInstance().getDataDirectory());</span>
+    }
+
+    /**
+     * Reads every file, moves the counters past what was read, and rebuilds the links.
+     *
+     * @throws IOException when a file exists but cannot be read
+     */
+    public void loadAll() throws IOException {
+<span class="fc" id="L122">        users.load();</span>
+<span class="fc" id="L123">        skills.load();</span>
+<span class="fc" id="L124">        profiles.load();</span>
+<span class="fc" id="L125">        listings.load();</span>
+<span class="fc" id="L126">        bookings.load();</span>
+<span class="fc" id="L127">        payments.load();</span>
+<span class="fc" id="L128">        swapOffers.load();</span>
+<span class="fc" id="L129">        reviews.load();</span>
+<span class="fc" id="L130">        notifications.load();</span>
+
+<span class="fc" id="L132">        users.findAll().forEach(u -&gt; userIds.observe(u.getUserId()));</span>
+<span class="fc" id="L133">        users.findStudents().forEach(s -&gt; walletIds.observe(s.getWallet().getWalletId()));</span>
+<span class="fc" id="L134">        skills.findAll().forEach(s -&gt; skillIds.observe(s.getSkillId()));</span>
+<span class="fc" id="L135">        listings.findAll().forEach(l -&gt; listingIds.observe(l.getListingId()));</span>
+<span class="fc" id="L136">        bookings.findAll().forEach(b -&gt; bookingIds.observe(b.getBookingId()));</span>
+<span class="fc" id="L137">        payments.findAll().forEach(p -&gt; paymentIds.observe(p.getPaymentId()));</span>
+<span class="fc" id="L138">        swapOffers.findAll().forEach(o -&gt; offerIds.observe(o.getOfferId()));</span>
+<span class="fc" id="L139">        reviews.findAll().forEach(r -&gt; reviewIds.observe(r.getReviewId()));</span>
+<span class="fc" id="L140">        notifications.findAll().forEach(n -&gt; notificationIds.observe(n.getNotificationId()));</span>
+
+<span class="fc" id="L142">        rebuildRelationships();</span>
+<span class="fc" id="L143">        LOG.log(Level.INFO, &quot;Loaded {0} users, {1} listings and {2} bookings.&quot;,</span>
+<span class="fc" id="L144">                new Object[]{users.count(), listings.count(), bookings.count()});</span>
+<span class="fc" id="L145">    }</span>
+
+    /**
+     * Writes every file.
+     *
+     * @throws IOException when a file cannot be written
+     */
+    public void saveAll() throws IOException {
+<span class="fc" id="L153">        users.flush();</span>
+<span class="fc" id="L154">        skills.flush();</span>
+<span class="fc" id="L155">        profiles.flush();</span>
+<span class="fc" id="L156">        listings.flush();</span>
+<span class="fc" id="L157">        bookings.flush();</span>
+<span class="fc" id="L158">        payments.flush();</span>
+<span class="fc" id="L159">        swapOffers.flush();</span>
+<span class="fc" id="L160">        reviews.flush();</span>
+<span class="fc" id="L161">        notifications.flush();</span>
+<span class="fc" id="L162">        LOG.info(&quot;Data saved.&quot;);</span>
+<span class="fc" id="L163">    }</span>
+
+    /**
+     * Puts the object graph back together after the flat files have been read.
+     *
+     * &lt;p&gt;Runs after a load, and again whenever a test needs the links refreshed. It is
+     * written so that running it twice changes nothing.&lt;/p&gt;
+     */
+    public final void rebuildRelationships() {
+<span class="fc" id="L172">        final Map&lt;Integer, Booking&gt; bookingsById = bookings.findAll().stream()</span>
+<span class="fc" id="L173">                .collect(Collectors.toMap(Booking::getBookingId, b -&gt; b));</span>
+
+<span class="fc" id="L175">        linkProfilesToStudents();</span>
+<span class="fc" id="L176">        linkListingsAndSkillsToProfiles();</span>
+<span class="fc" id="L177">        linkBookingsToListingsAndLearners();</span>
+<span class="fc" id="L178">        linkPaymentsOffersAndReviews(bookingsById);</span>
+<span class="fc" id="L179">        linkNotificationsToUsers();</span>
+<span class="fc" id="L180">    }</span>
+
+    /** Puts each tutor profile back on the student it belongs to. */
+    private void linkProfilesToStudents() {
+<span class="fc bfc" id="L184" title="All 2 branches covered.">        for (final Student student : users.findStudents()) {</span>
+<span class="fc" id="L185">            profiles.findById(student.getUserId()).ifPresent(student::setTutorProfile);</span>
+<span class="fc" id="L186">        }</span>
+<span class="fc" id="L187">    }</span>
+
+    /** Puts each listing and each skill back on the profile that offers it. */
+    private void linkListingsAndSkillsToProfiles() {
+<span class="fc" id="L191">        final Map&lt;Integer, Skill&gt; skillsById = skills.findAll().stream()</span>
+<span class="fc" id="L192">                .collect(Collectors.toMap(Skill::getSkillId, s -&gt; s));</span>
+<span class="fc bfc" id="L193" title="All 2 branches covered.">        for (final TutorProfile profile : profiles.findAll()) {</span>
+<span class="fc bfc" id="L194" title="All 2 branches covered.">            for (final SessionListing listing : listings.findByProfile(profile.getProfileId())) {</span>
+<span class="fc" id="L195">                profile.createListing(listing);</span>
+<span class="fc" id="L196">            }</span>
+<span class="fc" id="L197">        }</span>
+<span class="fc bfc" id="L198" title="All 2 branches covered.">        for (final SessionListing listing : listings.findAll()) {</span>
+<span class="fc" id="L199">            final Skill skill = skillsById.get(listing.getSkillId());</span>
+<span class="pc bpc" id="L200" title="1 of 2 branches missed.">            if (skill != null) {</span>
+<span class="fc" id="L201">                profiles.findById(listing.getProfileId()).ifPresent(p -&gt; p.addSkill(skill));</span>
+            }
+<span class="fc" id="L203">        }</span>
+<span class="fc" id="L204">    }</span>
+
+    /** Puts each booking back on its listing and on the learner who made it. */
+    private void linkBookingsToListingsAndLearners() {
+<span class="fc bfc" id="L208" title="All 2 branches covered.">        for (final Booking booking : bookings.findAll()) {</span>
+<span class="fc" id="L209">            listings.findById(booking.getListingId()).ifPresent(l -&gt; l.addBooking(booking));</span>
+<span class="fc" id="L210">            users.findById(booking.getLearnerId())</span>
+<span class="fc" id="L211">                    .filter(Student.class::isInstance)</span>
+<span class="fc" id="L212">                    .map(Student.class::cast)</span>
+<span class="fc" id="L213">                    .ifPresent(s -&gt; s.addBooking(booking));</span>
+<span class="fc" id="L214">        }</span>
+<span class="fc" id="L215">    }</span>
+
+    /**
+     * Puts the payment, the swap offer and the review back on their booking.
+     *
+     * @param bookingsById every booking, by id, so each link is one lookup
+     */
+    private void linkPaymentsOffersAndReviews(final Map&lt;Integer, Booking&gt; bookingsById) {
+<span class="fc bfc" id="L223" title="All 2 branches covered.">        for (final Payment payment : payments.findAll()) {</span>
+<span class="fc" id="L224">            payments.bookingOf(payment.getPaymentId())</span>
+<span class="fc" id="L225">                    .map(bookingsById::get)</span>
+<span class="fc" id="L226">                    .ifPresent(b -&gt; b.setPayment(payment));</span>
+<span class="fc" id="L227">        }</span>
+<span class="fc bfc" id="L228" title="All 2 branches covered.">        for (final SwapOffer offer : swapOffers.findAll()) {</span>
+<span class="fc" id="L229">            swapOffers.bookingOf(offer.getOfferId())</span>
+<span class="fc" id="L230">                    .map(bookingsById::get)</span>
+<span class="fc" id="L231">                    .ifPresent(b -&gt; b.setSwapOffer(offer));</span>
+<span class="fc" id="L232">        }</span>
+<span class="fc bfc" id="L233" title="All 2 branches covered.">        for (final Review review : reviews.findAll()) {</span>
+<span class="fc" id="L234">            final Booking booking = bookingsById.get(review.getBookingId());</span>
+<span class="pc bpc" id="L235" title="1 of 2 branches missed.">            if (booking != null) {</span>
+<span class="fc" id="L236">                booking.setReview(review);</span>
+            }
+<span class="fc" id="L238">        }</span>
+<span class="fc" id="L239">    }</span>
+
+    /** Puts each notification back in the inbox it was sent to, without duplicating one. */
+    private void linkNotificationsToUsers() {
+<span class="fc bfc" id="L243" title="All 2 branches covered.">        for (final Notification notification : notifications.findAll()) {</span>
+<span class="fc" id="L244">            users.findById(notification.getUserId()).ifPresent(u -&gt; {</span>
+<span class="fc" id="L245">                final boolean alreadyThere = u.getNotifications().stream()</span>
+<span class="pc bpc" id="L246" title="1 of 2 branches missed.">                        .anyMatch(n -&gt; n.getNotificationId() == notification.getNotificationId());</span>
+<span class="pc bpc" id="L247" title="1 of 2 branches missed.">                if (!alreadyThere) {</span>
+<span class="fc" id="L248">                    u.addNotification(notification);</span>
+                }
+<span class="fc" id="L250">            });</span>
+<span class="fc" id="L251">        }</span>
+<span class="fc" id="L252">    }</span>
+
+    /**
+     * Returns every user, for the reports.
+     *
+     * @return the users
+     */
+    public List&lt;User&gt; allUsers() {
+<span class="nc" id="L260">        return users.findAll();</span>
+    }
+
+    /**
+     * Returns the store of users.
+     *
+     * @return the user store
+     */
+    public UserRepository users() {
+<span class="fc" id="L269">        return users;</span>
+    }
+
+    /**
+     * Returns the skill catalogue.
+     *
+     * @return the skill store
+     */
+    public SkillRepository skills() {
+<span class="fc" id="L278">        return skills;</span>
+    }
+
+    /**
+     * Returns the store of tutor profiles.
+     *
+     * @return the profile store
+     */
+    public TutorProfileRepository profiles() {
+<span class="fc" id="L287">        return profiles;</span>
+    }
+
+    /**
+     * Returns the store of listings.
+     *
+     * @return the listing store
+     */
+    public SessionListingRepository listings() {
+<span class="fc" id="L296">        return listings;</span>
+    }
+
+    /**
+     * Returns the store of bookings.
+     *
+     * @return the booking store
+     */
+    public BookingRepository bookings() {
+<span class="fc" id="L305">        return bookings;</span>
+    }
+
+    /**
+     * Returns the store of payments.
+     *
+     * @return the payment store
+     */
+    public PaymentRepository payments() {
+<span class="fc" id="L314">        return payments;</span>
+    }
+
+    /**
+     * Returns the store of swap offers.
+     *
+     * @return the swap offer store
+     */
+    public SwapOfferRepository swapOffers() {
+<span class="fc" id="L323">        return swapOffers;</span>
+    }
+
+    /**
+     * Returns the store of reviews.
+     *
+     * @return the review store
+     */
+    public ReviewRepository reviews() {
+<span class="fc" id="L332">        return reviews;</span>
+    }
+
+    /**
+     * Returns the store of notifications.
+     *
+     * @return the notification store
+     */
+    public NotificationRepository notifications() {
+<span class="fc" id="L341">        return notifications;</span>
+    }
+
+    /**
+     * Returns the counter for user identifiers.
+     *
+     * @return the counter
+     */
+    public IdGenerator userIds() {
+<span class="fc" id="L350">        return userIds;</span>
+    }
+
+    /**
+     * Returns the counter for wallet identifiers.
+     *
+     * @return the counter
+     */
+    public IdGenerator walletIds() {
+<span class="fc" id="L359">        return walletIds;</span>
+    }
+
+    /**
+     * Returns the counter for skill identifiers.
+     *
+     * @return the counter
+     */
+    public IdGenerator skillIds() {
+<span class="fc" id="L368">        return skillIds;</span>
+    }
+
+    /**
+     * Returns the counter for listing identifiers.
+     *
+     * @return the counter
+     */
+    public IdGenerator listingIds() {
+<span class="fc" id="L377">        return listingIds;</span>
+    }
+
+    /**
+     * Returns the counter for booking identifiers.
+     *
+     * @return the counter
+     */
+    public IdGenerator bookingIds() {
+<span class="fc" id="L386">        return bookingIds;</span>
+    }
+
+    /**
+     * Returns the counter for payment identifiers.
+     *
+     * @return the counter
+     */
+    public IdGenerator paymentIds() {
+<span class="fc" id="L395">        return paymentIds;</span>
+    }
+
+    /**
+     * Returns the counter for swap offer identifiers.
+     *
+     * @return the counter
+     */
+    public IdGenerator offerIds() {
+<span class="fc" id="L404">        return offerIds;</span>
+    }
+
+    /**
+     * Returns the counter for review identifiers.
+     *
+     * @return the counter
+     */
+    public IdGenerator reviewIds() {
+<span class="fc" id="L413">        return reviewIds;</span>
+    }
+
+    /**
+     * Returns the counter for notification identifiers.
+     *
+     * @return the counter
+     */
+    public IdGenerator notificationIds() {
+<span class="fc" id="L422">        return notificationIds;</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.12.202403310830</span></div></body></html>

@@ -1,0 +1,175 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>AppConfig.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">JaCoCo Coverage Report</a> &gt; <a href="index.source.html" class="el_package">com.swapience.pattern.singleton</a> &gt; <span class="el_source">AppConfig.java</span></div><h1>AppConfig.java</h1><pre class="source lang-java linenums">package com.swapience.pattern.singleton;
+
+import java.io.IOException;
+import java.io.InputStream;
+import java.util.Properties;
+import java.util.logging.Level;
+import java.util.logging.Logger;
+
+/**
+ * Singleton. The one place that holds the settings the whole platform reads.
+ *
+ * &lt;p&gt;Problem it solves: the platform fee, the 48 hour confirmation window, the 24 hour
+ * free cancellation window and the data folder are read by the payment controller, the
+ * booking controller, the background worker and the repositories. Passed down through
+ * every constructor they become four copies of the same four values, and two copies can
+ * drift apart. One instance, loaded once, keeps a single answer.&lt;/p&gt;
+ *
+ * &lt;p&gt;Thread safety: the instance is built by the class loader the first time the holder
+ * class is touched, which the Java language guarantees happens once, so the background
+ * worker needs no lock to read it.&lt;/p&gt;
+ */
+public final class AppConfig {
+
+    /*
+     * The settings the platform falls back on when config.properties is absent, which is
+     * how it behaves on a machine that has only the jar. Each one is the figure the
+     * approved design states, so the application behaves the same with or without the
+     * file.
+     */
+
+    /** Hours a learner has to confirm a session before it settles on its own. */
+    private static final int DEFAULT_AUTOCONFIRM_HOURS = 48;
+
+    /** Hours before a session during which a learner may still cancel for free. */
+    private static final int DEFAULT_FREE_CANCELLATION_HOURS = 24;
+
+    /** Minutes a booking may sit unpaid before it is cancelled. */
+    private static final int DEFAULT_PAYMENT_TIMEOUT_MINUTES = 15;
+
+    /** Minutes a learner waits for a tutor before it counts as a no show. */
+    private static final int DEFAULT_NO_SHOW_MINUTES = 15;
+
+    /** Logger for this class. */
+<span class="fc" id="L44">    private static final Logger LOG = Logger.getLogger(AppConfig.class.getName());</span>
+
+    /** Name of the settings file on the class path. */
+    private static final String FILE_NAME = &quot;config.properties&quot;;
+
+    /** Hours the learner has to confirm before the platform confirms for them. */
+    private final int autoConfirmHours;
+
+    /** Hours before the start up to which a cancellation is refunded in full, FR12. */
+    private final int freeCancellationHours;
+
+    /** Minutes a pending booking waits for its payment before the slot is released. */
+    private final int paymentTimeoutMinutes;
+
+    /** Minutes a learner waits for an absent tutor before it becomes a dispute. */
+    private final int noShowMinutes;
+
+    /** Folder that holds the comma separated data files. */
+    private final String dataDirectory;
+
+    /** The smallest session price the platform allows, in rupees. */
+    private final double minimumPrice;
+
+<span class="fc" id="L67">    private AppConfig() {</span>
+<span class="fc" id="L68">        final Properties properties = new Properties();</span>
+<span class="fc" id="L69">        try (InputStream in = AppConfig.class.getResourceAsStream(&quot;/&quot; + FILE_NAME)) {</span>
+<span class="pc bpc" id="L70" title="1 of 2 branches missed.">            if (in == null) {</span>
+<span class="nc" id="L71">                LOG.log(Level.INFO, &quot;No settings file found, using the built in settings.&quot;);</span>
+            } else {
+<span class="fc" id="L73">                properties.load(in);</span>
+<span class="fc" id="L74">                LOG.log(Level.INFO, &quot;Settings loaded from {0}.&quot;, FILE_NAME);</span>
+            }
+<span class="nc" id="L76">        } catch (final IOException e) {</span>
+<span class="nc" id="L77">            LOG.log(Level.WARNING, &quot;Could not read the settings file, using the built in ones.&quot;, e);</span>
+<span class="fc" id="L78">        }</span>
+<span class="fc" id="L79">        this.autoConfirmHours = readInt(properties, &quot;booking.autoconfirm.hours&quot;,</span>
+                DEFAULT_AUTOCONFIRM_HOURS);
+<span class="fc" id="L81">        this.freeCancellationHours = readInt(properties, &quot;booking.freecancellation.hours&quot;,</span>
+                DEFAULT_FREE_CANCELLATION_HOURS);
+<span class="fc" id="L83">        this.paymentTimeoutMinutes = readInt(properties, &quot;payment.timeout.minutes&quot;,</span>
+                DEFAULT_PAYMENT_TIMEOUT_MINUTES);
+<span class="fc" id="L85">        this.noShowMinutes = readInt(properties, &quot;booking.noshow.minutes&quot;, DEFAULT_NO_SHOW_MINUTES);</span>
+<span class="fc" id="L86">        this.dataDirectory = properties.getProperty(&quot;data.directory&quot;, &quot;data&quot;);</span>
+<span class="fc" id="L87">        this.minimumPrice = readInt(properties, &quot;session.price.minimum&quot;, 100);</span>
+<span class="fc" id="L88">    }</span>
+
+    /** Holder idiom: the class is loaded, and the instance built, on first use. */
+    private static final class Holder {
+        /** The one instance. */
+<span class="fc" id="L93">        private static final AppConfig INSTANCE = new AppConfig();</span>
+
+        private Holder() {
+        }
+    }
+
+    /**
+     * Returns the one instance.
+     *
+     * @return the settings
+     */
+    public static AppConfig getInstance() {
+<span class="fc" id="L105">        return Holder.INSTANCE;</span>
+    }
+
+    private static int readInt(final Properties properties, final String key, final int fallback) {
+<span class="fc" id="L109">        final String raw = properties.getProperty(key);</span>
+<span class="pc bpc" id="L110" title="1 of 2 branches missed.">        if (raw == null) {</span>
+<span class="nc" id="L111">            return fallback;</span>
+        }
+        try {
+<span class="fc" id="L114">            return Integer.parseInt(raw.trim());</span>
+<span class="nc" id="L115">        } catch (final NumberFormatException e) {</span>
+<span class="nc" id="L116">            LOG.log(Level.WARNING, &quot;Setting {0} is not a number, using the built in value.&quot;, key);</span>
+<span class="nc" id="L117">            return fallback;</span>
+        }
+    }
+
+    /**
+     * Returns how long the learner has to confirm delivery.
+     *
+     * @return the confirmation window in hours
+     */
+    public int getAutoConfirmHours() {
+<span class="fc" id="L127">        return autoConfirmHours;</span>
+    }
+
+    /**
+     * Returns how long before the start a cancellation is still refunded in full.
+     *
+     * @return the free cancellation window in hours
+     */
+    public int getFreeCancellationHours() {
+<span class="fc" id="L136">        return freeCancellationHours;</span>
+    }
+
+    /**
+     * Returns how long a pending booking waits for its payment.
+     *
+     * @return the payment window in minutes
+     */
+    public int getPaymentTimeoutMinutes() {
+<span class="fc" id="L145">        return paymentTimeoutMinutes;</span>
+    }
+
+    /**
+     * Returns how long a learner waits for an absent tutor.
+     *
+     * @return the no show window in minutes
+     */
+    public int getNoShowMinutes() {
+<span class="fc" id="L154">        return noShowMinutes;</span>
+    }
+
+    /**
+     * Returns the folder that holds the data files.
+     *
+     * @return the data folder
+     */
+    public String getDataDirectory() {
+<span class="fc" id="L163">        return dataDirectory;</span>
+    }
+
+    /**
+     * Returns the smallest session price the platform allows.
+     *
+     * @return the minimum price in rupees
+     */
+    public double getMinimumPrice() {
+<span class="fc" id="L172">        return minimumPrice;</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.12.202403310830</span></div></body></html>

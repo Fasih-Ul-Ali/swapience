@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>SkillRepository.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">JaCoCo Coverage Report</a> &gt; <a href="index.source.html" class="el_package">com.swapience.repository</a> &gt; <span class="el_source">SkillRepository.java</span></div><h1>SkillRepository.java</h1><pre class="source lang-java linenums">package com.swapience.repository;
+
+import com.swapience.entity.Skill;
+import java.util.List;
+import java.util.Locale;
+import java.util.Optional;
+
+/** Stores the shared skill catalogue in {@code skills.csv}. */
+public class SkillRepository extends CsvRepository&lt;Skill&gt; {
+
+    /**
+     * Creates the store.
+     *
+     * @param directory the folder holding the data files
+     */
+    public SkillRepository(final String directory) {
+<span class="fc" id="L17">        super(directory, &quot;skills.csv&quot;);</span>
+<span class="fc" id="L18">    }</span>
+
+    /*
+     * The column each field sits in, in the order header() writes them. Named so
+     * that a reader can see which field is being read, and so that inserting a
+     * column does not mean shifting numbers by hand across the class.
+     */
+
+    /** Column holding the skill id. */
+    private static final int SKILL_ID = 0;
+
+    /** Column holding the title. */
+    private static final int TITLE = 1;
+
+    /** Column holding the category. */
+    private static final int CATEGORY = 2;
+
+    /** Column holding the level. */
+    private static final int LEVEL = 3;
+    @Override
+    protected long idOf(final Skill item) {
+<span class="fc" id="L39">        return item.getSkillId();</span>
+    }
+
+    @Override
+    protected String header() {
+<span class="fc" id="L44">        return &quot;skill_id,title,category,level&quot;;</span>
+    }
+
+    @Override
+    protected List&lt;String&gt; toRow(final Skill item) {
+<span class="fc" id="L49">        return List.of(String.valueOf(item.getSkillId()), item.getTitle(),</span>
+<span class="fc" id="L50">                item.getCategory(), item.getLevel());</span>
+    }
+
+    @Override
+    protected Skill fromRow(final List&lt;String&gt; row) {
+<span class="fc" id="L55">        return new Skill(Integer.parseInt(row.get(SKILL_ID)), row.get(TITLE),</span>
+<span class="fc" id="L56">                row.get(CATEGORY), row.get(LEVEL));</span>
+    }
+
+    /**
+     * Finds a skill by name, ignoring case.
+     *
+     * @param title the name to look for
+     * @return the skill, or empty when the catalogue does not hold it
+     */
+    public Optional&lt;Skill&gt; findByTitle(final String title) {
+<span class="pc bpc" id="L66" title="1 of 2 branches missed.">        if (title == null) {</span>
+<span class="nc" id="L67">            return Optional.empty();</span>
+        }
+<span class="fc" id="L69">        final String wanted = title.trim().toLowerCase(Locale.ROOT);</span>
+<span class="fc" id="L70">        return findAll().stream()</span>
+<span class="fc" id="L71">                .filter(s -&gt; s.getTitle().toLowerCase(Locale.ROOT).equals(wanted))</span>
+<span class="fc" id="L72">                .findFirst();</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.12.202403310830</span></div></body></html>

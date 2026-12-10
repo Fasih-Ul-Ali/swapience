@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>RefundPolicySelector.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">JaCoCo Coverage Report</a> &gt; <a href="index.source.html" class="el_package">com.swapience.pattern.strategy</a> &gt; <span class="el_source">RefundPolicySelector.java</span></div><h1>RefundPolicySelector.java</h1><pre class="source lang-java linenums">package com.swapience.pattern.strategy;
+
+import com.swapience.entity.Booking;
+import com.swapience.pattern.singleton.AppConfig;
+import java.time.Duration;
+import java.time.LocalDateTime;
+
+/**
+ * Chooses the refund rule that fits the way a booking ended.
+ *
+ * &lt;p&gt;Keeping the choice here means the payment controller holds no knowledge of the rules
+ * at all: it asks for a policy and applies the number the policy returns.&lt;/p&gt;
+ */
+public final class RefundPolicySelector {
+
+    /** The settings that hold the free cancellation window. */
+    private final AppConfig config;
+
+    /**
+     * Creates a selector.
+     *
+     * @param config the settings to read the free cancellation window from
+     */
+<span class="fc" id="L24">    public RefundPolicySelector(final AppConfig config) {</span>
+<span class="fc" id="L25">        this.config = config;</span>
+<span class="fc" id="L26">    }</span>
+
+    /**
+     * Returns the rule for a booking the learner called off, requirement FR12.
+     *
+     * @param booking the booking being called off
+     * @param now     the time of the cancellation
+     * @return a full refund more than 24 hours before the start, otherwise none
+     */
+    public RefundPolicy forLearnerCancellation(final Booking booking, final LocalDateTime now) {
+<span class="fc bfc" id="L36" title="All 2 branches covered.">        if (!now.isBefore(booking.getScheduledAt())) {</span>
+<span class="fc" id="L37">            return new NoRefundPolicy();</span>
+        }
+<span class="fc" id="L39">        final long hoursLeft = Duration.between(now, booking.getScheduledAt()).toHours();</span>
+<span class="fc bfc" id="L40" title="All 2 branches covered.">        if (hoursLeft &gt;= config.getFreeCancellationHours()) {</span>
+<span class="fc" id="L41">            return new FullRefundPolicy();</span>
+        }
+<span class="fc" id="L43">        return new NoRefundPolicy();</span>
+    }
+
+    /**
+     * Returns the rule for a booking the tutor could not deliver.
+     *
+     * @return a full refund rule
+     */
+    public RefundPolicy forTutorFault() {
+<span class="fc" id="L52">        return new FullRefundPolicy();</span>
+    }
+
+    /**
+     * Returns the rule for a session delivered as agreed.
+     *
+     * @return a no refund rule
+     */
+    public RefundPolicy forDeliveredSession() {
+<span class="fc" id="L61">        return new NoRefundPolicy();</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.12.202403310830</span></div></body></html>

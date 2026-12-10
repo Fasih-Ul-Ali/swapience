@@ -1,0 +1,456 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>BookingController.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">JaCoCo Coverage Report</a> &gt; <a href="index.source.html" class="el_package">com.swapience.control</a> &gt; <span class="el_source">BookingController.java</span></div><h1>BookingController.java</h1><pre class="source lang-java linenums">package com.swapience.control;
+
+import com.swapience.entity.Booking;
+import com.swapience.entity.BookingStatus;
+import com.swapience.entity.SessionListing;
+import com.swapience.entity.Student;
+import com.swapience.entity.SwapOffer;
+import com.swapience.entity.TutorProfile;
+import com.swapience.exception.DisputeException;
+import com.swapience.exception.SlotUnavailableException;
+import com.swapience.exception.SwapienceException;
+import com.swapience.pattern.observer.ModelEvent;
+import com.swapience.pattern.observer.ModelEventType;
+import com.swapience.pattern.observer.Observable;
+import com.swapience.pattern.singleton.AppConfig;
+import com.swapience.pattern.state.BookingState;
+import com.swapience.pattern.state.BookingStates;
+import com.swapience.pattern.strategy.RefundPolicy;
+import com.swapience.pattern.strategy.RefundPolicySelector;
+import com.swapience.repository.DataStore;
+import com.swapience.util.Validation;
+import java.time.LocalDateTime;
+import java.util.List;
+import java.util.Optional;
+import java.util.logging.Level;
+import java.util.logging.Logger;
+
+/**
+ * Runs the life of a booking, from the request to the moment the money settles.
+ *
+ * &lt;p&gt;Every move asks the current {@link BookingState} whether it is allowed, so this
+ * class holds no switch on the status. How much money comes back is decided by a
+ * {@link RefundPolicy}. What is left here is the order of operations, which is what a
+ * control class should be.&lt;/p&gt;
+ */
+public class BookingController extends Observable {
+
+    /** Logger for this class. */
+<span class="fc" id="L39">    private static final Logger LOG = Logger.getLogger(BookingController.class.getName());</span>
+
+    /**
+     * How far ahead checkAvailability looks for a free slot.
+     *
+     * &lt;p&gt;A week, because a learner browsing today wants to know whether the tutor has any
+     * time at all, not whether they are free in March.&lt;/p&gt;
+     */
+    private static final int HOURS_IN_A_WEEK = 24 * 7;
+
+    /** What a missing booking is called in the message the caller sees. */
+    private static final String BOOKING = &quot;Booking&quot;;
+
+    /** Every store. */
+    private final DataStore store;
+
+    /** Moves the money. */
+    private final PaymentController payments;
+
+    /** Chooses the refund rule. */
+    private final RefundPolicySelector refundPolicies;
+
+    /** Tells both sides what happened, requirement FR17. */
+    private final NotificationService notifications;
+
+    /** The settings. */
+    private final AppConfig config;
+
+    /**
+     * Creates the controller.
+     *
+     * @param store          every store
+     * @param payments       the payment controller
+     * @param refundPolicies the chooser of refund rules
+     * @param notifications  the notification service
+     * @param config         the settings
+     */
+    public BookingController(final DataStore store, final PaymentController payments,
+                             final RefundPolicySelector refundPolicies,
+<span class="fc" id="L78">                             final NotificationService notifications, final AppConfig config) {</span>
+<span class="fc" id="L79">        this.store = Validation.requireNotNull(store, &quot;Store&quot;);</span>
+<span class="fc" id="L80">        this.payments = Validation.requireNotNull(payments, &quot;Payments&quot;);</span>
+<span class="fc" id="L81">        this.refundPolicies = Validation.requireNotNull(refundPolicies, &quot;Refund policies&quot;);</span>
+<span class="fc" id="L82">        this.notifications = Validation.requireNotNull(notifications, &quot;Notifications&quot;);</span>
+<span class="fc" id="L83">        this.config = Validation.requireNotNull(config, &quot;Config&quot;);</span>
+<span class="fc" id="L84">    }</span>
+
+    /**
+     * Books the next free slot on a listing, the signature the approved design declares.
+     *
+     * @param l  the listing being booked
+     * @param st the learner
+     * @return the new booking
+     * @throws SwapienceException when the booking is refused
+     */
+    public Booking createBooking(final SessionListing l, final Student st)
+            throws SwapienceException {
+<span class="fc" id="L96">        return createBooking(l, st, LocalDateTime.now().plusDays(1).withMinute(0).withSecond(0)</span>
+<span class="fc" id="L97">                .withNano(0), null);</span>
+    }
+
+    /**
+     * Books a chosen slot, holds the payment and notifies both sides.
+     *
+     * &lt;p&gt;&lt;b&gt;Preconditions.&lt;/b&gt; The listing is active, the learner is verified and is not
+     * the tutor, the slot is in the future and free, the price is at or above the platform
+     * minimum, and the learner's wallet holds the price. A swap offer may only be made on
+     * a listing whose tutor accepts swaps, requirement FR8.&lt;/p&gt;
+     *
+     * &lt;p&gt;&lt;b&gt;Postconditions.&lt;/b&gt; Either a booking exists in the confirmed status with its
+     * payment held and a meeting link issued, or nothing was created at all. A booking is
+     * never left pending with no money behind it.&lt;/p&gt;
+     *
+     * @param l           the listing being booked
+     * @param st          the learner
+     * @param scheduledAt when the session should start
+     * @param swapSkill   what the learner offers to teach in return, or null to pay
+     * @return the new booking
+     * @throws SlotUnavailableException when the slot is already taken
+     * @throws SwapienceException       when any other precondition is broken
+     */
+    public Booking createBooking(final SessionListing l, final Student st,
+                                 final LocalDateTime scheduledAt, final String swapSkill)
+            throws SwapienceException {
+<span class="fc" id="L123">        checkBookingIsAllowed(l, st, scheduledAt, swapSkill);</span>
+
+<span class="fc" id="L125">        final Booking booking = new Booking((int) store.bookingIds().next(), l.getListingId(),</span>
+<span class="fc" id="L126">                st.getUserId(), l.getProfileId(), scheduledAt, l.getDurationMinutes(),</span>
+<span class="fc" id="L127">                LocalDateTime.now());</span>
+<span class="fc bfc" id="L128" title="All 2 branches covered.">        if (swapSkill != null) {</span>
+<span class="fc" id="L129">            attachSwapOffer(booking, swapSkill);</span>
+        }
+
+        // The payment is taken before anything is stored, so a wallet that is short
+        // leaves no booking behind for the tutor to answer.
+<span class="fc" id="L134">        payments.holdPayment(booking);</span>
+<span class="fc" id="L135">        advance(booking, BookingStates.of(booking.getStatus()).paymentHeld(booking));</span>
+<span class="fc" id="L136">        store.bookings().save(booking);</span>
+<span class="fc" id="L137">        l.addBooking(booking);</span>
+<span class="fc" id="L138">        st.addBooking(booking);</span>
+
+<span class="pc bnc" id="L140" title="All 2 branches missed.">        assert booking.getStatus() == BookingStatus.CONFIRMED</span>
+                : &quot;A booking was stored without its payment being held.&quot;;
+<span class="fc" id="L142">        LOG.log(Level.INFO, &quot;Booking {0} created by {1}.&quot;,</span>
+<span class="fc" id="L143">                new Object[]{booking.getBookingId(), st.getEmail()});</span>
+<span class="fc" id="L144">        notifications.send(st, &quot;Your session is booked for &quot; + scheduledAt</span>
+                + &quot;. The money is held until you confirm it happened.&quot;);
+<span class="fc" id="L146">        tutorStudent(booking).ifPresent(t -&gt; notifications.send(t,</span>
+                &quot;You have a new booking for &quot; + scheduledAt + &quot;.&quot;));
+<span class="fc" id="L148">        fireEvent(new ModelEvent(ModelEventType.BOOKING_CHANGED, booking, &quot;Booking confirmed.&quot;));</span>
+<span class="fc" id="L149">        return booking;</span>
+    }
+
+    /**
+     * Checks everything that has to be true before a booking may be made.
+     *
+     * &lt;p&gt;Extracted from {@link #createBooking} so that the method reads as the four steps
+     * it takes, make, offer, pay, store, rather than as a wall of guards followed by
+     * them. Each guard throws with a message written for the learner rather than for a
+     * log, because the panel puts the message straight on the screen.&lt;/p&gt;
+     *
+     * @param l           the listing being booked
+     * @param st          the learner
+     * @param scheduledAt when the session should start
+     * @param swapSkill   what the learner offers to teach in return, or null to pay
+     * @throws SlotUnavailableException when the slot is already taken
+     * @throws SwapienceException       when any other precondition is broken
+     */
+    private void checkBookingIsAllowed(final SessionListing l, final Student st,
+                                       final LocalDateTime scheduledAt, final String swapSkill)
+            throws SwapienceException {
+<span class="fc" id="L170">        Validation.requireNotNull(l, &quot;Listing&quot;);</span>
+<span class="fc" id="L171">        Validation.requireNotNull(st, &quot;Learner&quot;);</span>
+<span class="fc" id="L172">        Validation.requireNotNull(scheduledAt, &quot;Start time&quot;);</span>
+<span class="fc" id="L173">        checkListingCanBeBooked(l, swapSkill);</span>
+<span class="fc" id="L174">        checkLearnerCanBook(l, st, scheduledAt);</span>
+<span class="fc" id="L175">    }</span>
+
+    /**
+     * Checks what has to be true of the listing itself.
+     *
+     * @param l         the listing being booked
+     * @param swapSkill what the learner offers to teach in return, or null to pay
+     * @throws SwapienceException when the listing cannot take this booking
+     */
+    private void checkListingCanBeBooked(final SessionListing l, final String swapSkill)
+            throws SwapienceException {
+<span class="pc bpc" id="L186" title="1 of 2 branches missed.">        if (!l.isActive()) {</span>
+<span class="nc" id="L187">            throw new SwapienceException(&quot;That listing is no longer available.&quot;);</span>
+        }
+<span class="pc bpc" id="L189" title="1 of 2 branches missed.">        if (l.getPrice() &lt; config.getMinimumPrice()) {</span>
+<span class="nc" id="L190">            throw new SwapienceException(&quot;The smallest session the platform allows is PKR &quot;</span>
+<span class="nc" id="L191">                    + config.getMinimumPrice() + &quot;.&quot;);</span>
+        }
+<span class="pc bpc" id="L193" title="1 of 4 branches missed.">        if (swapSkill != null &amp;&amp; !l.isAcceptsSwap()) {</span>
+<span class="nc" id="L194">            throw new SwapienceException(&quot;This tutor does not accept a skill swap.&quot;);</span>
+        }
+<span class="fc" id="L196">    }</span>
+
+    /**
+     * Checks what has to be true of the learner and of the slot they chose.
+     *
+     * @param l           the listing being booked
+     * @param st          the learner
+     * @param scheduledAt when the session should start
+     * @throws SlotUnavailableException when the slot is already taken
+     * @throws SwapienceException       when the learner may not book this listing
+     */
+    private void checkLearnerCanBook(final SessionListing l, final Student st,
+                                     final LocalDateTime scheduledAt) throws SwapienceException {
+<span class="pc bpc" id="L209" title="1 of 2 branches missed.">        if (!st.isVerified()) {</span>
+<span class="nc" id="L210">            throw new SwapienceException(&quot;Verify your email before booking a session.&quot;);</span>
+        }
+<span class="fc bfc" id="L212" title="All 2 branches covered.">        if (l.getProfileId() == st.getUserId()) {</span>
+<span class="fc" id="L213">            throw new SwapienceException(&quot;You cannot book your own listing.&quot;);</span>
+        }
+<span class="fc bfc" id="L215" title="All 2 branches covered.">        if (!scheduledAt.isAfter(LocalDateTime.now())) {</span>
+<span class="fc" id="L216">            throw new SwapienceException(&quot;Choose a time in the future.&quot;);</span>
+        }
+<span class="fc bfc" id="L218" title="All 2 branches covered.">        if (!l.isAvailable(scheduledAt)) {</span>
+<span class="fc" id="L219">            throw new SlotUnavailableException(scheduledAt);</span>
+        }
+<span class="fc" id="L221">    }</span>
+
+    /**
+     * Records what the learner offers to teach in return, requirement FR8.
+     *
+     * @param booking   the booking being made
+     * @param swapSkill the skill the learner offers
+     */
+    private void attachSwapOffer(final Booking booking, final String swapSkill) {
+<span class="fc" id="L230">        final SwapOffer offer = new SwapOffer((int) store.offerIds().next(), swapSkill, &quot;&quot;);</span>
+<span class="fc" id="L231">        booking.setSwapOffer(offer);</span>
+<span class="fc" id="L232">        store.swapOffers().save(offer);</span>
+<span class="fc" id="L233">        store.swapOffers().link(offer.getOfferId(), booking.getBookingId());</span>
+<span class="fc" id="L234">    }</span>
+
+    /**
+     * Returns how a booking is named in a message shown to a student.
+     *
+     * @param b the booking
+     * @return the label, for example &quot;Session 14&quot;
+     */
+    private static String sessionLabel(final Booking b) {
+<span class="fc" id="L243">        return &quot;Session &quot; + b.getBookingId();</span>
+    }
+
+    /**
+     * Reports whether a listing has any free slot in the next week, requirement FR7.
+     *
+     * @param l the listing
+     * @return true when at least one slot is free
+     */
+    public boolean checkAvailability(final SessionListing l) {
+<span class="pc bpc" id="L253" title="1 of 4 branches missed.">        if (l == null || !l.isActive()) {</span>
+<span class="fc" id="L254">            return false;</span>
+        }
+<span class="fc" id="L256">        LocalDateTime slot = LocalDateTime.now().plusHours(1).withMinute(0).withSecond(0)</span>
+<span class="fc" id="L257">                .withNano(0);</span>
+<span class="pc bpc" id="L258" title="1 of 2 branches missed.">        for (int hour = 0; hour &lt; HOURS_IN_A_WEEK; hour++) {</span>
+<span class="pc bpc" id="L259" title="1 of 2 branches missed.">            if (l.isAvailable(slot)) {</span>
+<span class="fc" id="L260">                return true;</span>
+            }
+<span class="nc" id="L262">            slot = slot.plusHours(1);</span>
+        }
+<span class="nc" id="L264">        return false;</span>
+    }
+
+    /**
+     * The tutor marks the session delivered, requirement FR10.
+     *
+     * @param b the booking
+     * @return true when the booking moved to awaiting confirmation
+     * @throws SwapienceException when the move does not belong to the current state
+     */
+    public boolean completeSession(final Booking b) throws SwapienceException {
+<span class="fc" id="L275">        Validation.requireNotNull(b, BOOKING);</span>
+<span class="fc" id="L276">        advance(b, BookingStates.of(b.getStatus()).markComplete(b));</span>
+<span class="fc" id="L277">        store.bookings().save(b);</span>
+<span class="fc" id="L278">        LOG.log(Level.INFO, &quot;Booking {0} marked delivered by the tutor.&quot;, b.getBookingId());</span>
+<span class="fc" id="L279">        learnerStudent(b).ifPresent(st -&gt; notifications.send(st,</span>
+<span class="fc" id="L280">                &quot;Your tutor marked session &quot; + b.getBookingId()</span>
+                        + &quot; complete. Confirm within 48 hours or it confirms itself.&quot;));
+<span class="fc" id="L282">        fireEvent(new ModelEvent(ModelEventType.BOOKING_CHANGED, b,</span>
+                &quot;Waiting for the learner to confirm.&quot;));
+<span class="fc" id="L284">        return true;</span>
+    }
+
+    /**
+     * The session begins.
+     *
+     * @param b the booking
+     * @return true when the booking moved to in progress
+     * @throws SwapienceException when the move does not belong to the current state
+     */
+    public boolean startSession(final Booking b) throws SwapienceException {
+<span class="fc" id="L295">        Validation.requireNotNull(b, BOOKING);</span>
+<span class="fc" id="L296">        advance(b, BookingStates.of(b.getStatus()).sessionStarted(b));</span>
+<span class="fc" id="L297">        store.bookings().save(b);</span>
+<span class="fc" id="L298">        fireEvent(new ModelEvent(ModelEventType.BOOKING_CHANGED, b, &quot;The session has started.&quot;));</span>
+<span class="fc" id="L299">        return true;</span>
+    }
+
+    /**
+     * The learner confirms delivery, so the tutor is paid, requirements FR10 and FR11.
+     *
+     * @param b the booking
+     * @return true when the money moved
+     * @throws SwapienceException when the move does not belong to the current state
+     */
+    public boolean confirmDelivery(final Booking b) throws SwapienceException {
+<span class="fc" id="L310">        return settle(b, BookingStates.of(b.getStatus()).confirmDelivery(b), false);</span>
+    }
+
+    /**
+     * The 48 hour window passed with no answer, so the platform confirms for the learner.
+     *
+     * @param b the booking
+     * @return true when the money moved
+     * @throws SwapienceException when the move does not belong to the current state
+     */
+    public boolean autoConfirm(final Booking b) throws SwapienceException {
+<span class="fc" id="L321">        return settle(b, BookingStates.of(b.getStatus()).autoConfirm(b), false);</span>
+    }
+
+    /**
+     * Either side calls the session off, requirement FR12.
+     *
+     * @param b      the booking
+     * @param userId whoever is cancelling
+     * @param reason why it was called off
+     * @return true when the booking was cancelled
+     * @throws SwapienceException when the move does not belong to the current state
+     */
+    public boolean cancelBooking(final Booking b, final int userId, final String reason)
+            throws SwapienceException {
+<span class="fc" id="L335">        Validation.requireNotNull(b, BOOKING);</span>
+<span class="fc bfc" id="L336" title="All 4 branches covered.">        if (b.getLearnerId() != userId &amp;&amp; b.getTutorId() != userId) {</span>
+<span class="fc" id="L337">            throw new SwapienceException(&quot;Only the learner or the tutor can cancel this session.&quot;);</span>
+        }
+<span class="fc" id="L339">        final BookingStatus next = BookingStates.of(b.getStatus()).cancelBooking(b, reason);</span>
+<span class="fc bfc" id="L340" title="All 2 branches covered.">        final RefundPolicy policy = b.getTutorId() == userId</span>
+<span class="fc" id="L341">                ? refundPolicies.forTutorFault()</span>
+<span class="fc" id="L342">                : refundPolicies.forLearnerCancellation(b, LocalDateTime.now());</span>
+<span class="fc bfc" id="L343" title="All 2 branches covered.">        final boolean refunds = policy.refundFor(b, LocalDateTime.now()) &gt; 0.0d;</span>
+<span class="fc bfc" id="L344" title="All 2 branches covered.">        if (refunds) {</span>
+<span class="fc" id="L345">            payments.processRefund(b);</span>
+        } else {
+<span class="fc" id="L347">            payments.releaseToTutor(b);</span>
+        }
+<span class="fc" id="L349">        advance(b, next);</span>
+<span class="fc" id="L350">        store.bookings().save(b);</span>
+<span class="fc" id="L351">        LOG.log(Level.INFO, &quot;Booking {0} cancelled, {1}.&quot;,</span>
+<span class="fc" id="L352">                new Object[]{b.getBookingId(), policy.describe()});</span>
+<span class="fc" id="L353">        learnerStudent(b).ifPresent(st -&gt; notifications.send(st,</span>
+<span class="fc" id="L354">                sessionLabel(b) + &quot; was cancelled, &quot; + policy.describe() + &quot;.&quot;));</span>
+<span class="fc" id="L355">        fireEvent(new ModelEvent(ModelEventType.BOOKING_CHANGED, b,</span>
+<span class="fc" id="L356">                &quot;Cancelled, &quot; + policy.describe() + &quot;.&quot;));</span>
+<span class="fc" id="L357">        return true;</span>
+    }
+
+    /**
+     * The learner disputes instead of confirming, requirement FR15.
+     *
+     * @param b      the booking
+     * @param reason what the learner is unhappy about
+     * @return true when the booking was frozen for an administrator
+     * @throws SwapienceException when the move does not belong to the current state
+     */
+    public boolean raiseDispute(final Booking b, final String reason) throws SwapienceException {
+<span class="fc" id="L369">        Validation.requireNotNull(b, BOOKING);</span>
+<span class="pc bpc" id="L370" title="1 of 4 branches missed.">        if (reason == null || reason.trim().isEmpty()) {</span>
+<span class="fc" id="L371">            throw new DisputeException(&quot;Say what went wrong so an administrator can judge it.&quot;);</span>
+        }
+<span class="fc" id="L373">        advance(b, BookingStates.of(b.getStatus()).raiseDispute(b, reason));</span>
+<span class="fc" id="L374">        store.bookings().save(b);</span>
+<span class="fc" id="L375">        LOG.log(Level.WARNING, &quot;Booking {0} was disputed: {1}&quot;,</span>
+<span class="fc" id="L376">                new Object[]{b.getBookingId(), reason});</span>
+<span class="fc" id="L377">        tutorStudent(b).ifPresent(t -&gt; notifications.send(t,</span>
+<span class="fc" id="L378">                sessionLabel(b) + &quot; has been disputed and is with an administrator.&quot;));</span>
+<span class="fc" id="L379">        fireEvent(new ModelEvent(ModelEventType.BOOKING_CHANGED, b, &quot;Sent to an administrator.&quot;));</span>
+<span class="fc" id="L380">        return true;</span>
+    }
+
+    /**
+     * An administrator settles a dispute, requirement FR16.
+     *
+     * @param b            the disputed booking
+     * @param tutorAtFault true when the administrator finds for the learner
+     * @return true when the money moved
+     * @throws SwapienceException when the booking is not disputed
+     */
+    public boolean resolveDispute(final Booking b, final boolean tutorAtFault)
+            throws SwapienceException {
+<span class="fc" id="L393">        Validation.requireNotNull(b, BOOKING);</span>
+<span class="fc" id="L394">        return settle(b, BookingStates.of(b.getStatus()).resolveDispute(b, tutorAtFault),</span>
+                tutorAtFault);
+    }
+
+    /**
+     * Returns the bookings a user takes part in, newest first.
+     *
+     * @param userId the user
+     * @return the bookings
+     */
+    public List&lt;Booking&gt; bookingsOf(final int userId) {
+<span class="fc" id="L405">        return store.bookings().findForUser(userId);</span>
+    }
+
+    /**
+     * Returns every disputed booking, for the administration screen.
+     *
+     * @return the disputed bookings
+     */
+    public List&lt;Booking&gt; disputes() {
+<span class="fc" id="L414">        return store.bookings().findByStatus(BookingStatus.DISPUTED);</span>
+    }
+
+    private boolean settle(final Booking b, final BookingStatus next, final boolean refund)
+            throws SwapienceException {
+<span class="fc" id="L419">        Validation.requireNotNull(b, BOOKING);</span>
+<span class="fc bfc" id="L420" title="All 2 branches covered.">        if (refund) {</span>
+<span class="fc" id="L421">            payments.processRefund(b);</span>
+        } else {
+<span class="fc" id="L423">            payments.releaseToTutor(b);</span>
+<span class="fc" id="L424">            creditTutorSession(b);</span>
+        }
+<span class="fc" id="L426">        advance(b, next);</span>
+<span class="fc" id="L427">        store.bookings().save(b);</span>
+<span class="fc" id="L428">        fireEvent(new ModelEvent(ModelEventType.BOOKING_CHANGED, b,</span>
+<span class="fc bfc" id="L429" title="All 2 branches covered.">                refund ? &quot;Refunded to the learner.&quot; : &quot;Completed and paid.&quot;));</span>
+<span class="fc" id="L430">        return true;</span>
+    }
+
+    private void creditTutorSession(final Booking b) {
+<span class="fc" id="L434">        store.profiles().findById(b.getTutorId())</span>
+<span class="fc" id="L435">                .ifPresent(TutorProfile::recordCompletedSession);</span>
+<span class="fc" id="L436">    }</span>
+
+    private void advance(final Booking b, final BookingStatus next) {
+<span class="fc" id="L439">        b.setStatus(next);</span>
+<span class="fc" id="L440">    }</span>
+
+    private Optional&lt;Student&gt; learnerStudent(final Booking b) {
+<span class="fc" id="L443">        return asStudent(b.getLearnerId());</span>
+    }
+
+    private Optional&lt;Student&gt; tutorStudent(final Booking b) {
+<span class="fc" id="L447">        return asStudent(b.getTutorId());</span>
+    }
+
+    private Optional&lt;Student&gt; asStudent(final int userId) {
+<span class="fc" id="L451">        return store.users().findById(userId)</span>
+<span class="fc" id="L452">                .filter(Student.class::isInstance)</span>
+<span class="fc" id="L453">                .map(Student.class::cast);</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.12.202403310830</span></div></body></html>

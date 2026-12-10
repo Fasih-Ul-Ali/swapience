@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>Skill.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">JaCoCo Coverage Report</a> &gt; <a href="index.source.html" class="el_package">com.swapience.entity</a> &gt; <span class="el_source">Skill.java</span></div><h1>Skill.java</h1><pre class="source lang-java linenums">package com.swapience.entity;
+
+import com.swapience.util.Validation;
+import java.util.Objects;
+
+/**
+ * Something a student can teach, drawn from a catalogue shared across the platform.
+ *
+ * &lt;p&gt;Aggregated rather than composed by {@link TutorProfile}: the skill Java still exists
+ * after a tutor deletes their profile, which is why the diagram uses a hollow diamond.&lt;/p&gt;
+ */
+public class Skill {
+
+    /** Identifier, unique across skills. */
+    private final int skillId;
+
+    /** The name learners search for. */
+    private final String title;
+
+    /** The group the skill belongs to, for example Programming. */
+    private final String category;
+
+    /** How advanced the teaching is, for example Beginner. */
+    private final String level;
+
+    /**
+     * Creates a skill.
+     *
+     * @param skillId  positive identifier
+     * @param title    the name learners search for
+     * @param category the group the skill belongs to
+     * @param level    how advanced the teaching is
+     */
+<span class="fc" id="L34">    public Skill(final int skillId, final String title, final String category, final String level) {</span>
+<span class="fc bfc" id="L35" title="All 2 branches covered.">        if (skillId &lt;= 0) {</span>
+<span class="fc" id="L36">            throw new IllegalArgumentException(</span>
+                    &quot;Skill id must be positive but was &quot; + skillId + &quot;.&quot;);
+        }
+<span class="fc" id="L39">        this.skillId = skillId;</span>
+<span class="fc" id="L40">        this.title = Validation.requireText(title, &quot;Skill title&quot;);</span>
+<span class="fc" id="L41">        this.category = Validation.requireText(category, &quot;Category&quot;);</span>
+<span class="pc bpc" id="L42" title="1 of 2 branches missed.">        this.level = level == null ? &quot;Any&quot; : level.trim();</span>
+<span class="fc" id="L43">    }</span>
+
+    /**
+     * Returns the name learners search for.
+     *
+     * @return the title
+     */
+    public String getTitle() {
+<span class="fc" id="L51">        return title;</span>
+    }
+
+    /**
+     * Returns the identifier.
+     *
+     * @return the skill id
+     */
+    public int getSkillId() {
+<span class="fc" id="L60">        return skillId;</span>
+    }
+
+    /**
+     * Returns the group the skill belongs to.
+     *
+     * @return the category
+     */
+    public String getCategory() {
+<span class="fc" id="L69">        return category;</span>
+    }
+
+    /**
+     * Returns how advanced the teaching is.
+     *
+     * @return the level
+     */
+    public String getLevel() {
+<span class="fc" id="L78">        return level;</span>
+    }
+
+    @Override
+    public boolean equals(final Object other) {
+<span class="fc bfc" id="L83" title="All 2 branches covered.">        if (this == other) {</span>
+<span class="fc" id="L84">            return true;</span>
+        }
+<span class="pc bpc" id="L86" title="1 of 2 branches missed.">        if (!(other instanceof Skill that)) {</span>
+<span class="nc" id="L87">            return false;</span>
+        }
+<span class="pc bpc" id="L89" title="1 of 2 branches missed.">        return skillId == that.skillId;</span>
+    }
+
+    @Override
+    public int hashCode() {
+<span class="nc" id="L94">        return Objects.hash(skillId);</span>
+    }
+
+    @Override
+    public String toString() {
+<span class="fc" id="L99">        return title;</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.12.202403310830</span></div></body></html>

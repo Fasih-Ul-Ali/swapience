@@ -1,0 +1,160 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>BookingState.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">JaCoCo Coverage Report</a> &gt; <a href="index.source.html" class="el_package">com.swapience.pattern.state</a> &gt; <span class="el_source">BookingState.java</span></div><h1>BookingState.java</h1><pre class="source lang-java linenums">package com.swapience.pattern.state;
+
+import com.swapience.entity.Booking;
+import com.swapience.entity.BookingStatus;
+import com.swapience.exception.IllegalBookingStateException;
+
+/**
+ * State. What may happen to a booking while it is in one particular status.
+ *
+ * &lt;p&gt;Problem it solves: the state transition diagram in the approved design lists ten
+ * transitions across eight states. Deciding what is allowed with a switch on the status
+ * would mean the same switch in every controller method that touches a booking, and
+ * adding a state would mean editing all of them. Missing one is how a disputed booking
+ * ends up being paid out as well as refunded.&lt;/p&gt;
+ *
+ * &lt;p&gt;Every event below refuses by default. A concrete state overrides only the events the
+ * diagram draws leaving it, so an event nobody thought about is refused rather than
+ * quietly allowed, and the compiler lists every event a new state has to answer.&lt;/p&gt;
+ */
+<span class="fc" id="L20">public abstract class BookingState {</span>
+
+    /**
+     * Returns the status this state stands for.
+     *
+     * @return the status
+     */
+    public abstract BookingStatus status();
+
+    /**
+     * The payment was taken and held, so the meeting link is issued.
+     *
+     * @param booking the booking
+     * @return the status the booking moves to
+     * @throws IllegalBookingStateException when the event does not belong to this state
+     */
+    public BookingStatus paymentHeld(final Booking booking) throws IllegalBookingStateException {
+<span class="fc" id="L37">        throw refuse(&quot;confirm&quot;);</span>
+    }
+
+    /**
+     * The payment could not be taken within the window, so the slot is released.
+     *
+     * @param booking the booking
+     * @return the status the booking moves to
+     * @throws IllegalBookingStateException when the event does not belong to this state
+     */
+    public BookingStatus paymentFailed(final Booking booking) throws IllegalBookingStateException {
+<span class="fc" id="L48">        throw refuse(&quot;fail the payment on&quot;);</span>
+    }
+
+    /**
+     * The start time was reached and both sides joined.
+     *
+     * @param booking the booking
+     * @return the status the booking moves to
+     * @throws IllegalBookingStateException when the event does not belong to this state
+     */
+    public BookingStatus sessionStarted(final Booking booking)
+            throws IllegalBookingStateException {
+<span class="fc" id="L60">        throw refuse(&quot;start&quot;);</span>
+    }
+
+    /**
+     * Either side calls the session off, requirement FR12.
+     *
+     * @param booking the booking
+     * @param reason  why it was called off
+     * @return the status the booking moves to
+     * @throws IllegalBookingStateException when the event does not belong to this state
+     */
+    public BookingStatus cancelBooking(final Booking booking, final String reason)
+            throws IllegalBookingStateException {
+<span class="fc" id="L73">        throw refuse(&quot;cancel&quot;);</span>
+    }
+
+    /**
+     * The tutor never appeared, so the booking goes to an administrator.
+     *
+     * @param booking the booking
+     * @return the status the booking moves to
+     * @throws IllegalBookingStateException when the event does not belong to this state
+     */
+    public BookingStatus noShowTutor(final Booking booking) throws IllegalBookingStateException {
+<span class="fc" id="L84">        throw refuse(&quot;report a no show on&quot;);</span>
+    }
+
+    /**
+     * The tutor marks the session delivered, which starts the learner's 48 hour window.
+     *
+     * @param booking the booking
+     * @return the status the booking moves to
+     * @throws IllegalBookingStateException when the event does not belong to this state
+     */
+    public BookingStatus markComplete(final Booking booking) throws IllegalBookingStateException {
+<span class="fc" id="L95">        throw refuse(&quot;mark complete&quot;);</span>
+    }
+
+    /**
+     * The learner confirms delivery, so the tutor is paid, requirement FR10 and FR11.
+     *
+     * @param booking the booking
+     * @return the status the booking moves to
+     * @throws IllegalBookingStateException when the event does not belong to this state
+     */
+    public BookingStatus confirmDelivery(final Booking booking)
+            throws IllegalBookingStateException {
+<span class="fc" id="L107">        throw refuse(&quot;confirm delivery on&quot;);</span>
+    }
+
+    /**
+     * The 48 hour window passed with no answer, so the money is released anyway.
+     *
+     * @param booking the booking
+     * @return the status the booking moves to
+     * @throws IllegalBookingStateException when the event does not belong to this state
+     */
+    public BookingStatus autoConfirm(final Booking booking) throws IllegalBookingStateException {
+<span class="fc" id="L118">        throw refuse(&quot;auto confirm&quot;);</span>
+    }
+
+    /**
+     * The learner disputes instead of confirming, requirement FR15.
+     *
+     * @param booking the booking
+     * @param reason  what the learner is unhappy about
+     * @return the status the booking moves to
+     * @throws IllegalBookingStateException when the event does not belong to this state
+     */
+    public BookingStatus raiseDispute(final Booking booking, final String reason)
+            throws IllegalBookingStateException {
+<span class="fc" id="L131">        throw refuse(&quot;dispute&quot;);</span>
+    }
+
+    /**
+     * An administrator settles the dispute, requirement FR16.
+     *
+     * @param booking      the booking
+     * @param tutorAtFault true when the administrator finds for the learner
+     * @return the status the booking moves to
+     * @throws IllegalBookingStateException when the event does not belong to this state
+     */
+    public BookingStatus resolveDispute(final Booking booking, final boolean tutorAtFault)
+            throws IllegalBookingStateException {
+<span class="fc" id="L144">        throw refuse(&quot;resolve&quot;);</span>
+    }
+
+    /**
+     * Reports whether the booking can still change.
+     *
+     * @return true when nothing further can happen
+     */
+    public boolean isFinal() {
+<span class="fc" id="L153">        return false;</span>
+    }
+
+    private IllegalBookingStateException refuse(final String event) {
+<span class="fc" id="L157">        return new IllegalBookingStateException(event, status().name().replace('_', ' '));</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.12.202403310830</span></div></body></html>

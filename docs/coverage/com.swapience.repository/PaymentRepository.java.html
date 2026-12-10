@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>PaymentRepository.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">JaCoCo Coverage Report</a> &gt; <a href="index.source.html" class="el_package">com.swapience.repository</a> &gt; <span class="el_source">PaymentRepository.java</span></div><h1>PaymentRepository.java</h1><pre class="source lang-java linenums">package com.swapience.repository;
+
+import com.swapience.entity.Payment;
+import java.time.LocalDateTime;
+import java.util.List;
+import java.util.Optional;
+
+/** Stores the money attached to bookings in {@code payments.csv}. */
+public class PaymentRepository extends CsvRepository&lt;Payment&gt; {
+
+    /** The booking each payment belongs to, kept beside the payment in the file. */
+<span class="fc" id="L12">    private final java.util.Map&lt;Integer, Integer&gt; bookingOf = new java.util.HashMap&lt;&gt;();</span>
+
+    /**
+     * Creates the store.
+     *
+     * @param directory the folder holding the data files
+     */
+    public PaymentRepository(final String directory) {
+<span class="fc" id="L20">        super(directory, &quot;payments.csv&quot;);</span>
+<span class="fc" id="L21">    }</span>
+
+    /*
+     * The column each field sits in, in the order header() writes them. Named so
+     * that a reader can see which field is being read, and so that inserting a
+     * column does not mean shifting numbers by hand across the class.
+     */
+
+    /** Column holding the payment id. */
+    private static final int PAYMENT_ID = 0;
+
+    /** Column holding the booking id. */
+    private static final int BOOKING_ID = 1;
+
+    /** Column holding the amount. */
+    private static final int AMOUNT = 2;
+
+    /** Column holding the platform fee. */
+    private static final int PLATFORM_FEE = 3;
+
+    /** Column holding the method. */
+    private static final int METHOD = 4;
+
+    /** Column holding the state. */
+    private static final int STATE = 5;
+
+    /** Column holding the paid at. */
+    private static final int PAID_AT = 6;
+    @Override
+    protected long idOf(final Payment item) {
+<span class="fc" id="L51">        return item.getPaymentId();</span>
+    }
+
+    @Override
+    protected String header() {
+<span class="fc" id="L56">        return &quot;payment_id,booking_id,amount,platform_fee,method,state,paid_at&quot;;</span>
+    }
+
+    @Override
+    protected List&lt;String&gt; toRow(final Payment item) {
+<span class="fc" id="L61">        return List.of(</span>
+<span class="fc" id="L62">                String.valueOf(item.getPaymentId()),</span>
+<span class="fc" id="L63">                String.valueOf(bookingOf.getOrDefault(item.getPaymentId(), 0)),</span>
+<span class="fc" id="L64">                String.valueOf(item.getAmount()), String.valueOf(item.getPlatformFee()),</span>
+<span class="fc" id="L65">                item.getMethod(), item.getState(),</span>
+<span class="pc bpc" id="L66" title="1 of 2 branches missed.">                item.getPaidAt() == null ? &quot;&quot; : item.getPaidAt().toString());</span>
+    }
+
+    @Override
+    protected Payment fromRow(final List&lt;String&gt; row) {
+<span class="fc" id="L71">        final Payment payment = new Payment(Integer.parseInt(row.get(PAYMENT_ID)),</span>
+<span class="fc" id="L72">                Double.parseDouble(row.get(AMOUNT)), row.get(METHOD));</span>
+<span class="fc" id="L73">        payment.setPlatformFee(Double.parseDouble(row.get(PLATFORM_FEE)));</span>
+<span class="fc" id="L74">        payment.setState(row.get(STATE));</span>
+<span class="pc bpc" id="L75" title="1 of 2 branches missed.">        if (!row.get(PAID_AT).isEmpty()) {</span>
+<span class="fc" id="L76">            payment.setPaidAt(LocalDateTime.parse(row.get(PAID_AT)));</span>
+        }
+<span class="fc" id="L78">        bookingOf.put(payment.getPaymentId(), Integer.parseInt(row.get(BOOKING_ID)));</span>
+<span class="fc" id="L79">        return payment;</span>
+    }
+
+    /**
+     * Records which booking a payment belongs to.
+     *
+     * @param paymentId the payment
+     * @param bookingId the booking
+     */
+    public void link(final int paymentId, final int bookingId) {
+<span class="fc" id="L89">        bookingOf.put(paymentId, bookingId);</span>
+<span class="fc" id="L90">    }</span>
+
+    /**
+     * Returns the booking a payment belongs to.
+     *
+     * @param paymentId the payment
+     * @return the booking identifier, or empty when none is recorded
+     */
+    public Optional&lt;Integer&gt; bookingOf(final int paymentId) {
+<span class="fc" id="L99">        return Optional.ofNullable(bookingOf.get(paymentId));</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.12.202403310830</span></div></body></html>

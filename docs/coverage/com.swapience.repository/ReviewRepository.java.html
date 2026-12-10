@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>ReviewRepository.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">JaCoCo Coverage Report</a> &gt; <a href="index.source.html" class="el_package">com.swapience.repository</a> &gt; <span class="el_source">ReviewRepository.java</span></div><h1>ReviewRepository.java</h1><pre class="source lang-java linenums">package com.swapience.repository;
+
+import com.swapience.entity.Review;
+import java.time.LocalDateTime;
+import java.util.List;
+import java.util.Optional;
+
+/** Stores the learners' reviews in {@code reviews.csv}. */
+public class ReviewRepository extends CsvRepository&lt;Review&gt; {
+
+    /**
+     * Creates the store.
+     *
+     * @param directory the folder holding the data files
+     */
+    public ReviewRepository(final String directory) {
+<span class="fc" id="L17">        super(directory, &quot;reviews.csv&quot;);</span>
+<span class="fc" id="L18">    }</span>
+
+    /*
+     * The column each field sits in, in the order header() writes them. Named so
+     * that a reader can see which field is being read, and so that inserting a
+     * column does not mean shifting numbers by hand across the class.
+     */
+
+    /** Column holding the review id. */
+    private static final int REVIEW_ID = 0;
+
+    /** Column holding the booking id. */
+    private static final int BOOKING_ID = 1;
+
+    /** Column holding the rating. */
+    private static final int RATING = 2;
+
+    /** Column holding the comment. */
+    private static final int COMMENT = 3;
+
+    /** Column holding the posted at. */
+    private static final int POSTED_AT = 4;
+    @Override
+    protected long idOf(final Review item) {
+<span class="fc" id="L42">        return item.getReviewId();</span>
+    }
+
+    @Override
+    protected String header() {
+<span class="fc" id="L47">        return &quot;review_id,booking_id,rating,comment,posted_at&quot;;</span>
+    }
+
+    @Override
+    protected List&lt;String&gt; toRow(final Review item) {
+<span class="fc" id="L52">        return List.of(</span>
+<span class="fc" id="L53">                String.valueOf(item.getReviewId()), String.valueOf(item.getBookingId()),</span>
+<span class="fc" id="L54">                String.valueOf(item.getRating()), item.getComment(),</span>
+<span class="pc bpc" id="L55" title="1 of 2 branches missed.">                item.getPostedAt() == null ? &quot;&quot; : item.getPostedAt().toString());</span>
+    }
+
+    @Override
+    protected Review fromRow(final List&lt;String&gt; row) {
+<span class="fc" id="L60">        final Review review = new Review(Integer.parseInt(row.get(REVIEW_ID)),</span>
+<span class="fc" id="L61">                Integer.parseInt(row.get(BOOKING_ID)), Integer.parseInt(row.get(RATING)),</span>
+<span class="fc" id="L62">                row.get(COMMENT));</span>
+<span class="pc bpc" id="L63" title="1 of 2 branches missed.">        if (!row.get(POSTED_AT).isEmpty()) {</span>
+<span class="fc" id="L64">            review.setPostedAt(LocalDateTime.parse(row.get(POSTED_AT)));</span>
+        }
+<span class="fc" id="L66">        return review;</span>
+    }
+
+    /**
+     * Finds the review left for one booking, requirement FR13.
+     *
+     * @param bookingId the booking
+     * @return the review, or empty when the learner has not left one
+     */
+    public Optional&lt;Review&gt; findByBooking(final int bookingId) {
+<span class="fc bfc" id="L76" title="All 2 branches covered.">        return findAll().stream().filter(r -&gt; r.getBookingId() == bookingId).findFirst();</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.12.202403310830</span></div></body></html>

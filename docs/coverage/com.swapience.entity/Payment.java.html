@@ -1,0 +1,247 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>Payment.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">JaCoCo Coverage Report</a> &gt; <a href="index.source.html" class="el_package">com.swapience.entity</a> &gt; <span class="el_source">Payment.java</span></div><h1>Payment.java</h1><pre class="source lang-java linenums">package com.swapience.entity;
+
+import com.swapience.util.Money;
+import com.swapience.util.Validation;
+import java.time.LocalDateTime;
+import java.util.Objects;
+
+/**
+ * The money attached to one booking, requirements FR9, FR11 and FR12.
+ *
+ * &lt;p&gt;Composed by {@link Booking}: created with it and removed with it, which is why the
+ * diagram draws a filled diamond.&lt;/p&gt;
+ *
+ * &lt;p&gt;&lt;b&gt;Invariant.&lt;/b&gt; The state only ever moves forward, HELD to RELEASED or REFUNDED,
+ * and never back. That is what stops one booking being paid out twice, and it is checked
+ * by {@link #hold()}, {@link #release()} and {@link #refund()} refusing a second move.&lt;/p&gt;
+ */
+<span class="fc" id="L18">public class Payment {</span>
+
+    /** Taken from the learner and sitting with the platform. */
+    public static final String STATE_HELD = &quot;HELD&quot;;
+
+    /** Paid out to the tutor less the platform fee. */
+    public static final String STATE_RELEASED = &quot;RELEASED&quot;;
+
+    /** Returned to the learner. */
+    public static final String STATE_REFUNDED = &quot;REFUNDED&quot;;
+
+    /** Created but not yet taken. */
+    public static final String STATE_PENDING = &quot;PENDING&quot;;
+
+    /** The share of each released payment the platform keeps, as a fraction. */
+    public static final double PLATFORM_FEE_RATE = 0.15d;
+
+    /** Paid from the wallet the platform holds. */
+    public static final String METHOD_WALLET = &quot;WALLET&quot;;
+
+    /** Settled by teaching something in return instead of money, requirement FR8. */
+    public static final String METHOD_SWAP = &quot;SWAP&quot;;
+
+    /** Identifier, unique across payments. */
+    private final int paymentId;
+
+    /** What the learner pays. */
+    private final double amount;
+
+    /** What the platform keeps when the payment is released. */
+    private double platformFee;
+
+    /** How the learner paid. */
+    private final String method;
+
+    /** Where the payment has reached. */
+    private String state;
+
+    /** When the money was taken, or null while it is pending. */
+    private LocalDateTime paidAt;
+
+    /**
+     * Creates a pending payment.
+     *
+     * @param paymentId positive identifier
+     * @param amount    what the learner pays, zero or above for a swap
+     * @param method    {@link #METHOD_WALLET} or {@link #METHOD_SWAP}
+     */
+<span class="fc" id="L66">    public Payment(final int paymentId, final double amount, final String method) {</span>
+<span class="pc bpc" id="L67" title="1 of 2 branches missed.">        if (paymentId &lt;= 0) {</span>
+<span class="nc" id="L68">            throw new IllegalArgumentException(</span>
+                    &quot;Payment id must be positive but was &quot; + paymentId + &quot;.&quot;);
+        }
+<span class="pc bpc" id="L71" title="1 of 2 branches missed.">        if (amount &lt; 0.0d) {</span>
+<span class="nc" id="L72">            throw new IllegalArgumentException(&quot;A payment cannot be for a negative amount.&quot;);</span>
+        }
+<span class="fc" id="L74">        this.paymentId = paymentId;</span>
+<span class="fc" id="L75">        this.amount = Money.round(amount);</span>
+<span class="fc" id="L76">        this.method = Validation.requireText(method, &quot;Method&quot;);</span>
+<span class="fc" id="L77">        this.state = STATE_PENDING;</span>
+<span class="fc" id="L78">        this.platformFee = 0.0d;</span>
+<span class="fc" id="L79">    }</span>
+
+    /**
+     * Works out what the platform keeps from this payment, requirement FR11.
+     *
+     * &lt;p&gt;Rounded down to the paisa, because the fee comes out of what the learner paid
+     * and rounding up would take a paisa nobody handed over.&lt;/p&gt;
+     *
+     * @return the platform fee
+     */
+    public double calculateFee() {
+<span class="fc" id="L90">        return Money.round(Math.floor(amount * PLATFORM_FEE_RATE * 100.0d) / 100.0d);</span>
+    }
+
+    /**
+     * Takes the money and holds it, requirement FR9.
+     *
+     * @return true when the payment moved from pending to held
+     */
+    public boolean hold() {
+<span class="fc bfc" id="L99" title="All 2 branches covered.">        if (!STATE_PENDING.equals(state)) {</span>
+<span class="fc" id="L100">            return false;</span>
+        }
+<span class="fc" id="L102">        state = STATE_HELD;</span>
+<span class="fc" id="L103">        paidAt = LocalDateTime.now();</span>
+<span class="fc" id="L104">        return true;</span>
+    }
+
+    /**
+     * Pays the held money out to the tutor less the fee, requirement FR11.
+     *
+     * @return true when the payment moved from held to released
+     */
+    public boolean release() {
+<span class="fc bfc" id="L113" title="All 2 branches covered.">        if (!STATE_HELD.equals(state)) {</span>
+<span class="fc" id="L114">            return false;</span>
+        }
+<span class="fc" id="L116">        platformFee = calculateFee();</span>
+<span class="fc" id="L117">        state = STATE_RELEASED;</span>
+<span class="pc bnc" id="L118" title="All 2 branches missed.">        assert platformFee &lt;= amount : &quot;The platform fee came out larger than the payment.&quot;;</span>
+<span class="fc" id="L119">        return true;</span>
+    }
+
+    /**
+     * Returns the held money to the learner, requirement FR12.
+     *
+     * @return true when the payment moved from held to refunded
+     */
+    public boolean refund() {
+<span class="fc bfc" id="L128" title="All 2 branches covered.">        if (!STATE_HELD.equals(state)) {</span>
+<span class="fc" id="L129">            return false;</span>
+        }
+<span class="fc" id="L131">        platformFee = 0.0d;</span>
+<span class="fc" id="L132">        state = STATE_REFUNDED;</span>
+<span class="fc" id="L133">        return true;</span>
+    }
+
+    /**
+     * Returns what the tutor receives once the fee is taken.
+     *
+     * @return the tutor's share
+     */
+    public double tutorShare() {
+<span class="fc" id="L142">        return Money.round(amount - calculateFee());</span>
+    }
+
+    /**
+     * Returns the identifier.
+     *
+     * @return the payment id
+     */
+    public int getPaymentId() {
+<span class="fc" id="L151">        return paymentId;</span>
+    }
+
+    /**
+     * Returns what the learner pays.
+     *
+     * @return the amount
+     */
+    public double getAmount() {
+<span class="fc" id="L160">        return amount;</span>
+    }
+
+    /**
+     * Returns what the platform kept, which is zero until the payment is released.
+     *
+     * @return the platform fee
+     */
+    public double getPlatformFee() {
+<span class="fc" id="L169">        return platformFee;</span>
+    }
+
+    /**
+     * Sets the fee when loading from file.
+     *
+     * @param platformFee the stored fee
+     */
+    public void setPlatformFee(final double platformFee) {
+<span class="fc" id="L178">        this.platformFee = Money.round(platformFee);</span>
+<span class="fc" id="L179">    }</span>
+
+    /**
+     * Returns how the learner paid.
+     *
+     * @return the method
+     */
+    public String getMethod() {
+<span class="fc" id="L187">        return method;</span>
+    }
+
+    /**
+     * Returns where the payment has reached.
+     *
+     * @return the state
+     */
+    public String getState() {
+<span class="fc" id="L196">        return state;</span>
+    }
+
+    /**
+     * Sets the state when loading from file.
+     *
+     * @param state the stored state
+     */
+    public void setState(final String state) {
+<span class="fc" id="L205">        this.state = Validation.requireText(state, &quot;State&quot;);</span>
+<span class="fc" id="L206">    }</span>
+
+    /**
+     * Returns when the money was taken, or null while it is pending.
+     *
+     * @return the payment time or null
+     */
+    public LocalDateTime getPaidAt() {
+<span class="fc" id="L214">        return paidAt;</span>
+    }
+
+    /**
+     * Sets the payment time when loading from file.
+     *
+     * @param paidAt the stored time
+     */
+    public void setPaidAt(final LocalDateTime paidAt) {
+<span class="fc" id="L223">        this.paidAt = paidAt;</span>
+<span class="fc" id="L224">    }</span>
+
+    @Override
+    public boolean equals(final Object other) {
+<span class="nc bnc" id="L228" title="All 2 branches missed.">        if (this == other) {</span>
+<span class="nc" id="L229">            return true;</span>
+        }
+<span class="nc bnc" id="L231" title="All 2 branches missed.">        if (!(other instanceof Payment that)) {</span>
+<span class="nc" id="L232">            return false;</span>
+        }
+<span class="nc bnc" id="L234" title="All 2 branches missed.">        return paymentId == that.paymentId;</span>
+    }
+
+    @Override
+    public int hashCode() {
+<span class="nc" id="L239">        return Objects.hash(paymentId);</span>
+    }
+
+    @Override
+    public String toString() {
+<span class="nc" id="L244">        return Money.format(amount) + &quot; (&quot; + state + &quot;)&quot;;</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.12.202403310830</span></div></body></html>

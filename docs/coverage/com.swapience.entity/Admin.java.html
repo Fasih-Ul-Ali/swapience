@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>Admin.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">JaCoCo Coverage Report</a> &gt; <a href="index.source.html" class="el_package">com.swapience.entity</a> &gt; <span class="el_source">Admin.java</span></div><h1>Admin.java</h1><pre class="source lang-java linenums">package com.swapience.entity;
+
+import com.swapience.util.Validation;
+import java.util.Locale;
+
+/**
+ * A member of the platform team, requirement FR16.
+ *
+ * &lt;p&gt;The three methods below answer whether this administrator is allowed to take that
+ * decision, which is the part of the decision that belongs to the administrator. Carrying
+ * it out belongs to the controllers, because an entity that reached into the booking
+ * store and the ledger would be doing a controller's job and would couple the entity
+ * layer to everything else, which the approved design sets out to avoid.&lt;/p&gt;
+ */
+public class Admin extends User {
+
+    /** The role string this kind of account answers with. */
+    public static final String ROLE = &quot;ADMIN&quot;;
+
+    /** The level that may settle disputes and move held money. */
+    public static final String LEVEL_SENIOR = &quot;SENIOR&quot;;
+
+    /** The level that may approve tutor profiles only. */
+    public static final String LEVEL_MODERATOR = &quot;MODERATOR&quot;;
+
+    /** What this administrator is allowed to do. */
+    private final String adminLevel;
+
+    /**
+     * Creates an administrator.
+     *
+     * @param userId       positive identifier
+     * @param fullName     the name shown in the audit trail
+     * @param email        university address
+     * @param passwordHash the stored form of the password
+     * @param semester     the semester, zero for staff accounts
+     * @param adminLevel   {@link #LEVEL_SENIOR} or {@link #LEVEL_MODERATOR}
+     */
+    public Admin(final int userId, final String fullName, final String email,
+                 final String passwordHash, final int semester, final String adminLevel) {
+<span class="fc" id="L41">        super(userId, fullName, email, passwordHash, semester);</span>
+<span class="fc" id="L42">        this.adminLevel = Validation.requireText(adminLevel, &quot;Admin level&quot;)</span>
+<span class="fc" id="L43">                .toUpperCase(Locale.ROOT);</span>
+<span class="fc" id="L44">    }</span>
+
+    @Override
+    public String getRole() {
+<span class="nc" id="L48">        return ROLE;</span>
+    }
+
+    /**
+     * Reports whether this administrator may approve the given tutor profile.
+     *
+     * @param profileId the profile waiting for approval
+     * @return true when the decision is allowed
+     */
+    public boolean approveTutor(final int profileId) {
+<span class="pc bpc" id="L58" title="1 of 4 branches missed.">        return profileId &gt; 0 &amp;&amp; isVerified();</span>
+    }
+
+    /**
+     * Reports whether this administrator may settle the given dispute.
+     *
+     * &lt;p&gt;Only a senior administrator may, because settling one moves money that is
+     * currently held on behalf of two people.&lt;/p&gt;
+     *
+     * @param bookingId the disputed booking
+     * @return true when the decision is allowed
+     */
+    public boolean resolveDispute(final int bookingId) {
+<span class="pc bpc" id="L71" title="1 of 6 branches missed.">        return bookingId &gt; 0 &amp;&amp; isVerified() &amp;&amp; LEVEL_SENIOR.equals(adminLevel);</span>
+    }
+
+    /**
+     * Reports whether this administrator may force a held payment out to the tutor.
+     *
+     * @param bookingId the booking whose payment is held
+     * @return true when the decision is allowed
+     */
+    public boolean releaseHeldPayment(final int bookingId) {
+<span class="pc bpc" id="L81" title="1 of 6 branches missed.">        return bookingId &gt; 0 &amp;&amp; isVerified() &amp;&amp; LEVEL_SENIOR.equals(adminLevel);</span>
+    }
+
+    /**
+     * Returns what this administrator is allowed to do.
+     *
+     * @return the admin level
+     */
+    public String getAdminLevel() {
+<span class="nc" id="L90">        return adminLevel;</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.12.202403310830</span></div></body></html>

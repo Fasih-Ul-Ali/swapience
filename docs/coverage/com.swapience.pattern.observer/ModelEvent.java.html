@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>ModelEvent.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">JaCoCo Coverage Report</a> &gt; <a href="index.source.html" class="el_package">com.swapience.pattern.observer</a> &gt; <span class="el_source">ModelEvent.java</span></div><h1>ModelEvent.java</h1><pre class="source lang-java linenums">package com.swapience.pattern.observer;
+
+import com.swapience.util.Validation;
+
+/**
+ * Something that happened in the model, sent to every registered view.
+ *
+ * &lt;p&gt;The event carries what changed rather than the new screen contents, so the model
+ * never has to know what a view looks like.&lt;/p&gt;
+ */
+public class ModelEvent {
+
+    /** What kind of change happened. */
+    private final ModelEventType type;
+
+    /** The thing that changed, for example the session, or null. */
+    private final Object subject;
+
+    /** A line the view may show, for example &quot;Payment held in escrow&quot;. */
+    private final String message;
+
+    /**
+     * Creates an event.
+     *
+     * @param type    what kind of change happened
+     * @param subject the thing that changed, or null
+     * @param message a line the view may show, or null
+     */
+<span class="fc" id="L29">    public ModelEvent(final ModelEventType type, final Object subject, final String message) {</span>
+<span class="fc" id="L30">        this.type = Validation.requireNotNull(type, &quot;Event type&quot;);</span>
+<span class="fc" id="L31">        this.subject = subject;</span>
+<span class="pc bpc" id="L32" title="1 of 2 branches missed.">        this.message = message == null ? &quot;&quot; : message;</span>
+<span class="fc" id="L33">    }</span>
+
+    /**
+     * Returns what kind of change happened.
+     *
+     * @return the event type
+     */
+    public ModelEventType getType() {
+<span class="fc" id="L41">        return type;</span>
+    }
+
+    /**
+     * Returns the thing that changed.
+     *
+     * @return the subject, which may be null
+     */
+    public Object getSubject() {
+<span class="fc" id="L50">        return subject;</span>
+    }
+
+    /**
+     * Returns a line the view may show.
+     *
+     * @return the message, never null
+     */
+    public String getMessage() {
+<span class="fc" id="L59">        return message;</span>
+    }
+
+    @Override
+    public String toString() {
+<span class="pc bpc" id="L64" title="1 of 2 branches missed.">        return type + (message.isEmpty() ? &quot;&quot; : &quot;: &quot; + message);</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.12.202403310830</span></div></body></html>

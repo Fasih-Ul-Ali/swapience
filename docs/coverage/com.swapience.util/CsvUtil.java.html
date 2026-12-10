@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>CsvUtil.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">JaCoCo Coverage Report</a> &gt; <a href="index.source.html" class="el_package">com.swapience.util</a> &gt; <span class="el_source">CsvUtil.java</span></div><h1>CsvUtil.java</h1><pre class="source lang-java linenums">package com.swapience.util;
+
+import java.util.ArrayList;
+import java.util.List;
+
+/**
+ * Reads and writes single lines of comma separated values.
+ *
+ * &lt;p&gt;Written by hand rather than taken from a library so that the file format has no
+ * dependency outside the Java platform, and so that every rule in it can be explained.
+ * A field is wrapped in quotes when it holds a comma, a quote or a line break, and a
+ * quote inside a field is written twice, which is the usual convention.&lt;/p&gt;
+ */
+public final class CsvUtil {
+
+    /** The character that separates fields. */
+    private static final char SEPARATOR = ',';
+
+    /** The character that wraps a field holding a separator. */
+    private static final char QUOTE = '&quot;';
+
+<span class="nc" id="L22">    private CsvUtil() {</span>
+<span class="nc" id="L23">        throw new AssertionError(&quot;CsvUtil holds only static members.&quot;);</span>
+    }
+
+    /**
+     * Joins fields into one comma separated line.
+     *
+     * @param fields the values, in column order
+     * @return the line, without a line break
+     */
+    public static String join(final List&lt;String&gt; fields) {
+<span class="fc" id="L33">        final StringBuilder line = new StringBuilder();</span>
+<span class="fc bfc" id="L34" title="All 2 branches covered.">        for (int i = 0; i &lt; fields.size(); i++) {</span>
+<span class="fc bfc" id="L35" title="All 2 branches covered.">            if (i &gt; 0) {</span>
+<span class="fc" id="L36">                line.append(SEPARATOR);</span>
+            }
+<span class="fc" id="L38">            line.append(escape(fields.get(i)));</span>
+        }
+<span class="fc" id="L40">        return line.toString();</span>
+    }
+
+    /**
+     * Splits one comma separated line into its fields.
+     *
+     * @param line the line, without a line break
+     * @return the values, in column order
+     */
+    public static List&lt;String&gt; split(final String line) {
+<span class="fc" id="L50">        final List&lt;String&gt; fields = new ArrayList&lt;&gt;();</span>
+<span class="fc" id="L51">        final StringBuilder current = new StringBuilder();</span>
+<span class="fc" id="L52">        boolean inQuotes = false;</span>
+<span class="fc" id="L53">        int i = 0;</span>
+<span class="fc bfc" id="L54" title="All 2 branches covered.">        while (i &lt; line.length()) {</span>
+<span class="fc" id="L55">            final char c = line.charAt(i);</span>
+<span class="fc bfc" id="L56" title="All 2 branches covered.">            if (inQuotes) {</span>
+<span class="fc bfc" id="L57" title="All 6 branches covered.">                if (c == QUOTE &amp;&amp; i + 1 &lt; line.length() &amp;&amp; line.charAt(i + 1) == QUOTE) {</span>
+<span class="fc" id="L58">                    current.append(QUOTE);</span>
+<span class="fc" id="L59">                    i++;</span>
+<span class="fc bfc" id="L60" title="All 2 branches covered.">                } else if (c == QUOTE) {</span>
+<span class="fc" id="L61">                    inQuotes = false;</span>
+                } else {
+<span class="fc" id="L63">                    current.append(c);</span>
+                }
+<span class="fc bfc" id="L65" title="All 2 branches covered.">            } else if (c == QUOTE) {</span>
+<span class="fc" id="L66">                inQuotes = true;</span>
+<span class="fc bfc" id="L67" title="All 2 branches covered.">            } else if (c == SEPARATOR) {</span>
+<span class="fc" id="L68">                fields.add(current.toString());</span>
+<span class="fc" id="L69">                current.setLength(0);</span>
+            } else {
+<span class="fc" id="L71">                current.append(c);</span>
+            }
+<span class="fc" id="L73">            i++;</span>
+<span class="fc" id="L74">        }</span>
+<span class="fc" id="L75">        fields.add(current.toString());</span>
+<span class="fc" id="L76">        return fields;</span>
+    }
+
+    private static String escape(final String field) {
+<span class="pc bpc" id="L80" title="1 of 2 branches missed.">        final String value = field == null ? &quot;&quot; : field;</span>
+<span class="fc bfc" id="L81" title="All 2 branches covered.">        final boolean needsQuotes = value.indexOf(SEPARATOR) &gt;= 0</span>
+<span class="fc bfc" id="L82" title="All 2 branches covered.">                || value.indexOf(QUOTE) &gt;= 0</span>
+<span class="pc bpc" id="L83" title="1 of 2 branches missed.">                || value.indexOf('\n') &gt;= 0</span>
+<span class="pc bpc" id="L84" title="1 of 2 branches missed.">                || value.indexOf('\r') &gt;= 0;</span>
+<span class="fc bfc" id="L85" title="All 2 branches covered.">        if (!needsQuotes) {</span>
+<span class="fc" id="L86">            return value;</span>
+        }
+<span class="fc" id="L88">        return QUOTE + value.replace(&quot;\&quot;&quot;, &quot;\&quot;\&quot;&quot;) + QUOTE;</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.12.202403310830</span></div></body></html>

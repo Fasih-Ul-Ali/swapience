@@ -1,0 +1,249 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>User.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">JaCoCo Coverage Report</a> &gt; <a href="index.source.html" class="el_package">com.swapience.entity</a> &gt; <span class="el_source">User.java</span></div><h1>User.java</h1><pre class="source lang-java linenums">package com.swapience.entity;
+
+import com.swapience.util.PasswordHasher;
+import com.swapience.util.Validation;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
+import java.util.Locale;
+import java.util.Objects;
+
+/**
+ * Anyone who can sign in, as drawn in the approved class diagram.
+ *
+ * &lt;p&gt;Abstract on purpose. Nobody in the platform is only a user: every account is either
+ * a {@link Student} or an {@link Admin}, so creating a plain user would mean nothing.
+ * {@link #getRole()} is abstract, which forces each subclass to answer what it is rather
+ * than the platform storing a role string that can drift out of step with the object.&lt;/p&gt;
+ *
+ * &lt;p&gt;Invariant: the identifier is positive, the name is not empty, and the address ends
+ * with the university domain. The constructor is the only way to build a user, so no
+ * instance can exist that breaks those rules.&lt;/p&gt;
+ */
+public abstract class User {
+
+    /** Identifier, unique across users. */
+    private final int userId;
+
+    /** The name shown to other students. */
+    private String fullName;
+
+    /** University address, kept in lower case, unique across users. */
+    private final String email;
+
+    /** The stored form of the password. Never the password itself. */
+    private String passwordHash;
+
+    /** The semester the student is in. */
+    private int semester;
+
+    /** Whether the verification link has been opened, requirement FR2. */
+    private boolean isVerified;
+
+    /** Messages addressed to this user, requirement FR17. */
+<span class="fc" id="L44">    private final List&lt;Notification&gt; notifications = new ArrayList&lt;&gt;();</span>
+
+    /**
+     * Creates a user.
+     *
+     * @param userId       positive identifier
+     * @param fullName     the name shown to other students
+     * @param email        university address, already checked by the controller
+     * @param passwordHash the stored form of the password
+     * @param semester     the semester the student is in
+     */
+    protected User(final int userId, final String fullName, final String email,
+<span class="fc" id="L56">                   final String passwordHash, final int semester) {</span>
+<span class="pc bpc" id="L57" title="1 of 2 branches missed.">        if (userId &lt;= 0) {</span>
+<span class="nc" id="L58">            throw new IllegalArgumentException(&quot;User id must be positive but was &quot; + userId + &quot;.&quot;);</span>
+        }
+<span class="fc" id="L60">        this.userId = userId;</span>
+<span class="fc" id="L61">        this.fullName = Validation.requireText(fullName, &quot;Full name&quot;);</span>
+<span class="fc" id="L62">        this.email = Validation.requireText(email, &quot;Email&quot;).toLowerCase(Locale.ROOT);</span>
+<span class="fc" id="L63">        this.passwordHash = Validation.requireText(passwordHash, &quot;Password&quot;);</span>
+<span class="fc" id="L64">        this.semester = semester;</span>
+<span class="fc" id="L65">    }</span>
+
+    /**
+     * Checks a sign in against this account, requirement FR3.
+     *
+     * &lt;p&gt;The address has to match as well as the password, so the method can be called on
+     * a user the controller already found without that lookup being trusted blindly.&lt;/p&gt;
+     *
+     * @param email    the address typed on the login screen
+     * @param password the password typed on the login screen
+     * @return true when both match and the account is verified
+     */
+    public boolean login(final String email, final String password) {
+<span class="pc bpc" id="L78" title="2 of 4 branches missed.">        if (email == null || password == null) {</span>
+<span class="nc" id="L79">            return false;</span>
+        }
+<span class="fc bfc" id="L81" title="All 2 branches covered.">        return this.email.equals(email.trim().toLowerCase(Locale.ROOT))</span>
+<span class="fc bfc" id="L82" title="All 4 branches covered.">                &amp;&amp; PasswordHasher.matches(password, passwordHash)</span>
+                &amp;&amp; isVerified;
+    }
+
+    /** Ends the session. Kept for the signature in the approved design. */
+    public void logout() {
+        // A user object holds no session state; the controller forgets the current user.
+<span class="fc" id="L89">    }</span>
+
+    /**
+     * Applies new profile details to this account.
+     *
+     * &lt;p&gt;The address is not changed, because it is the account's identity and changing it
+     * would break the verification already done against it.&lt;/p&gt;
+     *
+     * @param data the details typed on the profile screen
+     * @return true when something changed
+     */
+    public boolean updateProfile(final ProfileData data) {
+<span class="pc bpc" id="L101" title="1 of 2 branches missed.">        if (data == null) {</span>
+<span class="nc" id="L102">            return false;</span>
+        }
+<span class="fc" id="L104">        boolean changed = false;</span>
+<span class="pc bpc" id="L105" title="1 of 2 branches missed.">        if (!this.fullName.equals(data.getFullName())) {</span>
+<span class="fc" id="L106">            this.fullName = data.getFullName();</span>
+<span class="fc" id="L107">            changed = true;</span>
+        }
+<span class="pc bpc" id="L109" title="2 of 4 branches missed.">        if (data.getSemester() &gt; 0 &amp;&amp; this.semester != data.getSemester()) {</span>
+<span class="fc" id="L110">            this.semester = data.getSemester();</span>
+<span class="fc" id="L111">            changed = true;</span>
+        }
+<span class="pc bpc" id="L113" title="1 of 2 branches missed.">        if (data.getPassword().length &gt; 0) {</span>
+<span class="nc" id="L114">            this.passwordHash = PasswordHasher.hash(data.getPassword());</span>
+<span class="nc" id="L115">            changed = true;</span>
+        }
+<span class="fc" id="L117">        return changed;</span>
+    }
+
+    /**
+     * Checks that this account's address belongs to the university, requirement FR1.
+     *
+     * @return true when the address ends with the university domain
+     */
+    protected boolean validateEmailDomain() {
+<span class="nc bnc" id="L126" title="All 4 branches missed.">        return email.endsWith(Validation.UNIVERSITY_DOMAIN) &amp;&amp; email.indexOf('@') &gt; 0;</span>
+    }
+
+    /**
+     * Returns what kind of account this is.
+     *
+     * @return the role, never null
+     */
+    public abstract String getRole();
+
+    /**
+     * Returns the identifier.
+     *
+     * @return the user id
+     */
+    public int getUserId() {
+<span class="fc" id="L142">        return userId;</span>
+    }
+
+    /**
+     * Returns the name shown to other students.
+     *
+     * @return the full name
+     */
+    public String getFullName() {
+<span class="fc" id="L151">        return fullName;</span>
+    }
+
+    /**
+     * Returns the university address.
+     *
+     * @return the email, in lower case
+     */
+    public String getEmail() {
+<span class="fc" id="L160">        return email;</span>
+    }
+
+    /**
+     * Returns the stored form of the password.
+     *
+     * @return the password hash
+     */
+    public String getPasswordHash() {
+<span class="fc" id="L169">        return passwordHash;</span>
+    }
+
+    /**
+     * Replaces the stored form of the password.
+     *
+     * @param passwordHash the new hash, not empty
+     */
+    public void setPasswordHash(final String passwordHash) {
+<span class="nc" id="L178">        this.passwordHash = Validation.requireText(passwordHash, &quot;Password&quot;);</span>
+<span class="nc" id="L179">    }</span>
+
+    /**
+     * Returns the semester the student is in.
+     *
+     * @return the semester
+     */
+    public int getSemester() {
+<span class="fc" id="L187">        return semester;</span>
+    }
+
+    /**
+     * Reports whether the verification link has been opened.
+     *
+     * @return true when the account is verified
+     */
+    public boolean isVerified() {
+<span class="fc" id="L196">        return isVerified;</span>
+    }
+
+    /**
+     * Marks the account as verified, requirement FR2.
+     *
+     * @param verified true once the link has been opened
+     */
+    public void setVerified(final boolean verified) {
+<span class="fc" id="L205">        this.isVerified = verified;</span>
+<span class="fc" id="L206">    }</span>
+
+    /**
+     * Adds a message for this user.
+     *
+     * @param notification the message, not null
+     */
+    public void addNotification(final Notification notification) {
+<span class="fc" id="L214">        notifications.add(Validation.requireNotNull(notification, &quot;Notification&quot;));</span>
+<span class="fc" id="L215">    }</span>
+
+    /**
+     * Returns the messages addressed to this user, newest first.
+     *
+     * @return the notifications, which cannot be changed through this list
+     */
+    public List&lt;Notification&gt; getNotifications() {
+<span class="fc" id="L223">        final List&lt;Notification&gt; copy = new ArrayList&lt;&gt;(notifications);</span>
+<span class="fc" id="L224">        Collections.reverse(copy);</span>
+<span class="fc" id="L225">        return Collections.unmodifiableList(copy);</span>
+    }
+
+    @Override
+    public boolean equals(final Object other) {
+<span class="nc bnc" id="L230" title="All 2 branches missed.">        if (this == other) {</span>
+<span class="nc" id="L231">            return true;</span>
+        }
+<span class="nc bnc" id="L233" title="All 2 branches missed.">        if (!(other instanceof User that)) {</span>
+<span class="nc" id="L234">            return false;</span>
+        }
+<span class="nc bnc" id="L236" title="All 2 branches missed.">        return userId == that.userId;</span>
+    }
+
+    @Override
+    public int hashCode() {
+<span class="nc" id="L241">        return Objects.hash(userId);</span>
+    }
+
+    @Override
+    public String toString() {
+<span class="nc" id="L246">        return fullName + &quot; (&quot; + email + &quot;)&quot;;</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.12.202403310830</span></div></body></html>

@@ -1,0 +1,187 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>Wallet.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">JaCoCo Coverage Report</a> &gt; <a href="index.source.html" class="el_package">com.swapience.entity</a> &gt; <span class="el_source">Wallet.java</span></div><h1>Wallet.java</h1><pre class="source lang-java linenums">package com.swapience.entity;
+
+import com.swapience.util.Money;
+import java.util.Objects;
+
+/**
+ * A student's money inside the platform, requirement FR9 and FR11.
+ *
+ * &lt;p&gt;Composed by {@link Student}: a wallet means nothing without its owner and is deleted
+ * with the account.&lt;/p&gt;
+ *
+ * &lt;p&gt;&lt;b&gt;Invariant.&lt;/b&gt; Neither the balance nor the held amount is ever negative, and the
+ * held amount never exceeds what has been put aside. Every method that moves money checks
+ * before it writes, so a refused movement leaves the wallet exactly as it was.&lt;/p&gt;
+ */
+<span class="fc" id="L16">public class Wallet {</span>
+
+    /** Identifier, unique across wallets. */
+    private final int walletId;
+
+    /** Money the student can spend. */
+    private double balance;
+
+    /** Money taken from the balance and held against open bookings. */
+    private double heldAmount;
+
+    /**
+     * Creates an empty wallet.
+     *
+     * @param walletId positive identifier
+     */
+    public Wallet(final int walletId) {
+<span class="fc" id="L33">        this(walletId, 0.0d, 0.0d);</span>
+<span class="fc" id="L34">    }</span>
+
+    /**
+     * Creates a wallet with a starting balance, used when loading from file.
+     *
+     * @param walletId   positive identifier
+     * @param balance    money the student can spend
+     * @param heldAmount money held against open bookings
+     */
+<span class="fc" id="L43">    public Wallet(final int walletId, final double balance, final double heldAmount) {</span>
+<span class="pc bpc" id="L44" title="1 of 2 branches missed.">        if (walletId &lt;= 0) {</span>
+<span class="nc" id="L45">            throw new IllegalArgumentException(</span>
+                    &quot;Wallet id must be positive but was &quot; + walletId + &quot;.&quot;);
+        }
+<span class="pc bpc" id="L48" title="2 of 4 branches missed.">        if (balance &lt; 0.0d || heldAmount &lt; 0.0d) {</span>
+<span class="nc" id="L49">            throw new IllegalArgumentException(&quot;A wallet cannot start with a negative amount.&quot;);</span>
+        }
+<span class="fc" id="L51">        this.walletId = walletId;</span>
+<span class="fc" id="L52">        this.balance = Money.round(balance);</span>
+<span class="fc" id="L53">        this.heldAmount = Money.round(heldAmount);</span>
+<span class="fc" id="L54">    }</span>
+
+    /**
+     * Adds money to the spendable balance.
+     *
+     * &lt;p&gt;&lt;b&gt;Precondition.&lt;/b&gt; The amount is above zero.&lt;/p&gt;
+     * &lt;p&gt;&lt;b&gt;Postcondition.&lt;/b&gt; The balance is higher by exactly that amount, or nothing
+     * changed and the method returned false.&lt;/p&gt;
+     *
+     * @param amount the amount to add
+     * @return true when the money was added
+     */
+    public boolean credit(final double amount) {
+<span class="fc bfc" id="L67" title="All 2 branches covered.">        if (amount &lt;= 0.0d) {</span>
+<span class="fc" id="L68">            return false;</span>
+        }
+<span class="fc" id="L70">        final double before = balance;</span>
+<span class="fc" id="L71">        balance = Money.round(balance + amount);</span>
+<span class="pc bnc" id="L72" title="All 2 branches missed.">        assert Money.equal(balance, Money.round(before + amount))</span>
+                : &quot;A credit did not move the balance by the amount paid.&quot;;
+<span class="fc" id="L74">        return true;</span>
+    }
+
+    /**
+     * Takes money out of the spendable balance.
+     *
+     * &lt;p&gt;&lt;b&gt;Precondition.&lt;/b&gt; The amount is above zero and no greater than the balance.&lt;/p&gt;
+     * &lt;p&gt;&lt;b&gt;Postcondition.&lt;/b&gt; The balance is lower by exactly that amount and still not
+     * negative, or nothing changed and the method returned false.&lt;/p&gt;
+     *
+     * @param amount the amount to take
+     * @return true when the money was taken
+     */
+    public boolean debit(final double amount) {
+<span class="fc bfc" id="L88" title="All 4 branches covered.">        if (amount &lt;= 0.0d || amount &gt; balance + Money.TOLERANCE) {</span>
+<span class="fc" id="L89">            return false;</span>
+        }
+<span class="fc" id="L91">        balance = Money.round(balance - amount);</span>
+<span class="pc bnc" id="L92" title="All 2 branches missed.">        assert balance &gt;= -Money.TOLERANCE : &quot;A debit drove a wallet below zero.&quot;;</span>
+<span class="fc" id="L93">        return true;</span>
+    }
+
+    /**
+     * Moves money from the balance into the held amount, requirement FR9.
+     *
+     * @param amount the amount to hold
+     * @return true when the money was held
+     */
+    public boolean hold(final double amount) {
+<span class="fc bfc" id="L103" title="All 2 branches covered.">        if (!debit(amount)) {</span>
+<span class="fc" id="L104">            return false;</span>
+        }
+<span class="fc" id="L106">        heldAmount = Money.round(heldAmount + amount);</span>
+<span class="fc" id="L107">        return true;</span>
+    }
+
+    /**
+     * Gives held money back to the spendable balance, requirement FR12.
+     *
+     * @param amount the amount to release back
+     * @return true when the money was released
+     */
+    public boolean releaseHold(final double amount) {
+<span class="pc bpc" id="L117" title="1 of 4 branches missed.">        if (amount &lt;= 0.0d || amount &gt; heldAmount + Money.TOLERANCE) {</span>
+<span class="fc" id="L118">            return false;</span>
+        }
+<span class="fc" id="L120">        heldAmount = Money.round(heldAmount - amount);</span>
+<span class="fc" id="L121">        return credit(amount);</span>
+    }
+
+    /**
+     * Drops held money without returning it, used when it is paid out to someone else.
+     *
+     * @param amount the amount that has left the platform's hold
+     * @return true when the hold was dropped
+     */
+    public boolean settleHold(final double amount) {
+<span class="pc bpc" id="L131" title="1 of 4 branches missed.">        if (amount &lt;= 0.0d || amount &gt; heldAmount + Money.TOLERANCE) {</span>
+<span class="fc" id="L132">            return false;</span>
+        }
+<span class="fc" id="L134">        heldAmount = Money.round(heldAmount - amount);</span>
+<span class="pc bnc" id="L135" title="All 2 branches missed.">        assert heldAmount &gt;= -Money.TOLERANCE : &quot;A settlement drove the held amount below zero.&quot;;</span>
+<span class="fc" id="L136">        return true;</span>
+    }
+
+    /**
+     * Returns the money the student can spend.
+     *
+     * @return the balance
+     */
+    public double getBalance() {
+<span class="fc" id="L145">        return balance;</span>
+    }
+
+    /**
+     * Returns the money held against open bookings.
+     *
+     * @return the held amount
+     */
+    public double getHeldAmount() {
+<span class="fc" id="L154">        return heldAmount;</span>
+    }
+
+    /**
+     * Returns the identifier.
+     *
+     * @return the wallet id
+     */
+    public int getWalletId() {
+<span class="fc" id="L163">        return walletId;</span>
+    }
+
+    @Override
+    public boolean equals(final Object other) {
+<span class="pc bpc" id="L168" title="1 of 2 branches missed.">        if (this == other) {</span>
+<span class="nc" id="L169">            return true;</span>
+        }
+<span class="pc bpc" id="L171" title="1 of 2 branches missed.">        if (!(other instanceof Wallet that)) {</span>
+<span class="nc" id="L172">            return false;</span>
+        }
+<span class="pc bpc" id="L174" title="1 of 2 branches missed.">        return walletId == that.walletId;</span>
+    }
+
+    @Override
+    public int hashCode() {
+<span class="fc" id="L179">        return Objects.hash(walletId);</span>
+    }
+
+    @Override
+    public String toString() {
+<span class="nc" id="L184">        return Money.format(balance) + &quot; available, &quot; + Money.format(heldAmount) + &quot; held&quot;;</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.12.202403310830</span></div></body></html>

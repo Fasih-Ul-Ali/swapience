@@ -1,0 +1,155 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>ProfileController.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">JaCoCo Coverage Report</a> &gt; <a href="index.source.html" class="el_package">com.swapience.control</a> &gt; <span class="el_source">ProfileController.java</span></div><h1>ProfileController.java</h1><pre class="source lang-java linenums">package com.swapience.control;
+
+import com.swapience.entity.SessionListing;
+import com.swapience.entity.Skill;
+import com.swapience.entity.Student;
+import com.swapience.entity.TutorProfile;
+import com.swapience.exception.SwapienceException;
+import com.swapience.pattern.observer.ModelEvent;
+import com.swapience.pattern.observer.ModelEventType;
+import com.swapience.pattern.observer.Observable;
+import com.swapience.pattern.singleton.AppConfig;
+import com.swapience.repository.DataStore;
+import com.swapience.util.Validation;
+import java.util.List;
+import java.util.Locale;
+import java.util.logging.Level;
+import java.util.logging.Logger;
+
+/**
+ * Turns a student account into a teaching one and publishes its listings.
+ *
+ * &lt;p&gt;Requirements FR4 and FR5. Holds the rule that a tutor cannot price a listing above
+ * the ceiling their rating has earned, requirement FR14.&lt;/p&gt;
+ */
+public class ProfileController extends Observable {
+
+    /** Logger for this class. */
+<span class="fc" id="L28">    private static final Logger LOG = Logger.getLogger(ProfileController.class.getName());</span>
+
+    /** Every store. */
+    private final DataStore store;
+
+    /** Tells the tutor what happened, requirement FR17. */
+    private final NotificationService notifications;
+
+    /** The platform's settings, including the price floor. */
+    private final AppConfig config;
+
+    /**
+     * Creates the controller.
+     *
+     * @param store         every store
+     * @param notifications the notification service
+     */
+<span class="fc" id="L45">    public ProfileController(final DataStore store, final NotificationService notifications) {</span>
+<span class="fc" id="L46">        this.store = Validation.requireNotNull(store, &quot;Store&quot;);</span>
+<span class="fc" id="L47">        this.notifications = Validation.requireNotNull(notifications, &quot;Notifications&quot;);</span>
+<span class="fc" id="L48">        this.config = AppConfig.getInstance();</span>
+<span class="fc" id="L49">    }</span>
+
+    /**
+     * Turns a student account into a tutor profile, requirement FR4.
+     *
+     * &lt;p&gt;The profile starts waiting for an administrator, requirement FR16, so a profile
+     * cannot show in search before somebody has looked at it.&lt;/p&gt;
+     *
+     * @param s the student who wants to teach
+     * @return the profile, new or the one that already existed
+     */
+    public TutorProfile createTutorProfile(final Student s) {
+<span class="fc" id="L61">        Validation.requireNotNull(s, &quot;Student&quot;);</span>
+<span class="fc" id="L62">        final TutorProfile profile = s.becomeTutor();</span>
+<span class="fc" id="L63">        store.profiles().save(profile);</span>
+<span class="fc" id="L64">        store.users().save(s);</span>
+<span class="fc" id="L65">        LOG.log(Level.INFO, &quot;{0} now has a tutor profile.&quot;, s.getEmail());</span>
+<span class="fc" id="L66">        notifications.send(s, &quot;Your tutor profile is waiting for approval.&quot;);</span>
+<span class="fc" id="L67">        fireEvent(new ModelEvent(ModelEventType.CATALOGUE_CHANGED, profile,</span>
+                &quot;Tutor profile created.&quot;));
+<span class="fc" id="L69">        return profile;</span>
+    }
+
+    /**
+     * Publishes a listing, requirement FR5.
+     *
+     * &lt;p&gt;&lt;b&gt;Precondition.&lt;/b&gt; The profile exists, has been approved, and the listing's
+     * price is at or above the platform's floor and at or below the ceiling the rating
+     * allows, requirement FR14.&lt;/p&gt;
+     *
+     * @param l the listing to publish
+     * @return true when the listing was published
+     * @throws SwapienceException when the profile is unapproved or the price is outside
+     *                            the allowed range
+     */
+    public boolean publishListing(final SessionListing l) throws SwapienceException {
+<span class="fc" id="L85">        Validation.requireNotNull(l, &quot;Listing&quot;);</span>
+<span class="fc" id="L86">        final TutorProfile profile = store.profiles().findById(l.getProfileId())</span>
+<span class="pc" id="L87">                .orElseThrow(() -&gt; new SwapienceException(&quot;Create a tutor profile first.&quot;));</span>
+<span class="fc bfc" id="L88" title="All 2 branches covered.">        if (!TutorProfile.STATUS_APPROVED.equals(profile.getStatus())) {</span>
+<span class="fc" id="L89">            throw new SwapienceException(</span>
+                    &quot;Your tutor profile is waiting for approval, so it cannot publish yet.&quot;);
+        }
+<span class="fc bfc" id="L92" title="All 2 branches covered.">        if (l.getPrice() &lt; config.getMinimumPrice()) {</span>
+            // Checked here as well as at booking time. Without this a tutor could publish
+            // a listing below the floor and only find out when a learner, who did nothing
+            // wrong, was turned away at the payment step.
+<span class="fc" id="L96">            throw new SwapienceException(&quot;The smallest session the platform allows is PKR &quot;</span>
+<span class="fc" id="L97">                    + config.getMinimumPrice() + &quot; an hour.&quot;);</span>
+        }
+<span class="fc bfc" id="L99" title="All 2 branches covered.">        if (l.getPrice() &gt; profile.maximumRate()) {</span>
+<span class="fc" id="L100">            throw new SwapienceException(&quot;Your rating allows up to PKR &quot;</span>
+<span class="fc" id="L101">                    + profile.maximumRate() + &quot; an hour. Raise your rating first.&quot;);</span>
+        }
+<span class="fc" id="L103">        profile.createListing(l);</span>
+<span class="fc" id="L104">        store.listings().save(l);</span>
+<span class="fc" id="L105">        LOG.log(Level.INFO, &quot;Listing {0} published.&quot;, l.getTitle());</span>
+<span class="fc" id="L106">        fireEvent(new ModelEvent(ModelEventType.CATALOGUE_CHANGED, l, &quot;Listing published.&quot;));</span>
+<span class="fc" id="L107">        return true;</span>
+    }
+
+    /**
+     * Approves or refuses a tutor profile, requirement FR16.
+     *
+     * @param profileId the profile
+     * @param approved  true to approve, false to refuse
+     * @return true when a decision was recorded
+     */
+    public boolean decideOnProfile(final int profileId, final boolean approved) {
+<span class="fc" id="L118">        return store.profiles().findById(profileId).map(profile -&gt; {</span>
+<span class="fc bfc" id="L119" title="All 2 branches covered.">            profile.setStatus(approved</span>
+<span class="fc" id="L120">                    ? TutorProfile.STATUS_APPROVED : TutorProfile.STATUS_REJECTED);</span>
+<span class="fc" id="L121">            store.profiles().save(profile);</span>
+<span class="fc bfc" id="L122" title="All 2 branches covered.">            store.users().findById(profileId).ifPresent(u -&gt; notifications.send(u, approved</span>
+<span class="fc" id="L123">                    ? &quot;Your tutor profile has been approved. You can publish listings now.&quot;</span>
+<span class="fc" id="L124">                    : &quot;Your tutor profile was not approved this time.&quot;));</span>
+<span class="fc" id="L125">            fireEvent(new ModelEvent(ModelEventType.CATALOGUE_CHANGED, profile,</span>
+<span class="fc" id="L126">                    &quot;Profile &quot; + profile.getStatus().toLowerCase(Locale.ROOT) + &quot;.&quot;));</span>
+<span class="fc" id="L127">            return true;</span>
+<span class="fc" id="L128">        }).orElse(false);</span>
+    }
+
+    /**
+     * Adds a skill to the shared catalogue, or returns the one already there.
+     *
+     * @param title    the name learners search for
+     * @param category the group the skill belongs to
+     * @param level    how advanced the teaching is
+     * @return the skill
+     */
+    public Skill addSkill(final String title, final String category, final String level) {
+<span class="fc" id="L140">        return store.skills().findByTitle(title).orElseGet(() -&gt; store.skills().save(</span>
+<span class="fc" id="L141">                new Skill((int) store.skillIds().next(), title, category, level)));</span>
+    }
+
+    /**
+     * Returns the profiles still waiting for a decision, requirement FR16.
+     *
+     * @return the pending profiles
+     */
+    public List&lt;TutorProfile&gt; pendingProfiles() {
+<span class="fc" id="L150">        return store.profiles().findAll().stream()</span>
+<span class="fc" id="L151">                .filter(p -&gt; TutorProfile.STATUS_PENDING.equals(p.getStatus()))</span>
+<span class="fc" id="L152">                .toList();</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.12.202403310830</span></div></body></html>

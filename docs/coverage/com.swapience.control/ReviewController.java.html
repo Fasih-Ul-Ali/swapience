@@ -1,0 +1,122 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>ReviewController.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">JaCoCo Coverage Report</a> &gt; <a href="index.source.html" class="el_package">com.swapience.control</a> &gt; <span class="el_source">ReviewController.java</span></div><h1>ReviewController.java</h1><pre class="source lang-java linenums">package com.swapience.control;
+
+import com.swapience.entity.Booking;
+import com.swapience.entity.BookingStatus;
+import com.swapience.entity.Review;
+import com.swapience.entity.TutorProfile;
+import com.swapience.exception.SwapienceException;
+import com.swapience.pattern.observer.ModelEvent;
+import com.swapience.pattern.observer.ModelEventType;
+import com.swapience.pattern.observer.Observable;
+import com.swapience.repository.DataStore;
+import com.swapience.util.Validation;
+import java.util.List;
+import java.util.logging.Level;
+import java.util.logging.Logger;
+
+/**
+ * Records the reviews learners leave and keeps tutor ratings in step.
+ *
+ * &lt;p&gt;Requirements FR13 and FR14. The rating decides the ceiling on a tutor's hourly rate,
+ * so this controller is what the profile controller asks before it lets a listing be
+ * priced.&lt;/p&gt;
+ */
+public class ReviewController extends Observable {
+
+    /** Logger for this class. */
+<span class="fc" id="L27">    private static final Logger LOG = Logger.getLogger(ReviewController.class.getName());</span>
+
+    /** Every store. */
+    private final DataStore store;
+
+    /** Tells the tutor they were reviewed, requirement FR17. */
+    private final NotificationService notifications;
+
+    /**
+     * Creates the controller.
+     *
+     * @param store         every store
+     * @param notifications the notification service
+     */
+<span class="fc" id="L41">    public ReviewController(final DataStore store, final NotificationService notifications) {</span>
+<span class="fc" id="L42">        this.store = Validation.requireNotNull(store, &quot;Store&quot;);</span>
+<span class="fc" id="L43">        this.notifications = Validation.requireNotNull(notifications, &quot;Notifications&quot;);</span>
+<span class="fc" id="L44">    }</span>
+
+    /**
+     * Records a review for a completed booking, requirement FR13.
+     *
+     * &lt;p&gt;&lt;b&gt;Preconditions.&lt;/b&gt; The booking is completed, carries no review already, and
+     * the review's score is inside one to five.&lt;/p&gt;
+     *
+     * &lt;p&gt;&lt;b&gt;Postconditions.&lt;/b&gt; Exactly one review exists for the booking, and the
+     * tutor's average has been worked out again from every review they hold.&lt;/p&gt;
+     *
+     * @param b the booking being reviewed
+     * @param r the review the learner wrote
+     * @return true when the review was stored
+     * @throws SwapienceException when any precondition is broken
+     */
+    public boolean postReview(final Booking b, final Review r) throws SwapienceException {
+<span class="fc" id="L61">        Validation.requireNotNull(b, &quot;Booking&quot;);</span>
+<span class="fc" id="L62">        Validation.requireNotNull(r, &quot;Review&quot;);</span>
+<span class="fc bfc" id="L63" title="All 2 branches covered.">        if (b.getStatus() != BookingStatus.COMPLETED) {</span>
+<span class="fc" id="L64">            throw new SwapienceException(&quot;Only a completed session can be reviewed.&quot;);</span>
+        }
+<span class="fc bfc" id="L66" title="All 2 branches covered.">        if (store.reviews().findByBooking(b.getBookingId()).isPresent()) {</span>
+<span class="fc" id="L67">            throw new SwapienceException(&quot;This session has already been reviewed.&quot;);</span>
+        }
+<span class="pc bpc" id="L69" title="2 of 4 branches missed.">        if (!r.isValid() || !r.submit()) {</span>
+<span class="nc" id="L70">            throw new SwapienceException(&quot;A review needs a score from &quot;</span>
+                    + Review.MIN_RATING + &quot; to &quot; + Review.MAX_RATING + &quot;.&quot;);
+        }
+<span class="fc" id="L73">        store.reviews().save(r);</span>
+<span class="fc" id="L74">        b.setReview(r);</span>
+<span class="fc" id="L75">        store.bookings().save(b);</span>
+
+<span class="fc" id="L77">        store.profiles().findById(b.getTutorId()).ifPresent(profile -&gt; {</span>
+<span class="fc" id="L78">            updateTutorRating(profile);</span>
+<span class="fc" id="L79">            store.users().findById(b.getTutorId()).ifPresent(tutor -&gt; notifications.send(tutor,</span>
+<span class="fc" id="L80">                    &quot;You received &quot; + r.getRating() + &quot; stars for session &quot; + b.getBookingId()</span>
+                            + &quot;.&quot;));
+<span class="fc" id="L82">        });</span>
+
+<span class="pc bnc" id="L84" title="All 2 branches missed.">        assert store.reviews().findByBooking(b.getBookingId()).isPresent()</span>
+                : &quot;A review was accepted but not stored.&quot;;
+<span class="fc" id="L86">        LOG.log(Level.INFO, &quot;Booking {0} reviewed with {1} stars.&quot;,</span>
+<span class="fc" id="L87">                new Object[]{b.getBookingId(), r.getRating()});</span>
+<span class="fc" id="L88">        fireEvent(new ModelEvent(ModelEventType.REVIEW_CHANGED, r, &quot;Thank you for the review.&quot;));</span>
+<span class="fc" id="L89">        return true;</span>
+    }
+
+    /**
+     * Works a tutor's average out again from every review they hold, requirement FR14.
+     *
+     * @param p the tutor profile
+     */
+    public void updateTutorRating(final TutorProfile p) {
+<span class="pc bpc" id="L98" title="1 of 2 branches missed.">        if (p == null) {</span>
+<span class="nc" id="L99">            return;</span>
+        }
+<span class="fc" id="L101">        final List&lt;Review&gt; theirs = reviewsFor(p.getProfileId());</span>
+<span class="fc" id="L102">        p.recalculateRating(theirs);</span>
+<span class="fc" id="L103">        store.profiles().save(p);</span>
+<span class="fc" id="L104">        LOG.log(Level.INFO, &quot;Tutor {0} now averages {1} over {2} reviews.&quot;,</span>
+<span class="fc" id="L105">                new Object[]{p.getProfileId(), p.getAverageRating(), theirs.size()});</span>
+<span class="fc" id="L106">    }</span>
+
+    /**
+     * Returns every review a tutor has received.
+     *
+     * @param tutorId the tutor
+     * @return the reviews
+     */
+    public List&lt;Review&gt; reviewsFor(final int tutorId) {
+<span class="fc" id="L115">        return store.bookings().findAll().stream()</span>
+<span class="pc bpc" id="L116" title="1 of 2 branches missed.">                .filter(b -&gt; b.getTutorId() == tutorId)</span>
+<span class="fc" id="L117">                .map(b -&gt; store.reviews().findByBooking(b.getBookingId()).orElse(null))</span>
+<span class="fc" id="L118">                .filter(java.util.Objects::nonNull)</span>
+<span class="fc" id="L119">                .toList();</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.12.202403310830</span></div></body></html>

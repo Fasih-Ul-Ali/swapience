@@ -1,0 +1,154 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>UserRepository.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">JaCoCo Coverage Report</a> &gt; <a href="index.source.html" class="el_package">com.swapience.repository</a> &gt; <span class="el_source">UserRepository.java</span></div><h1>UserRepository.java</h1><pre class="source lang-java linenums">package com.swapience.repository;
+
+import com.swapience.entity.Admin;
+import com.swapience.entity.Student;
+import com.swapience.entity.User;
+import com.swapience.entity.Wallet;
+import java.time.LocalDate;
+import java.util.List;
+import java.util.Locale;
+import java.util.Optional;
+
+/**
+ * Stores students and administrators in {@code users.csv}.
+ *
+ * &lt;p&gt;Both subclasses live in one file with a role column, which is how the inheritance in
+ * the class diagram is written down flat. The column decides which class is rebuilt.&lt;/p&gt;
+ */
+public class UserRepository extends CsvRepository&lt;User&gt; {
+
+    /**
+     * Creates the store.
+     *
+     * @param directory the folder holding the data files
+     */
+    public UserRepository(final String directory) {
+<span class="fc" id="L26">        super(directory, &quot;users.csv&quot;);</span>
+<span class="fc" id="L27">    }</span>
+
+    /*
+     * The column each field sits in, in the order header() writes them. Named rather than
+     * written as numbers at the point of use, because reading row.get(8) tells a reader
+     * nothing, and a column inserted in the middle of the file would otherwise mean
+     * finding and shifting every index by hand.
+     */
+
+    /** Column holding the user id. */
+    private static final int ID = 0;
+
+    /** Column holding STUDENT or ADMIN. */
+    private static final int ROLE = 1;
+
+    /** Column holding the name. */
+    private static final int FULL_NAME = 2;
+
+    /** Column holding the university address. */
+    private static final int EMAIL = 3;
+
+    /** Column holding the salted hash of the password. */
+    private static final int PASSWORD_HASH = 4;
+
+    /** Column holding the semester. */
+    private static final int SEMESTER = 5;
+
+    /** Column holding whether the address has been confirmed. */
+    private static final int IS_VERIFIED = 6;
+
+    /** Column holding the roll number. */
+    private static final int STUDENT_ID = 7;
+
+    /** Column holding the department. */
+    private static final int DEPARTMENT = 8;
+
+    /** Column holding the date the account was opened. */
+    private static final int JOIN_DATE = 9;
+
+    /** Column holding the wallet id. */
+    private static final int WALLET_ID = 10;
+
+    /** Column holding the spendable balance. */
+    private static final int BALANCE = 11;
+
+    /** Column holding the amount held against open bookings. */
+    private static final int HELD_AMOUNT = 12;
+
+    /** Column holding the administrator level, empty for a student. */
+    private static final int ADMIN_LEVEL = 13;
+
+    @Override
+    protected long idOf(final User item) {
+<span class="fc" id="L80">        return item.getUserId();</span>
+    }
+
+    @Override
+    protected String header() {
+<span class="fc" id="L85">        return &quot;user_id,role,full_name,email,password_hash,semester,is_verified,&quot;</span>
+                + &quot;student_id,department,join_date,wallet_id,balance,held_amount,admin_level&quot;;
+    }
+
+    @Override
+    protected List&lt;String&gt; toRow(final User item) {
+<span class="pc bpc" id="L91" title="1 of 2 branches missed.">        if (item instanceof Student) {</span>
+<span class="fc" id="L92">            final Student s = (Student) item;</span>
+<span class="fc" id="L93">            return List.of(</span>
+<span class="fc" id="L94">                    String.valueOf(s.getUserId()), Student.ROLE, s.getFullName(), s.getEmail(),</span>
+<span class="fc" id="L95">                    s.getPasswordHash(), String.valueOf(s.getSemester()),</span>
+<span class="fc" id="L96">                    String.valueOf(s.isVerified()), s.getStudentId(), s.getDepartment(),</span>
+<span class="fc" id="L97">                    s.getJoinDate().toString(), String.valueOf(s.getWallet().getWalletId()),</span>
+<span class="fc" id="L98">                    String.valueOf(s.getWallet().getBalance()),</span>
+<span class="fc" id="L99">                    String.valueOf(s.getWallet().getHeldAmount()), &quot;&quot;);</span>
+        }
+<span class="nc" id="L101">        final Admin a = (Admin) item;</span>
+<span class="nc" id="L102">        return List.of(</span>
+<span class="nc" id="L103">                String.valueOf(a.getUserId()), Admin.ROLE, a.getFullName(), a.getEmail(),</span>
+<span class="nc" id="L104">                a.getPasswordHash(), String.valueOf(a.getSemester()),</span>
+<span class="nc" id="L105">                String.valueOf(a.isVerified()), &quot;&quot;, &quot;&quot;, &quot;&quot;, &quot;&quot;, &quot;&quot;, &quot;&quot;, a.getAdminLevel());</span>
+    }
+
+    @Override
+    protected User fromRow(final List&lt;String&gt; row) {
+<span class="fc" id="L110">        final int id = Integer.parseInt(row.get(ID));</span>
+<span class="fc" id="L111">        final String role = row.get(ROLE).toUpperCase(Locale.ROOT);</span>
+        final User user;
+<span class="pc bpc" id="L113" title="1 of 2 branches missed.">        if (Admin.ROLE.equals(role)) {</span>
+<span class="nc" id="L114">            user = new Admin(id, row.get(FULL_NAME), row.get(EMAIL), row.get(PASSWORD_HASH),</span>
+<span class="nc" id="L115">                    Integer.parseInt(row.get(SEMESTER)), row.get(ADMIN_LEVEL));</span>
+        } else {
+<span class="fc" id="L117">            final Wallet wallet = new Wallet(Integer.parseInt(row.get(WALLET_ID)),</span>
+<span class="fc" id="L118">                    Double.parseDouble(row.get(BALANCE)),</span>
+<span class="fc" id="L119">                    Double.parseDouble(row.get(HELD_AMOUNT)));</span>
+<span class="fc" id="L120">            user = new Student(id, row.get(FULL_NAME), row.get(EMAIL), row.get(PASSWORD_HASH),</span>
+<span class="fc" id="L121">                    Integer.parseInt(row.get(SEMESTER)), row.get(STUDENT_ID),</span>
+<span class="fc" id="L122">                    row.get(DEPARTMENT), LocalDate.parse(row.get(JOIN_DATE)), wallet);</span>
+        }
+<span class="fc" id="L124">        user.setVerified(Boolean.parseBoolean(row.get(IS_VERIFIED)));</span>
+<span class="fc" id="L125">        return user;</span>
+    }
+
+    /**
+     * Finds a user by university address, requirement FR3.
+     *
+     * @param email the address, in any case
+     * @return the user, or empty when no account uses that address
+     */
+    public Optional&lt;User&gt; findByEmail(final String email) {
+<span class="pc bpc" id="L135" title="1 of 2 branches missed.">        if (email == null) {</span>
+<span class="nc" id="L136">            return Optional.empty();</span>
+        }
+<span class="fc" id="L138">        final String wanted = email.trim().toLowerCase(Locale.ROOT);</span>
+<span class="fc" id="L139">        return findAll().stream().filter(u -&gt; u.getEmail().equals(wanted)).findFirst();</span>
+    }
+
+    /**
+     * Returns every student account.
+     *
+     * @return the students
+     */
+    public List&lt;Student&gt; findStudents() {
+<span class="fc" id="L148">        return findAll().stream()</span>
+<span class="fc" id="L149">                .filter(Student.class::isInstance)</span>
+<span class="fc" id="L150">                .map(Student.class::cast)</span>
+<span class="fc" id="L151">                .toList();</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.12.202403310830</span></div></body></html>

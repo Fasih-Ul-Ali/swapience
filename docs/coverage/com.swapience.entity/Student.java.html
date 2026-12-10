@@ -1,0 +1,166 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>Student.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">JaCoCo Coverage Report</a> &gt; <a href="index.source.html" class="el_package">com.swapience.entity</a> &gt; <span class="el_source">Student.java</span></div><h1>Student.java</h1><pre class="source lang-java linenums">package com.swapience.entity;
+
+import com.swapience.util.Validation;
+import java.time.LocalDate;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
+
+/**
+ * A student account, which can act as a learner and, through a tutor profile, as a tutor.
+ *
+ * &lt;p&gt;Tutor and learner are deliberately not subclasses. The same student is a tutor in
+ * one booking and a learner in another, and an object cannot change its class while it
+ * runs, so teaching is a {@link TutorProfile} the student may own rather than a type.&lt;/p&gt;
+ */
+public class Student extends User {
+
+    /** The role string this kind of account answers with. */
+    public static final String ROLE = &quot;STUDENT&quot;;
+
+    /** University roll number, for example 242189. */
+    private final String studentId;
+
+    /** The department the student belongs to. */
+    private String department;
+
+    /** When the account was opened. */
+    private final LocalDate joinDate;
+
+    /** The wallet, created with the account and deleted with it. */
+    private final Wallet wallet;
+
+    /** The tutor profile, if the student has chosen to teach. */
+    private TutorProfile tutorProfile;
+
+    /** Bookings where this student is the learner. */
+<span class="fc" id="L37">    private final List&lt;Booking&gt; bookings = new ArrayList&lt;&gt;();</span>
+
+    /**
+     * Creates a student.
+     *
+     * @param userId       positive identifier
+     * @param fullName     the name shown to other students
+     * @param email        university address
+     * @param passwordHash the stored form of the password
+     * @param semester     the semester the student is in
+     * @param studentId    the roll number
+     * @param department   the department
+     * @param joinDate     when the account was opened
+     * @param wallet       the wallet that belongs to this account
+     */
+    public Student(final int userId, final String fullName, final String email,
+                   final String passwordHash, final int semester, final String studentId,
+                   final String department, final LocalDate joinDate, final Wallet wallet) {
+<span class="fc" id="L55">        super(userId, fullName, email, passwordHash, semester);</span>
+<span class="fc" id="L56">        this.studentId = Validation.requireText(studentId, &quot;Student id&quot;);</span>
+<span class="pc bpc" id="L57" title="1 of 2 branches missed.">        this.department = department == null ? &quot;&quot; : department.trim();</span>
+<span class="fc" id="L58">        this.joinDate = Validation.requireNotNull(joinDate, &quot;Join date&quot;);</span>
+<span class="fc" id="L59">        this.wallet = Validation.requireNotNull(wallet, &quot;Wallet&quot;);</span>
+<span class="fc" id="L60">    }</span>
+
+    @Override
+    public String getRole() {
+<span class="fc" id="L64">        return ROLE;</span>
+    }
+
+    /**
+     * Turns this account into a tutor profile, requirement FR4.
+     *
+     * &lt;p&gt;Calling it twice returns the profile that already exists, so a student cannot end
+     * up with two profiles and two different ratings.&lt;/p&gt;
+     *
+     * @return the tutor profile, never null
+     */
+    public TutorProfile becomeTutor() {
+<span class="fc bfc" id="L76" title="All 2 branches covered.">        if (tutorProfile == null) {</span>
+<span class="fc" id="L77">            tutorProfile = new TutorProfile(getUserId(), getFullName() + &quot; teaches&quot;, &quot;&quot;,</span>
+                    TutorProfile.STARTING_RATE);
+        }
+<span class="fc" id="L80">        return tutorProfile;</span>
+    }
+
+    /**
+     * Returns the bookings where this student is the learner, newest first.
+     *
+     * @return the bookings, which cannot be changed through this list
+     */
+    public List&lt;Booking&gt; viewBookings() {
+<span class="nc" id="L89">        final List&lt;Booking&gt; copy = new ArrayList&lt;&gt;(bookings);</span>
+<span class="nc" id="L90">        copy.sort((first, second) -&gt; second.getCreatedAt().compareTo(first.getCreatedAt()));</span>
+<span class="nc" id="L91">        return Collections.unmodifiableList(copy);</span>
+    }
+
+    /**
+     * Records a booking this student made as the learner.
+     *
+     * @param booking the booking, not null
+     */
+    public void addBooking(final Booking booking) {
+<span class="fc" id="L100">        bookings.add(Validation.requireNotNull(booking, &quot;Booking&quot;));</span>
+<span class="fc" id="L101">    }</span>
+
+    /**
+     * Returns the roll number.
+     *
+     * @return the student id
+     */
+    public String getStudentId() {
+<span class="fc" id="L109">        return studentId;</span>
+    }
+
+    /**
+     * Returns the department.
+     *
+     * @return the department, never null
+     */
+    public String getDepartment() {
+<span class="fc" id="L118">        return department;</span>
+    }
+
+    /**
+     * Changes the department.
+     *
+     * @param department the new department
+     */
+    public void setDepartment(final String department) {
+<span class="nc bnc" id="L127" title="All 2 branches missed.">        this.department = department == null ? &quot;&quot; : department.trim();</span>
+<span class="nc" id="L128">    }</span>
+
+    /**
+     * Returns when the account was opened.
+     *
+     * @return the join date
+     */
+    public LocalDate getJoinDate() {
+<span class="fc" id="L136">        return joinDate;</span>
+    }
+
+    /**
+     * Returns the wallet that belongs to this account.
+     *
+     * @return the wallet, never null
+     */
+    public Wallet getWallet() {
+<span class="fc" id="L145">        return wallet;</span>
+    }
+
+    /**
+     * Returns the tutor profile, which is null until the student chooses to teach.
+     *
+     * @return the tutor profile or null
+     */
+    public TutorProfile getTutorProfile() {
+<span class="fc" id="L154">        return tutorProfile;</span>
+    }
+
+    /**
+     * Attaches a tutor profile loaded from file.
+     *
+     * @param tutorProfile the profile
+     */
+    public void setTutorProfile(final TutorProfile tutorProfile) {
+<span class="fc" id="L163">        this.tutorProfile = tutorProfile;</span>
+<span class="fc" id="L164">    }</span>
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.12.202403310830</span></div></body></html>

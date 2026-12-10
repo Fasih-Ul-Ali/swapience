@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>NotificationService.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">JaCoCo Coverage Report</a> &gt; <a href="index.source.html" class="el_package">com.swapience.control</a> &gt; <span class="el_source">NotificationService.java</span></div><h1>NotificationService.java</h1><pre class="source lang-java linenums">package com.swapience.control;
+
+import com.swapience.entity.Notification;
+import com.swapience.entity.User;
+import com.swapience.pattern.observer.ModelEvent;
+import com.swapience.pattern.observer.ModelEventType;
+import com.swapience.pattern.observer.Observable;
+import com.swapience.repository.DataStore;
+import com.swapience.util.Validation;
+import java.time.LocalDateTime;
+import java.util.List;
+import java.util.logging.Level;
+import java.util.logging.Logger;
+
+/**
+ * Sends the messages requirement FR17 asks for, on booking, cancellation, completion and
+ * payment events.
+ *
+ * &lt;p&gt;Every other controller sends through this one rather than writing to the user
+ * directly, so the wording and the storing happen in one place.&lt;/p&gt;
+ */
+public class NotificationService extends Observable {
+
+    /** Logger for this class. */
+<span class="fc" id="L25">    private static final Logger LOG = Logger.getLogger(NotificationService.class.getName());</span>
+
+    /** Every store. */
+    private final DataStore store;
+
+    /**
+     * Creates the service.
+     *
+     * @param store every store
+     */
+<span class="fc" id="L35">    public NotificationService(final DataStore store) {</span>
+<span class="fc" id="L36">        this.store = Validation.requireNotNull(store, &quot;Store&quot;);</span>
+<span class="fc" id="L37">    }</span>
+
+    /**
+     * Sends one message to one user.
+     *
+     * @param u   the user to tell
+     * @param msg what to tell them
+     * @return true when the message was stored
+     */
+    public boolean send(final User u, final String msg) {
+<span class="pc bpc" id="L47" title="1 of 6 branches missed.">        if (u == null || msg == null || msg.trim().isEmpty()) {</span>
+<span class="fc" id="L48">            return false;</span>
+        }
+<span class="fc" id="L50">        final Notification notification = new Notification(</span>
+<span class="fc" id="L51">                (int) store.notificationIds().next(), u.getUserId(), msg, LocalDateTime.now());</span>
+<span class="fc" id="L52">        store.notifications().save(notification);</span>
+<span class="fc" id="L53">        u.addNotification(notification);</span>
+<span class="fc" id="L54">        LOG.log(Level.INFO, &quot;Told {0}: {1}&quot;, new Object[]{u.getEmail(), msg});</span>
+<span class="fc" id="L55">        fireEvent(new ModelEvent(ModelEventType.NOTIFICATION_SENT, notification, msg));</span>
+<span class="fc" id="L56">        return true;</span>
+    }
+
+    /**
+     * Returns the messages for one user, newest first.
+     *
+     * @param userId the user
+     * @return the notifications
+     */
+    public List&lt;Notification&gt; inboxOf(final int userId) {
+<span class="fc" id="L66">        return store.notifications().findForUser(userId);</span>
+    }
+
+    /**
+     * Counts the messages a user has not read yet.
+     *
+     * @param userId the user
+     * @return the unread count
+     */
+    public long unreadCount(final int userId) {
+<span class="fc" id="L76">        return store.notifications().findForUser(userId).stream()</span>
+<span class="fc bfc" id="L77" title="All 2 branches covered.">                .filter(n -&gt; !n.isRead())</span>
+<span class="fc" id="L78">                .count();</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.12.202403310830</span></div></body></html>

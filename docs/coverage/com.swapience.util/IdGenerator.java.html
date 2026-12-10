@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>IdGenerator.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">JaCoCo Coverage Report</a> &gt; <a href="index.source.html" class="el_package">com.swapience.util</a> &gt; <span class="el_source">IdGenerator.java</span></div><h1>IdGenerator.java</h1><pre class="source lang-java linenums">package com.swapience.util;
+
+import java.util.concurrent.atomic.AtomicLong;
+
+/**
+ * Hands out identifiers that are unique within one run and across restarts.
+ *
+ * &lt;p&gt;Backed by an {@link AtomicLong}, so the escrow worker and the interface thread can
+ * both ask for an identifier without a lock and never receive the same one.&lt;/p&gt;
+ */
+public class IdGenerator {
+
+    /** The last identifier handed out. */
+    private final AtomicLong counter;
+
+    /**
+     * Creates a generator that starts after the highest identifier already stored.
+     *
+     * @param startAfter the highest identifier found in the data files, or zero
+     */
+<span class="fc" id="L21">    public IdGenerator(final long startAfter) {</span>
+<span class="fc" id="L22">        this.counter = new AtomicLong(Math.max(0L, startAfter));</span>
+<span class="fc" id="L23">    }</span>
+
+    /**
+     * Returns the next identifier.
+     *
+     * @return an identifier no other caller will receive
+     */
+    public long next() {
+<span class="fc" id="L31">        return counter.incrementAndGet();</span>
+    }
+
+    /**
+     * Returns the last identifier handed out, used when saving.
+     *
+     * @return the current value
+     */
+    public long current() {
+<span class="nc" id="L40">        return counter.get();</span>
+    }
+
+    /**
+     * Moves the counter forward so it never repeats an identifier already in use.
+     *
+     * @param seen an identifier found in the data files
+     */
+    public void observe(final long seen) {
+<span class="fc" id="L49">        counter.accumulateAndGet(seen, Math::max);</span>
+<span class="fc" id="L50">    }</span>
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.12.202403310830</span></div></body></html>

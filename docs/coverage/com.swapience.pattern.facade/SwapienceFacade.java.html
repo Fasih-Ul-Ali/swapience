@@ -1,0 +1,242 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>SwapienceFacade.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">JaCoCo Coverage Report</a> &gt; <a href="index.source.html" class="el_package">com.swapience.pattern.facade</a> &gt; <span class="el_source">SwapienceFacade.java</span></div><h1>SwapienceFacade.java</h1><pre class="source lang-java linenums">package com.swapience.pattern.facade;
+
+import com.swapience.control.AuthController;
+import com.swapience.control.AutoConfirmWorker;
+import com.swapience.control.BookingController;
+import com.swapience.control.NotificationService;
+import com.swapience.control.PaymentController;
+import com.swapience.control.ProfileController;
+import com.swapience.control.ReviewController;
+import com.swapience.control.SearchController;
+import com.swapience.entity.Student;
+import com.swapience.entity.User;
+import com.swapience.pattern.adapter.DemoPaymentGateway;
+import com.swapience.pattern.adapter.PaymentGateway;
+import com.swapience.pattern.factory.PaymentFactory;
+import com.swapience.pattern.observer.ModelListener;
+import com.swapience.pattern.singleton.AppConfig;
+import com.swapience.pattern.strategy.RefundPolicySelector;
+import com.swapience.repository.DataStore;
+import com.swapience.util.Validation;
+import java.io.IOException;
+import java.util.Optional;
+import java.util.logging.Logger;
+
+/**
+ * Facade. One door the boundary classes knock on instead of seven.
+ *
+ * &lt;p&gt;Problem it solves: booking a session touches the search, booking, payment and
+ * notification controllers plus the factory and the state objects, in a fixed order.
+ * Without a facade each Swing screen would hold all of them and would wire them itself,
+ * which puts business knowledge in the boundary layer, exactly what section 1.8 of the
+ * approved design sets out to avoid.&lt;/p&gt;
+ *
+ * &lt;p&gt;This class adds no rules of its own. It builds the controllers, holds them, and
+ * passes calls through, so nothing is hidden from a reader following a feature.&lt;/p&gt;
+ */
+public class SwapienceFacade {
+
+    /** Logger for this class. */
+<span class="fc" id="L40">    private static final Logger LOG = Logger.getLogger(SwapienceFacade.class.getName());</span>
+
+    /** How often the background worker looks for bookings to settle, in seconds. */
+    private static final long WORKER_INTERVAL_SECONDS = 30L;
+
+    /** Every store. */
+    private final DataStore store;
+
+    /** Sends the messages requirement FR17 asks for. */
+    private final NotificationService notifications;
+
+    /** Opens accounts and signs users in. */
+    private final AuthController auth;
+
+    /** Turns students into tutors and publishes listings. */
+    private final ProfileController profiles;
+
+    /** Answers searches. */
+    private final SearchController search;
+
+    /** Moves money. */
+    private final PaymentController payments;
+
+    /** Runs the life of a booking. */
+    private final BookingController bookings;
+
+    /** Records reviews and keeps ratings in step. */
+    private final ReviewController reviews;
+
+    /** The background settlement work. */
+    private final AutoConfirmWorker worker;
+
+    /**
+     * Builds the whole platform around one folder of data files.
+     *
+     * @param store   every store
+     * @param gateway whatever moves money, or the demonstration stand in
+     * @param config  the settings
+     */
+    public SwapienceFacade(final DataStore store, final PaymentGateway gateway,
+<span class="fc" id="L80">                           final AppConfig config) {</span>
+<span class="fc" id="L81">        this.store = Validation.requireNotNull(store, &quot;Store&quot;);</span>
+<span class="fc" id="L82">        this.notifications = new NotificationService(store);</span>
+<span class="fc" id="L83">        this.auth = new AuthController(store, notifications);</span>
+<span class="fc" id="L84">        this.profiles = new ProfileController(store, notifications);</span>
+<span class="fc" id="L85">        this.search = new SearchController(store);</span>
+<span class="fc" id="L86">        this.payments = new PaymentController(store, new PaymentFactory(store.paymentIds()),</span>
+                gateway, notifications);
+<span class="fc" id="L88">        this.bookings = new BookingController(store, payments,</span>
+                new RefundPolicySelector(config), notifications, config);
+<span class="fc" id="L90">        this.reviews = new ReviewController(store, notifications);</span>
+<span class="fc" id="L91">        this.worker = new AutoConfirmWorker(store, bookings, config, WORKER_INTERVAL_SECONDS);</span>
+<span class="fc" id="L92">    }</span>
+
+    /**
+     * Builds the platform with the settings and the demonstration gateway.
+     *
+     * @return a ready facade
+     */
+    public static SwapienceFacade createDefault() {
+<span class="nc" id="L100">        return new SwapienceFacade(DataStore.fromConfig(), new DemoPaymentGateway(),</span>
+<span class="nc" id="L101">                AppConfig.getInstance());</span>
+    }
+
+    /**
+     * Reads the data files and starts the background work.
+     *
+     * @throws IOException when a data file exists but cannot be read
+     */
+    public void start() throws IOException {
+<span class="fc" id="L110">        store.loadAll();</span>
+<span class="fc" id="L111">        worker.start();</span>
+<span class="fc" id="L112">        LOG.info(&quot;Swapience is ready.&quot;);</span>
+<span class="fc" id="L113">    }</span>
+
+    /**
+     * Stops the background work and writes the data files.
+     *
+     * @throws IOException          when a data file cannot be written
+     * @throws InterruptedException when the wait for the worker is interrupted
+     */
+    public void stop() throws IOException, InterruptedException {
+<span class="fc" id="L122">        worker.stop();</span>
+<span class="fc" id="L123">        store.saveAll();</span>
+<span class="fc" id="L124">        LOG.info(&quot;Swapience has shut down cleanly.&quot;);</span>
+<span class="fc" id="L125">    }</span>
+
+    /**
+     * Registers a boundary class so it refreshes when the model changes.
+     *
+     * @param listener the screen
+     */
+    public void addListener(final ModelListener listener) {
+<span class="fc" id="L133">        auth.addListener(listener);</span>
+<span class="fc" id="L134">        profiles.addListener(listener);</span>
+<span class="fc" id="L135">        payments.addListener(listener);</span>
+<span class="fc" id="L136">        bookings.addListener(listener);</span>
+<span class="fc" id="L137">        reviews.addListener(listener);</span>
+<span class="fc" id="L138">        notifications.addListener(listener);</span>
+<span class="fc" id="L139">    }</span>
+
+    /**
+     * Returns the user currently signed in.
+     *
+     * @return the user, or empty when nobody is signed in
+     */
+    public Optional&lt;User&gt; currentUser() {
+<span class="fc" id="L147">        return auth.currentUser();</span>
+    }
+
+    /**
+     * Returns the student currently signed in.
+     *
+     * @return the student, or empty when nobody is signed in or an admin is
+     */
+    public Optional&lt;Student&gt; currentStudent() {
+<span class="fc" id="L156">        return auth.currentUser()</span>
+<span class="fc" id="L157">                .filter(Student.class::isInstance)</span>
+<span class="fc" id="L158">                .map(Student.class::cast);</span>
+    }
+
+    /**
+     * Returns the authentication controller.
+     *
+     * @return the controller
+     */
+    public AuthController auth() {
+<span class="fc" id="L167">        return auth;</span>
+    }
+
+    /**
+     * Returns the profile controller.
+     *
+     * @return the controller
+     */
+    public ProfileController profiles() {
+<span class="fc" id="L176">        return profiles;</span>
+    }
+
+    /**
+     * Returns the search controller.
+     *
+     * @return the controller
+     */
+    public SearchController search() {
+<span class="fc" id="L185">        return search;</span>
+    }
+
+    /**
+     * Returns the payment controller.
+     *
+     * @return the controller
+     */
+    public PaymentController payments() {
+<span class="fc" id="L194">        return payments;</span>
+    }
+
+    /**
+     * Returns the booking controller.
+     *
+     * @return the controller
+     */
+    public BookingController bookings() {
+<span class="fc" id="L203">        return bookings;</span>
+    }
+
+    /**
+     * Returns the review controller.
+     *
+     * @return the controller
+     */
+    public ReviewController reviews() {
+<span class="fc" id="L212">        return reviews;</span>
+    }
+
+    /**
+     * Returns the notification service.
+     *
+     * @return the service
+     */
+    public NotificationService notifications() {
+<span class="fc" id="L221">        return notifications;</span>
+    }
+
+    /**
+     * Returns the background worker, so a screen can show what it has settled.
+     *
+     * @return the worker
+     */
+    public AutoConfirmWorker worker() {
+<span class="fc" id="L230">        return worker;</span>
+    }
+
+    /**
+     * Returns every store, for the screens that list skills and users.
+     *
+     * @return the data store
+     */
+    public DataStore store() {
+<span class="fc" id="L239">        return store;</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.12.202403310830</span></div></body></html>

@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>BookingStatus.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">JaCoCo Coverage Report</a> &gt; <a href="index.source.html" class="el_package">com.swapience.entity</a> &gt; <span class="el_source">BookingStatus.java</span></div><h1>BookingStatus.java</h1><pre class="source lang-java linenums">package com.swapience.entity;
+
+/**
+ * The states of a booking, taken from the state transition diagram in the approved design.
+ *
+ * &lt;p&gt;The value is what the data file stores. The behaviour that belongs to each value
+ * lives in {@code com.swapience.pattern.state}, so adding a state later does not mean
+ * editing a chain of if statements spread across the controllers.&lt;/p&gt;
+ */
+<span class="fc" id="L10">public enum BookingStatus {</span>
+
+    /** Created, waiting for the payment to be held. */
+<span class="fc" id="L13">    PENDING,</span>
+
+    /** The payment is held and the meeting link has been issued. */
+<span class="fc" id="L16">    CONFIRMED,</span>
+
+    /** The session start time has been reached and both parties joined. */
+<span class="fc" id="L19">    IN_PROGRESS,</span>
+
+    /** The tutor marked it complete and the learner has 48 hours to confirm. */
+<span class="fc" id="L22">    AWAITING_CONFIRMATION,</span>
+
+    /** Delivery confirmed, or the 48 hours passed, and the tutor has been paid. */
+<span class="fc" id="L25">    COMPLETED,</span>
+
+    /** Called off before it happened. */
+<span class="fc" id="L28">    CANCELLED,</span>
+
+    /** Frozen for an administrator to settle, requirement FR15. */
+<span class="fc" id="L31">    DISPUTED,</span>
+
+    /** An administrator found for the learner and the money went back. */
+<span class="fc" id="L34">    REFUNDED</span>
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.12.202403310830</span></div></body></html>

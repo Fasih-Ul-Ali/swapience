@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>ClosedState.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">JaCoCo Coverage Report</a> &gt; <a href="index.source.html" class="el_package">com.swapience.pattern.state</a> &gt; <span class="el_source">ClosedState.java</span></div><h1>ClosedState.java</h1><pre class="source lang-java linenums">package com.swapience.pattern.state;
+
+import com.swapience.entity.BookingStatus;
+import com.swapience.util.Validation;
+
+/**
+ * State. The booking is over and nothing further can happen to it.
+ *
+ * &lt;p&gt;Completed, cancelled and refunded all behave the same way: every event is refused.
+ * One class covers the three rather than three empty ones.&lt;/p&gt;
+ */
+public class ClosedState extends BookingState {
+
+    /** Which of the closed statuses this instance stands for. */
+    private final BookingStatus status;
+
+    /**
+     * Creates a closed state.
+     *
+     * @param status the closed status this instance stands for
+     */
+<span class="fc" id="L22">    public ClosedState(final BookingStatus status) {</span>
+<span class="fc" id="L23">        this.status = Validation.requireNotNull(status, &quot;Status&quot;);</span>
+<span class="fc" id="L24">    }</span>
+
+    @Override
+    public BookingStatus status() {
+<span class="fc" id="L28">        return status;</span>
+    }
+
+    @Override
+    public boolean isFinal() {
+<span class="fc" id="L33">        return true;</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.12.202403310830</span></div></body></html>

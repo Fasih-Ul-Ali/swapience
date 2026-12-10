@@ -1,5 +1,6 @@
 package com.swapience.util;
 
+import com.swapience.entity.Admin;
 import com.swapience.entity.ProfileData;
 import com.swapience.entity.SessionListing;
 import com.swapience.entity.Skill;
@@ -7,6 +8,7 @@ import com.swapience.entity.Student;
 import com.swapience.entity.TutorProfile;
 import com.swapience.exception.SwapienceException;
 import com.swapience.pattern.facade.SwapienceFacade;
+import java.io.IOException;
 import java.time.LocalDateTime;
 import java.util.logging.Level;
 import java.util.logging.Logger;
@@ -35,8 +37,10 @@ public final class SampleData {
      *
      * @param facade the running platform
      * @throws SwapienceException when a sample record is refused
+     * @throws IOException        when the seeded records cannot be written
      */
-    public static void seedIfEmpty(final SwapienceFacade facade) throws SwapienceException {
+    public static void seedIfEmpty(final SwapienceFacade facade)
+            throws SwapienceException, IOException {
         if (facade.store().users().count() > 0) {
             return;
         }
@@ -48,6 +52,11 @@ public final class SampleData {
                 "242102@students.au.edu.pk", 5, "Creative Technologies");
         final Student hira = register(facade, "Hira Nadeem",
                 "242103@students.au.edu.pk", 3, "Electrical Engineering");
+        // One senior administrator, so the approval queue and the dispute screen can be
+        // reached at all. Without an administrator account the administration tab never
+        // appears, because MainWindow adds it only for an Admin.
+        registerAdmin(facade, "Platform Office", "office@students.au.edu.pk",
+                Admin.LEVEL_SENIOR);
 
         final Skill figma = facade.profiles().addSkill("Figma basics", "Design", "Beginner");
         final Skill java = facade.profiles().addSkill("Java for beginners", "Programming",
@@ -62,6 +71,10 @@ public final class SampleData {
         hiraProfile.addSkill(calculus);
         hiraProfile.addSkill(java);
         hiraProfile.setStatus(TutorProfile.STATUS_APPROVED);
+        // Bilal has asked to teach and is still waiting, so the approval queue has
+        // something in it when the administration screen is first opened.
+        final TutorProfile bilalProfile = facade.profiles().createTutorProfile(bilal);
+        bilalProfile.addSkill(java);
 
         final SessionListing design = listing(facade, ayeshaProfile.getProfileId(),
                 figma.getSkillId(), "UI and UX with Figma",
@@ -81,8 +94,32 @@ public final class SampleData {
         facade.bookings().createBooking(design, bilal,
                 LocalDateTime.now().plusDays(2).withMinute(0).withSecond(0).withNano(0), null);
 
+        // Written out straight away rather than waiting for the first autosave, so the
+        // data folder exists and can be opened in a spreadsheet from the moment the
+        // application is first started.
+        facade.store().saveAll();
         LOG.log(Level.INFO, "Sample data created. Every account uses the password {0}.",
                 SAMPLE_PASSWORD);
+    }
+
+    /**
+     * Opens and verifies one administrator account.
+     *
+     * @param facade the platform
+     * @param name   the administrator's name
+     * @param email  the address they sign in with
+     * @param level  {@code SENIOR} or {@code MODERATOR}
+     * @return the administrator
+     * @throws SwapienceException when the account cannot be opened
+     */
+    private static Admin registerAdmin(final SwapienceFacade facade, final String name,
+                                       final String email, final String level)
+            throws SwapienceException {
+        final Admin admin = new Admin((int) facade.store().userIds().next(), name, email,
+                PasswordHasher.hash(SAMPLE_PASSWORD), 0, level);
+        admin.setVerified(true);
+        facade.store().users().save(admin);
+        return admin;
     }
 
     private static Student register(final SwapienceFacade facade, final String name,

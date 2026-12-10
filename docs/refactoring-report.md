@@ -1,0 +1,205 @@
+# Refactoring report
+
+Phase C asks for the code to be measured, refactored and measured again. Everything below
+is a measurement, not an estimate: the before numbers come from running the four tools
+against commit `58eba36`, the after numbers from running the same tools against `main`,
+and the reports themselves are in `quality/before/` and `quality/after/`.
+
+The four commits in between are:
+
+| Commit | What it did |
+|---|---|
+| `b0d20f4` | Fixed the two defects static analysis found |
+| `d779eb4` | Split the three longest methods into named steps |
+| `a34771a` | Named the file columns and the numbers that carry a rule |
+| `3437131` | Acted on the last PMD and SpotBugs findings and recorded the rest |
+
+---
+
+## The numbers
+
+### Static analysis
+
+| Tool | Before | After | Note |
+|---|---:|---:|---|
+| Checkstyle warnings | 125 | 5 | Same configuration both times |
+| PMD, all three categories | 173 | 167 | The unfiltered figure, for comparison |
+| PMD, team ruleset | n/a | 0 | `config/pmd-ruleset.xml`, every exclusion with its reason |
+| PMD copy and paste, 60 tokens | 0 | 0 | No duplication at either point |
+| SpotBugs, all detectors | 38 | 35 | The unfiltered figure |
+| SpotBugs, team filter | n/a | 0 | `config/spotbugs-exclude.xml` |
+
+Both PMD and SpotBugs are given twice on purpose. Quoting only the filtered figure would
+be a way of claiming credit for writing a filter. The unfiltered figure barely moved,
+which is the honest picture: of 173 PMD violations, three were worth acting on and the
+rest describe a disagreement about style rather than a fault.
+
+### Size
+
+Measured with `scripts/metrics.py`, which counts method lengths by walking braces rather
+than by eye.
+
+| | Before | After |
+|---|---:|---:|
+| Longest method | 57 lines | 48 lines |
+| Methods over 30 lines | 10 | 8 |
+| Longest method in `control/` | 57 lines | 39 lines |
+| Longest method in `repository/` | 54 lines | 22 lines |
+| Methods | 495 | 507 |
+| Lines of Java | 9,344 | 9,808 |
+
+The file grew. Splitting a long method into named steps adds a signature, a Javadoc block
+and a call, so the line count going up is what a successful extraction looks like. The
+number worth watching is the longest method, and the three that remain over forty lines
+are a Swing panel's layout code, the logging setup and the sample data seeder, none of
+which has a decision in it worth separating.
+
+### Tests and coverage
+
+| | Before | After |
+|---|---:|---:|
+| Tests | 371 | 371 |
+| Passing | 371 | 371 |
+| Line coverage of the core logic | 89.9% | 90.1% |
+
+The test count did not change, which is the point. Every one of the four commits was
+verified against the same 371 tests, so each change is known to have preserved behaviour
+rather than hoped to have.
+
+---
+
+## What each change was for
+
+### Fixing the two defects, `b0d20f4`
+
+Both are in `defects.md` with their full story. In short: `CsvRepository.flush` read
+`getParent()` twice and checked it once, and `LoggingConfig.init` threw away the result of
+`mkdirs()` and so reported the wrong reason when the log directory could not be created.
+Neither was dangerous. Both were worth the five minutes.
+
+### Splitting the three longest methods, `d779eb4`
+
+PMD reported `NPathComplexity` and `CyclomaticComplexity` on these three, and the metrics
+script put the longest at 57 lines. The split follows what each method was actually doing,
+rather than cutting at a line count.
+
+**`BookingController.createBooking`, 57 to 18 lines.** The method was seven guard clauses
+followed by four steps. The guards moved to `checkBookingIsAllowed` and the swap offer to
+`attachSwapOffer`, so what remains reads as the four steps: make the booking, attach the
+offer, take the payment, store it. A reader who wants to know what is checked goes to the
+method named after checking.
+
+**`DataStore.rebuildRelationships`, 54 to 10 lines.** This one puts the object graph back
+together after the flat files are read, by reattaching five different kinds of
+relationship. It is now five methods named after those five, so a reader asking how
+reviews get reattached reads `linkPaymentsOffersAndReviews` instead of finding the right
+third of a long loop.
+
+**`PaymentController.holdPayment`, 50 to 29 lines.** `paymentFor` covers creating the
+payment on the first attempt, `takeFromWallet` covers the three steps of check, capture
+and hold. The lock, the assertions and the money invariant stay in `holdPayment`, because
+they are about the operation as a whole.
+
+Behaviour unchanged; the same 371 tests pass.
+
+### Naming the file columns and the numbers that carry a rule, `a34771a`
+
+Of the 125 Checkstyle warnings, 106 were `MagicNumber`. They were not all the same kind of
+problem, so they were not all treated the same way, and that distinction is the point of
+this commit.
+
+**Named, because a reader needs the number to mean something.**
+
+The comma separated column indices in all nine repositories. `row.get(8)` said nothing,
+and inserting a column in the middle of a file would have meant finding and shifting every
+index by hand. Each repository now declares the columns its own header writes, so the file
+format reads off the class. Fifty eight indices, and the risk they carried was real: an
+off by one here silently puts a department into a semester field.
+
+The half paisa comparison tolerance, which appeared as `0.005` in five places in `Wallet`
+and once in `PaymentController`, is now `Money.TOLERANCE` in all six, so a balance and a
+price are compared the same way everywhere.
+
+The forty eight hour, twenty four hour and fifteen minute defaults in `AppConfig`, the one
+week availability window in `BookingController`, and the five digit meeting code range in
+`Booking`.
+
+**Left as literals, with the reason in `config/checkstyle-suppressions.xml`.**
+
+The pixel sizes, grid positions, column widths and insets in the Swing panels, 53 of them.
+A `GridLayout(3, 2)` states the shape of the grid on the line that builds it, and naming
+the three and the two would take that away. The seeded demonstration records in
+`SampleData` are data rather than rules, and naming them would suggest they mean
+something.
+
+Checkstyle 125 to 5. The five that remain are all `HiddenField` on a parameter named after
+the field it sets, in `restore(accepted, answered)`, `cancel(reason)`, `login(email)` and
+a panel constructor. Those are the clearest names those parameters can have.
+
+### The last findings, and recording the rest, `3437131`
+
+Four more things were worth changing:
+
+- `AuthController` held the signed in user in a field it set to `null` on logout. It now
+  holds an `Optional`, so nothing is assigned null and the callers no longer have to
+  wonder whether it can be.
+- `BookingController` repeated `"Session " + id` in two messages and the label `"Booking"`
+  in six validation calls. Both are now named once.
+- `checkBookingIsAllowed`, created by the earlier split, had a cyclomatic complexity of
+  16: seven guards with compound conditions. It split along a natural line, into what has
+  to be true of the listing and what has to be true of the learner and the slot they
+  chose.
+- `AppConfig` read `config.properties` through the class loader. It now reads it through
+  the class, which behaves the same inside a jar and does not depend on which loader found
+  the class. Verified by running the jar and watching the settings load.
+
+Everything else was recorded, with the reason, in `config/pmd-ruleset.xml` and
+`config/spotbugs-exclude.xml`.
+
+---
+
+## The findings that were not acted on
+
+This is the part of the report most worth reading, because a clean dashboard is easy to
+produce by switching rules off and the question is whether each decision holds up.
+
+| Finding | Count | Why it was left |
+|---|---:|---|
+| `EI_EXPOSE_REP` and `EI_EXPOSE_REP2` | 24 | Asks for a defensive copy of the wallet a student returns, the repositories `DataStore` returns and the controllers the facade returns. A copy of a wallet would take a top up and then throw it away, and a copy of a controller would not hold the lock that stops the same money being spent twice. The design depends on these being the same object, which is what the approved class diagram draws |
+| `ConstructorCallsOverridableMethod` | 38 | Every Swing panel calls `setLayout` and `setBorder` in its constructor, because that is how a `JPanel` subclass is written. PMD cannot tell a library method from one of ours |
+| `AvoidFieldNameMatchingMethodName` | 34 | `DataStore.users()` beside the `users` field, `BookingState.status()` beside `status`. The approved design names them that way, and `getUsersRepository()` is longer and says less |
+| `GuardLogStatement` | 24 | Every log call already uses the parameterised form, which does not build the message unless the record is published. PMD wants an `isLoggable` guard on top, which would wrap two lines around every log line for no further saving |
+| `LawOfDemeter` | 21 | `booking.getPayment().getAmount()`. A connected object graph is the design; a delegating method per hop would add methods without adding information |
+| `CT_CONSTRUCTOR_THROW` | 12 | Every entity constructor that validates its arguments. The rule guards against a finalizer attack, which needs a subclass an attacker controls, and this is a desktop application with no untrusted caller. Failing where the bad value arrives is what keeps a damaged row out of the files |
+| `AvoidLiteralsInIfCondition` | 13 | `if (amount <= 0.0d)`. Zero is zero |
+| `SimplifyBooleanReturns` | 12 | Reported on `equals`, asking for the identity fast path to be folded into the returned expression. The three part shape, identity then type then field, is the one a reader recognises |
+| `TooManyMethods`, `DataClass`, `GodClass`, `ExcessiveImports`, `CouplingBetweenObjects` | 14 | Reported on `DataStore` and the controllers. Each is already one responsibility, and splitting one to satisfy a method count would scatter a single idea across two files |
+| `AvoidCatchingGenericException` | 7 | Caught in exactly three places, each with a comment and a test: a damaged row must not stop the files loading, a broken view must not stop the others refreshing, a failing booking must not stop the worker |
+| `AbstractClassWithoutAbstractMethod` | 1 | `Observable` carries the add, remove and fire behaviour every controller shares, and nothing else. That is what a shared base class looks like |
+| `UseVarargs` | 2 | On `PasswordHasher.hash(char[])`. A password is one array, not a list of arguments, and a varargs parameter would make `hash()` with no argument compile |
+
+Two of these were changed in the course of considering them, which is worth saying because
+it shows the rules were read rather than dismissed: `SimplifyBooleanReturns` prompted
+rewriting all ten `equals` methods to use Java 17 pattern matching, which removed a cast
+from each even though the rule itself still fires on the identity check;
+`GuardLogStatement` prompted converting four log calls that were still concatenating
+strings to the parameterised form.
+
+---
+
+## What was not refactored, and why
+
+**The Swing panels.** They are long, repetitive, and would benefit from a shared form
+builder. They were left alone because they carry no rules, because they are not covered by
+tests, and because an untested refactoring of untested code is how a working demonstration
+gets broken the day before it is due. The right time is after the panels have tests.
+
+**`SampleData.seedIfEmpty`, 48 lines.** It is a list of records being created, one after
+another. Splitting it would produce `seedStudents`, `seedProfiles`, `seedListings`, each
+called once from the next, and the reader would then have to follow four methods to see
+what the sample data is.
+
+**The entity getters and setters.** PMD's `DataClass` fires on several of them. An entity
+with mostly data and a few rules is what an entity layer is; the rules that belong to the
+data, the rate ceiling, the fee, the slot clash, the review range, are all on the entity
+rather than in a controller, which is the part that matters.

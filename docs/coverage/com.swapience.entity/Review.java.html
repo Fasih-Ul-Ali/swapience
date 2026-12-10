@@ -1,0 +1,170 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>Review.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">JaCoCo Coverage Report</a> &gt; <a href="index.source.html" class="el_package">com.swapience.entity</a> &gt; <span class="el_source">Review.java</span></div><h1>Review.java</h1><pre class="source lang-java linenums">package com.swapience.entity;
+
+import java.time.LocalDateTime;
+import java.util.Objects;
+
+/**
+ * A learner's score for a completed booking, requirement FR13.
+ *
+ * &lt;p&gt;&lt;b&gt;Invariant.&lt;/b&gt; The score is between one and five. A review outside that range
+ * cannot be built, and {@link #isValid()} answers the same question for a review that was
+ * loaded from a file written by an older version.&lt;/p&gt;
+ */
+public class Review {
+
+    /** The lowest score a learner may leave. */
+    public static final int MIN_RATING = 1;
+
+    /** The highest score a learner may leave. */
+    public static final int MAX_RATING = 5;
+
+    /** Identifier, unique across reviews. */
+    private final int reviewId;
+
+    /** The booking this review is for. */
+    private final int bookingId;
+
+    /** The score, one to five. */
+    private final int rating;
+
+    /** What the learner wrote, which may be empty. */
+    private final String comment;
+
+    /** When the review was left, or null until it is submitted. */
+    private LocalDateTime postedAt;
+
+    /** Whether the learner has submitted it. */
+    private boolean submitted;
+
+    /**
+     * Creates an unsubmitted review.
+     *
+     * @param reviewId  positive identifier
+     * @param bookingId the booking being reviewed
+     * @param rating    the score, one to five
+     * @param comment   what the learner wrote, or null
+     */
+<span class="fc" id="L47">    public Review(final int reviewId, final int bookingId, final int rating, final String comment) {</span>
+<span class="pc bpc" id="L48" title="1 of 2 branches missed.">        if (reviewId &lt;= 0) {</span>
+<span class="nc" id="L49">            throw new IllegalArgumentException(</span>
+                    &quot;Review id must be positive but was &quot; + reviewId + &quot;.&quot;);
+        }
+<span class="fc bfc" id="L52" title="All 4 branches covered.">        if (rating &lt; MIN_RATING || rating &gt; MAX_RATING) {</span>
+<span class="fc" id="L53">            throw new IllegalArgumentException(&quot;Rating must be &quot; + MIN_RATING + &quot; to &quot; + MAX_RATING</span>
+                    + &quot; but was &quot; + rating + &quot;.&quot;);
+        }
+<span class="fc" id="L56">        this.reviewId = reviewId;</span>
+<span class="fc" id="L57">        this.bookingId = bookingId;</span>
+<span class="fc" id="L58">        this.rating = rating;</span>
+<span class="pc bpc" id="L59" title="1 of 2 branches missed.">        this.comment = comment == null ? &quot;&quot; : comment.trim();</span>
+<span class="fc" id="L60">    }</span>
+
+    /**
+     * Records the review as left by the learner, requirement FR13.
+     *
+     * @return true when it moved from unsubmitted to submitted
+     */
+    public boolean submit() {
+<span class="pc bpc" id="L68" title="1 of 4 branches missed.">        if (submitted || !isValid()) {</span>
+<span class="fc" id="L69">            return false;</span>
+        }
+<span class="fc" id="L71">        submitted = true;</span>
+<span class="fc" id="L72">        postedAt = LocalDateTime.now();</span>
+<span class="fc" id="L73">        return true;</span>
+    }
+
+    /**
+     * Reports whether the score is inside the allowed range.
+     *
+     * @return true when the review can be counted
+     */
+    public boolean isValid() {
+<span class="pc bpc" id="L82" title="2 of 4 branches missed.">        return rating &gt;= MIN_RATING &amp;&amp; rating &lt;= MAX_RATING;</span>
+    }
+
+    /**
+     * Returns the identifier.
+     *
+     * @return the review id
+     */
+    public int getReviewId() {
+<span class="fc" id="L91">        return reviewId;</span>
+    }
+
+    /**
+     * Returns the booking this review is for.
+     *
+     * @return the booking id
+     */
+    public int getBookingId() {
+<span class="fc" id="L100">        return bookingId;</span>
+    }
+
+    /**
+     * Returns the score.
+     *
+     * @return the rating
+     */
+    public int getRating() {
+<span class="fc" id="L109">        return rating;</span>
+    }
+
+    /**
+     * Returns what the learner wrote.
+     *
+     * @return the comment, never null
+     */
+    public String getComment() {
+<span class="fc" id="L118">        return comment;</span>
+    }
+
+    /**
+     * Returns when the review was left, or null until it is submitted.
+     *
+     * @return the posting time or null
+     */
+    public LocalDateTime getPostedAt() {
+<span class="fc" id="L127">        return postedAt;</span>
+    }
+
+    /**
+     * Sets the posting time when loading from file.
+     *
+     * @param postedAt the stored time
+     */
+    public void setPostedAt(final LocalDateTime postedAt) {
+<span class="fc" id="L136">        this.postedAt = postedAt;</span>
+<span class="pc bpc" id="L137" title="1 of 2 branches missed.">        this.submitted = postedAt != null;</span>
+<span class="fc" id="L138">    }</span>
+
+    /**
+     * Reports whether the learner has submitted it.
+     *
+     * @return true when submitted
+     */
+    public boolean isSubmitted() {
+<span class="fc" id="L146">        return submitted;</span>
+    }
+
+    @Override
+    public boolean equals(final Object other) {
+<span class="pc bpc" id="L151" title="1 of 2 branches missed.">        if (this == other) {</span>
+<span class="nc" id="L152">            return true;</span>
+        }
+<span class="pc bpc" id="L154" title="1 of 2 branches missed.">        if (!(other instanceof Review that)) {</span>
+<span class="nc" id="L155">            return false;</span>
+        }
+<span class="pc bpc" id="L157" title="1 of 2 branches missed.">        return reviewId == that.reviewId;</span>
+    }
+
+    @Override
+    public int hashCode() {
+<span class="nc" id="L162">        return Objects.hash(reviewId);</span>
+    }
+
+    @Override
+    public String toString() {
+<span class="nc" id="L167">        return rating + &quot; of &quot; + MAX_RATING + &quot; for booking &quot; + bookingId;</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.12.202403310830</span></div></body></html>

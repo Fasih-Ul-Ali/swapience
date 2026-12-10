@@ -1,0 +1,160 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>AuthController.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">JaCoCo Coverage Report</a> &gt; <a href="index.source.html" class="el_package">com.swapience.control</a> &gt; <span class="el_source">AuthController.java</span></div><h1>AuthController.java</h1><pre class="source lang-java linenums">package com.swapience.control;
+
+import com.swapience.entity.ProfileData;
+import com.swapience.entity.Student;
+import com.swapience.entity.User;
+import com.swapience.entity.Wallet;
+import com.swapience.exception.InvalidEmailDomainException;
+import com.swapience.exception.SwapienceException;
+import com.swapience.pattern.observer.ModelEvent;
+import com.swapience.pattern.observer.ModelEventType;
+import com.swapience.pattern.observer.Observable;
+import com.swapience.repository.DataStore;
+import com.swapience.util.PasswordHasher;
+import com.swapience.util.Validation;
+import java.time.LocalDate;
+import java.util.Optional;
+import java.util.logging.Level;
+import java.util.logging.Logger;
+
+/**
+ * Opens accounts and signs students in, requirements FR1, FR2 and FR3.
+ *
+ * &lt;p&gt;Holds the rule that only an Air University address may hold an account, and gives
+ * every new student a wallet, because a student with no wallet could not book anything.&lt;/p&gt;
+ */
+public class AuthController extends Observable {
+
+    /** Logger for this class. */
+<span class="fc" id="L29">    private static final Logger LOG = Logger.getLogger(AuthController.class.getName());</span>
+
+    /** Every store. */
+    private final DataStore store;
+
+    /** Used to welcome a new student, requirement FR17. */
+    private final NotificationService notifications;
+
+    /** The user currently signed in, or null. */
+<span class="fc" id="L38">    private Optional&lt;User&gt; signedIn = Optional.empty();</span>
+
+    /**
+     * Creates the controller.
+     *
+     * @param store         every store
+     * @param notifications the notification service
+     */
+<span class="fc" id="L46">    public AuthController(final DataStore store, final NotificationService notifications) {</span>
+<span class="fc" id="L47">        this.store = Validation.requireNotNull(store, &quot;Store&quot;);</span>
+<span class="fc" id="L48">        this.notifications = Validation.requireNotNull(notifications, &quot;Notifications&quot;);</span>
+<span class="fc" id="L49">    }</span>
+
+    /**
+     * Opens an account and gives it a wallet, requirement FR1.
+     *
+     * &lt;p&gt;&lt;b&gt;Preconditions.&lt;/b&gt; The name and password are not empty, the address ends with
+     * the university domain, and no account already uses that address.&lt;/p&gt;
+     *
+     * &lt;p&gt;&lt;b&gt;Postconditions.&lt;/b&gt; A student exists with that address, holds an empty wallet,
+     * is not yet verified, and the password itself appears nowhere in the stored data. If
+     * any precondition fails nothing is created, so a refused registration leaves no half
+     * built account behind.&lt;/p&gt;
+     *
+     * @param data the details typed on the registration screen
+     * @return true when the account was opened
+     * @throws InvalidEmailDomainException when the address is outside the university
+     * @throws SwapienceException          when the address is already in use
+     */
+    public boolean register(final ProfileData data) throws SwapienceException {
+<span class="fc" id="L68">        Validation.requireNotNull(data, &quot;Registration details&quot;);</span>
+<span class="fc" id="L69">        final String address = Validation.requireUniversityEmail(data.getEmail());</span>
+<span class="fc bfc" id="L70" title="All 2 branches covered.">        if (store.users().findByEmail(address).isPresent()) {</span>
+<span class="fc" id="L71">            throw new SwapienceException(&quot;An account already uses &quot; + address + &quot;.&quot;);</span>
+        }
+<span class="pc bpc" id="L73" title="1 of 2 branches missed.">        if (data.getPassword().length == 0) {</span>
+<span class="nc" id="L74">            throw new SwapienceException(&quot;Choose a password.&quot;);</span>
+        }
+
+<span class="fc" id="L77">        final int userId = (int) store.userIds().next();</span>
+<span class="fc" id="L78">        final Wallet wallet = new Wallet((int) store.walletIds().next());</span>
+<span class="fc" id="L79">        final Student student = new Student(userId, data.getFullName(), address,</span>
+<span class="fc" id="L80">                PasswordHasher.hash(data.getPassword()), data.getSemester(),</span>
+<span class="fc" id="L81">                rollNumberFrom(address), data.getDepartment(), LocalDate.now(), wallet);</span>
+<span class="fc" id="L82">        store.users().save(student);</span>
+
+<span class="pc bnc" id="L84" title="All 2 branches missed.">        assert store.users().findByEmail(address).isPresent()</span>
+                : &quot;A registration was accepted but not stored.&quot;;
+<span class="pc bnc" id="L86" title="All 2 branches missed.">        assert !student.isVerified() : &quot;A new account must start unverified.&quot;;</span>
+<span class="fc" id="L87">        LOG.log(Level.INFO, &quot;Opened an account for {0}.&quot;, address);</span>
+<span class="fc" id="L88">        notifications.send(student, &quot;Welcome to Swapience. Verify your email to start booking.&quot;);</span>
+<span class="fc" id="L89">        fireEvent(new ModelEvent(ModelEventType.SESSION_CHANGED, student, &quot;Account created.&quot;));</span>
+<span class="fc" id="L90">        return true;</span>
+    }
+
+    /**
+     * Signs a user in, requirement FR3.
+     *
+     * @param email the university address
+     * @param pwd   the password typed on the login screen
+     * @return the user who signed in
+     * @throws SwapienceException when the details do not match a verified account
+     */
+    public User authenticate(final String email, final String pwd) throws SwapienceException {
+<span class="fc" id="L102">        final Optional&lt;User&gt; found = store.users().findByEmail(email);</span>
+<span class="fc bfc" id="L103" title="All 4 branches covered.">        if (found.isEmpty() || !found.get().login(email, pwd)) {</span>
+            // The same message either way, so the screen does not reveal which addresses
+            // have accounts.
+<span class="fc" id="L106">            LOG.log(Level.WARNING, &quot;A sign in was refused for {0}.&quot;, email);</span>
+<span class="fc" id="L107">            throw new SwapienceException(</span>
+                    &quot;That email and password do not match a verified account.&quot;);
+        }
+<span class="fc" id="L110">        final User user = found.get();</span>
+<span class="fc" id="L111">        signedIn = Optional.of(user);</span>
+<span class="fc" id="L112">        LOG.log(Level.INFO, &quot;{0} signed in.&quot;, user.getEmail());</span>
+<span class="fc" id="L113">        fireEvent(new ModelEvent(ModelEventType.SESSION_CHANGED, user, &quot;Signed in.&quot;));</span>
+<span class="fc" id="L114">        return user;</span>
+    }
+
+    /**
+     * Marks an address as verified, standing in for opening the emailed link, FR2.
+     *
+     * @param email the address on the link
+     * @return true when an account was verified by this call
+     */
+    public boolean verifyStudentEmail(final String email) {
+<span class="fc" id="L124">        final Optional&lt;User&gt; found = store.users().findByEmail(email);</span>
+<span class="pc bpc" id="L125" title="1 of 4 branches missed.">        if (found.isEmpty() || found.get().isVerified()) {</span>
+<span class="fc" id="L126">            return false;</span>
+        }
+<span class="fc" id="L128">        found.get().setVerified(true);</span>
+<span class="fc" id="L129">        store.users().save(found.get());</span>
+<span class="fc" id="L130">        LOG.log(Level.INFO, &quot;{0} is now verified.&quot;, found.get().getEmail());</span>
+<span class="fc" id="L131">        notifications.send(found.get(), &quot;Your email is verified. You can book a session now.&quot;);</span>
+<span class="fc" id="L132">        fireEvent(new ModelEvent(ModelEventType.SESSION_CHANGED, found.get(), &quot;Email verified.&quot;));</span>
+<span class="fc" id="L133">        return true;</span>
+    }
+
+    /** Signs the current user out. */
+    public void logout() {
+<span class="fc" id="L138">        signedIn.ifPresent(user -&gt; {</span>
+<span class="fc" id="L139">            user.logout();</span>
+<span class="fc" id="L140">            LOG.log(Level.INFO, &quot;{0} signed out.&quot;, user.getEmail());</span>
+<span class="fc" id="L141">        });</span>
+<span class="fc" id="L142">        signedIn = Optional.empty();</span>
+<span class="fc" id="L143">        fireEvent(new ModelEvent(ModelEventType.SESSION_CHANGED, null, &quot;Signed out.&quot;));</span>
+<span class="fc" id="L144">    }</span>
+
+    /**
+     * Returns the user currently signed in.
+     *
+     * @return the user, or empty when nobody is signed in
+     */
+    public Optional&lt;User&gt; currentUser() {
+<span class="fc" id="L152">        return signedIn;</span>
+    }
+
+    private String rollNumberFrom(final String address) {
+<span class="fc" id="L156">        final String local = address.substring(0, address.indexOf('@'));</span>
+<span class="pc bpc" id="L157" title="1 of 2 branches missed.">        return local.isEmpty() ? address : local;</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.12.202403310830</span></div></body></html>

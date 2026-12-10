@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>Validation.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">JaCoCo Coverage Report</a> &gt; <a href="index.source.html" class="el_package">com.swapience.util</a> &gt; <span class="el_source">Validation.java</span></div><h1>Validation.java</h1><pre class="source lang-java linenums">package com.swapience.util;
+
+import com.swapience.exception.InvalidEmailDomainException;
+
+/**
+ * The checks the controllers make on values arriving from a boundary class.
+ *
+ * &lt;p&gt;Gathered here so a rule is written once and the same message reaches the student
+ * wherever it is broken.&lt;/p&gt;
+ */
+public final class Validation {
+
+    /** The only address domain the platform accepts, requirement FR1. */
+    public static final String UNIVERSITY_DOMAIN = &quot;@students.au.edu.pk&quot;;
+
+<span class="nc" id="L16">    private Validation() {</span>
+<span class="nc" id="L17">        throw new AssertionError(&quot;Validation holds only static members.&quot;);</span>
+    }
+
+    /**
+     * Refuses a null reference.
+     *
+     * @param value the reference to check
+     * @param name  the name to put in the message
+     * @param &lt;T&gt;   the type of the reference
+     * @return the same reference
+     */
+    public static &lt;T&gt; T requireNotNull(final T value, final String name) {
+<span class="fc bfc" id="L29" title="All 2 branches covered.">        if (value == null) {</span>
+<span class="fc" id="L30">            throw new IllegalArgumentException(name + &quot; must not be null.&quot;);</span>
+        }
+<span class="fc" id="L32">        return value;</span>
+    }
+
+    /**
+     * Refuses an empty or blank string.
+     *
+     * @param value the text to check
+     * @param name  the name to put in the message
+     * @return the trimmed text
+     */
+    public static String requireText(final String value, final String name) {
+<span class="fc bfc" id="L43" title="All 4 branches covered.">        if (value == null || value.trim().isEmpty()) {</span>
+<span class="fc" id="L44">            throw new IllegalArgumentException(name + &quot; must not be empty.&quot;);</span>
+        }
+<span class="fc" id="L46">        return value.trim();</span>
+    }
+
+    /**
+     * Refuses an amount that is zero or below.
+     *
+     * @param amount the amount to check
+     * @param name   the name to put in the message
+     * @return the amount rounded to the paisa
+     */
+    public static double requirePositive(final double amount, final String name) {
+<span class="fc bfc" id="L57" title="All 2 branches covered.">        if (amount &lt;= 0.0d) {</span>
+<span class="fc" id="L58">            throw new IllegalArgumentException(</span>
+                    name + &quot; must be above zero but was &quot; + amount + &quot;.&quot;);
+        }
+<span class="fc" id="L61">        return Money.round(amount);</span>
+    }
+
+    /**
+     * Checks that an address belongs to the university domain, requirement FR1.
+     *
+     * @param email the address to check
+     * @return the address in lower case
+     * @throws InvalidEmailDomainException when the address is outside the domain
+     */
+    public static String requireUniversityEmail(final String email)
+            throws InvalidEmailDomainException {
+<span class="fc" id="L73">        final String trimmed = requireText(email, &quot;Email&quot;).toLowerCase(java.util.Locale.ROOT);</span>
+<span class="fc bfc" id="L74" title="All 4 branches covered.">        if (!trimmed.endsWith(UNIVERSITY_DOMAIN) || trimmed.indexOf('@') == 0) {</span>
+<span class="fc" id="L75">            throw new InvalidEmailDomainException(trimmed, UNIVERSITY_DOMAIN);</span>
+        }
+<span class="fc" id="L77">        return trimmed;</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.12.202403310830</span></div></body></html>

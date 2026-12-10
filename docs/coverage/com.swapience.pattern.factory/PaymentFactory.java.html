@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>PaymentFactory.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">JaCoCo Coverage Report</a> &gt; <a href="index.source.html" class="el_package">com.swapience.pattern.factory</a> &gt; <span class="el_source">PaymentFactory.java</span></div><h1>PaymentFactory.java</h1><pre class="source lang-java linenums">package com.swapience.pattern.factory;
+
+import com.swapience.entity.Payment;
+import com.swapience.entity.SessionListing;
+import com.swapience.entity.SwapOffer;
+import com.swapience.util.IdGenerator;
+import com.swapience.util.Validation;
+
+/**
+ * Factory. Builds the payment that belongs to a booking.
+ *
+ * &lt;p&gt;Problem it solves: a booking can be settled in two ways. Normally the learner pays
+ * the listing price from their wallet. Where the tutor accepts a skill in return,
+ * requirement FR8, the booking still carries a payment record so the history is complete,
+ * but for nothing. Deciding which to build at each call site means the rule is written in
+ * the booking controller, the sample data and the file loader, and the three can disagree
+ * about what a swap costs. One class builds both, and its tests cover both.&lt;/p&gt;
+ */
+public class PaymentFactory {
+
+    /** Hands out identifiers for payments. */
+    private final IdGenerator paymentIds;
+
+    /**
+     * Creates a factory.
+     *
+     * @param paymentIds source of payment identifiers
+     */
+<span class="fc" id="L29">    public PaymentFactory(final IdGenerator paymentIds) {</span>
+<span class="fc" id="L30">        this.paymentIds = Validation.requireNotNull(paymentIds, &quot;Payment ids&quot;);</span>
+<span class="fc" id="L31">    }</span>
+
+    /**
+     * Builds the payment for a booking, choosing the kind from the swap offer.
+     *
+     * @param listing the listing being booked
+     * @param offer   the swap offer, or null when the learner is paying
+     * @return a pending payment
+     */
+    public Payment createFor(final SessionListing listing, final SwapOffer offer) {
+<span class="fc" id="L41">        Validation.requireNotNull(listing, &quot;Listing&quot;);</span>
+<span class="fc bfc" id="L42" title="All 2 branches covered.">        if (offer == null) {</span>
+<span class="fc" id="L43">            return forMoney(listing.getPrice());</span>
+        }
+<span class="fc" id="L45">        return forSwap();</span>
+    }
+
+    /**
+     * Builds a payment the learner settles from their wallet.
+     *
+     * @param amount the listing price, above zero
+     * @return a pending payment
+     */
+    public Payment forMoney(final double amount) {
+<span class="fc" id="L55">        Validation.requirePositive(amount, &quot;Amount&quot;);</span>
+<span class="fc" id="L56">        return new Payment((int) paymentIds.next(), amount, Payment.METHOD_WALLET);</span>
+    }
+
+    /**
+     * Builds the record for a session settled by teaching something in return.
+     *
+     * &lt;p&gt;The amount is zero because no money moves, but the record still exists so that
+     * the booking history, the notifications and the reports read the same way whichever
+     * way the session was settled.&lt;/p&gt;
+     *
+     * @return a pending payment for nothing
+     */
+    public Payment forSwap() {
+<span class="fc" id="L69">        return new Payment((int) paymentIds.next(), 0.0d, Payment.METHOD_SWAP);</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.12.202403310830</span></div></body></html>

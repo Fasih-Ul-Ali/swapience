@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>Money.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">JaCoCo Coverage Report</a> &gt; <a href="index.source.html" class="el_package">com.swapience.util</a> &gt; <span class="el_source">Money.java</span></div><h1>Money.java</h1><pre class="source lang-java linenums">package com.swapience.util;
+
+/**
+ * Helpers for the money amounts the class diagram declares as {@code double}.
+ *
+ * &lt;p&gt;The approved design holds every amount as a double, so the signatures here keep that
+ * type. A double cannot hold two tenths of a rupee exactly, so a run of additions drifts
+ * and a balance slowly stops matching what was paid. Every amount is therefore rounded to
+ * the paisa through {@link #round(double)} as soon as it is calculated, which keeps the
+ * error from building up across a session's life.&lt;/p&gt;
+ */
+public final class Money {
+
+    /** Paisa in one rupee, used for rounding. */
+    private static final double PAISA = 100.0d;
+
+    /** Amounts closer together than this are treated as equal. */
+    /**
+     * Half a paisa, the largest difference that still counts as the same amount.
+     *
+     * &lt;p&gt;Public because the controllers compare money too. Without it a balance of
+     * 299.999999 would be treated as short of a 300 rupee session, which is a rounding
+     * artefact rather than a real shortfall.&lt;/p&gt;
+     */
+    public static final double TOLERANCE = 0.005d;
+
+<span class="nc" id="L27">    private Money() {</span>
+<span class="nc" id="L28">        throw new AssertionError(&quot;Money holds only static members.&quot;);</span>
+    }
+
+    /**
+     * Rounds an amount to the nearest paisa.
+     *
+     * @param amount the raw amount
+     * @return the amount to two decimal places
+     */
+    public static double round(final double amount) {
+<span class="fc" id="L38">        return Math.round(amount * PAISA) / PAISA;</span>
+    }
+
+    /**
+     * Reports whether two amounts are the same to the paisa.
+     *
+     * @param first  the first amount
+     * @param second the second amount
+     * @return true when they match
+     */
+    public static boolean equal(final double first, final double second) {
+<span class="fc bfc" id="L49" title="All 2 branches covered.">        return Math.abs(first - second) &lt; TOLERANCE;</span>
+    }
+
+    /**
+     * Writes an amount the way every screen shows it.
+     *
+     * @param amount the amount
+     * @return text such as {@code PKR 350.00}
+     */
+    public static String format(final double amount) {
+<span class="fc" id="L59">        return String.format(&quot;PKR %.2f&quot;, round(amount));</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.12.202403310830</span></div></body></html>

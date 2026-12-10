@@ -1,0 +1,269 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>SessionListing.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">JaCoCo Coverage Report</a> &gt; <a href="index.source.html" class="el_package">com.swapience.entity</a> &gt; <span class="el_source">SessionListing.java</span></div><h1>SessionListing.java</h1><pre class="source lang-java linenums">package com.swapience.entity;
+
+import com.swapience.util.Money;
+import com.swapience.util.Validation;
+import java.time.LocalDateTime;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Objects;
+
+/**
+ * One tutor's offer to teach, requirement FR5.
+ *
+ * &lt;p&gt;Composed by {@link TutorProfile}: a listing cannot exist without the profile that
+ * offers it, so the diagram draws it with a filled diamond.&lt;/p&gt;
+ *
+ * &lt;p&gt;Invariant: the price and the duration are both above zero.&lt;/p&gt;
+ */
+public class SessionListing {
+
+    /** Identifier, unique across listings. */
+    private final int listingId;
+
+    /** The profile that offers this session. */
+    private final int profileId;
+
+    /** The skill taught. */
+    private final int skillId;
+
+    /** The line a learner reads first. */
+    private String title;
+
+    /** What the session covers. */
+    private String description;
+
+    /** How long the session runs. */
+    private final int durationMinutes;
+
+    /** What the learner pays for the session. */
+    private double price;
+
+    /** Whether the tutor will take a skill in return instead of money, requirement FR8. */
+    private final boolean acceptsSwap;
+
+    /** Whether the listing shows in search results. */
+    private boolean isActive;
+
+    /** The bookings made against this listing. */
+<span class="fc" id="L48">    private final List&lt;Booking&gt; bookings = new ArrayList&lt;&gt;();</span>
+
+    /**
+     * Creates an active listing.
+     *
+     * @param listingId       positive identifier
+     * @param profileId       the profile that offers it
+     * @param skillId         the skill taught
+     * @param title           the line a learner reads first
+     * @param description     what the session covers
+     * @param durationMinutes how long it runs, above zero
+     * @param price           what the learner pays, above zero
+     * @param acceptsSwap     whether a skill swap is accepted
+     */
+    public SessionListing(final int listingId, final int profileId, final int skillId,
+                          final String title, final String description, final int durationMinutes,
+<span class="fc" id="L64">                          final double price, final boolean acceptsSwap) {</span>
+<span class="pc bpc" id="L65" title="1 of 2 branches missed.">        if (listingId &lt;= 0) {</span>
+<span class="nc" id="L66">            throw new IllegalArgumentException(</span>
+                    &quot;Listing id must be positive but was &quot; + listingId + &quot;.&quot;);
+        }
+<span class="pc bpc" id="L69" title="1 of 2 branches missed.">        if (durationMinutes &lt;= 0) {</span>
+<span class="nc" id="L70">            throw new IllegalArgumentException(</span>
+                    &quot;Duration must be above zero but was &quot; + durationMinutes + &quot;.&quot;);
+        }
+<span class="fc" id="L73">        this.listingId = listingId;</span>
+<span class="fc" id="L74">        this.profileId = profileId;</span>
+<span class="fc" id="L75">        this.skillId = skillId;</span>
+<span class="fc" id="L76">        this.title = Validation.requireText(title, &quot;Title&quot;);</span>
+<span class="pc bpc" id="L77" title="1 of 2 branches missed.">        this.description = description == null ? &quot;&quot; : description.trim();</span>
+<span class="fc" id="L78">        this.durationMinutes = durationMinutes;</span>
+<span class="fc" id="L79">        this.price = Validation.requirePositive(price, &quot;Price&quot;);</span>
+<span class="fc" id="L80">        this.acceptsSwap = acceptsSwap;</span>
+<span class="fc" id="L81">        this.isActive = true;</span>
+<span class="fc" id="L82">    }</span>
+
+    /**
+     * Changes what the learner pays, requirement FR5.
+     *
+     * @param p the new price
+     * @return true when the price was changed, false when it was not above zero
+     */
+    public boolean updatePrice(final double p) {
+<span class="fc bfc" id="L91" title="All 2 branches covered.">        if (p &lt;= 0.0d) {</span>
+<span class="fc" id="L92">            return false;</span>
+        }
+<span class="fc" id="L94">        this.price = Money.round(p);</span>
+<span class="fc" id="L95">        return true;</span>
+    }
+
+    /** Takes the listing out of search results, requirement FR5. */
+    public void deactivate() {
+<span class="fc" id="L100">        this.isActive = false;</span>
+<span class="fc" id="L101">    }</span>
+
+    /**
+     * Reports whether this listing is free at the given time, requirement FR7.
+     *
+     * &lt;p&gt;A slot is taken when an open booking on this listing overlaps it. Two sessions
+     * that merely touch, one ending exactly as the next starts, do not overlap.&lt;/p&gt;
+     *
+     * @param slot the start time the learner wants
+     * @return true when the slot can be booked
+     */
+    public boolean isAvailable(final LocalDateTime slot) {
+<span class="pc bpc" id="L113" title="1 of 4 branches missed.">        if (slot == null || !isActive) {</span>
+<span class="fc" id="L114">            return false;</span>
+        }
+<span class="fc" id="L116">        final LocalDateTime end = slot.plusMinutes(durationMinutes);</span>
+<span class="fc" id="L117">        return bookings.stream()</span>
+<span class="fc" id="L118">                .filter(Booking::isOpen)</span>
+<span class="fc bfc" id="L119" title="All 4 branches covered.">                .noneMatch(b -&gt; slot.isBefore(b.getEndsAt()) &amp;&amp; end.isAfter(b.getScheduledAt()));</span>
+    }
+
+    /**
+     * Records a booking made against this listing.
+     *
+     * @param booking the booking, not null
+     */
+    public void addBooking(final Booking booking) {
+<span class="fc" id="L128">        bookings.add(Validation.requireNotNull(booking, &quot;Booking&quot;));</span>
+<span class="fc" id="L129">    }</span>
+
+    /**
+     * Returns the bookings made against this listing.
+     *
+     * @return the bookings
+     */
+    public List&lt;Booking&gt; getBookings() {
+<span class="nc" id="L137">        return java.util.Collections.unmodifiableList(bookings);</span>
+    }
+
+    /**
+     * Returns the identifier.
+     *
+     * @return the listing id
+     */
+    public int getListingId() {
+<span class="fc" id="L146">        return listingId;</span>
+    }
+
+    /**
+     * Returns the profile that offers this session.
+     *
+     * @return the profile id
+     */
+    public int getProfileId() {
+<span class="fc" id="L155">        return profileId;</span>
+    }
+
+    /**
+     * Returns the skill taught.
+     *
+     * @return the skill id
+     */
+    public int getSkillId() {
+<span class="fc" id="L164">        return skillId;</span>
+    }
+
+    /**
+     * Returns the line a learner reads first.
+     *
+     * @return the title
+     */
+    public String getTitle() {
+<span class="fc" id="L173">        return title;</span>
+    }
+
+    /**
+     * Changes the title.
+     *
+     * @param title the new title, not empty
+     */
+    public void setTitle(final String title) {
+<span class="nc" id="L182">        this.title = Validation.requireText(title, &quot;Title&quot;);</span>
+<span class="nc" id="L183">    }</span>
+
+    /**
+     * Returns what the session covers.
+     *
+     * @return the description, never null
+     */
+    public String getDescription() {
+<span class="fc" id="L191">        return description;</span>
+    }
+
+    /**
+     * Changes the description.
+     *
+     * @param description the new text, or null for none
+     */
+    public void setDescription(final String description) {
+<span class="pc bpc" id="L200" title="1 of 2 branches missed.">        this.description = description == null ? &quot;&quot; : description.trim();</span>
+<span class="fc" id="L201">    }</span>
+
+    /**
+     * Returns how long the session runs.
+     *
+     * @return the duration in minutes
+     */
+    public int getDurationMinutes() {
+<span class="fc" id="L209">        return durationMinutes;</span>
+    }
+
+    /**
+     * Returns what the learner pays.
+     *
+     * @return the price
+     */
+    public double getPrice() {
+<span class="fc" id="L218">        return price;</span>
+    }
+
+    /**
+     * Reports whether a skill swap is accepted, requirement FR8.
+     *
+     * @return true when the tutor will take a skill instead of money
+     */
+    public boolean isAcceptsSwap() {
+<span class="fc" id="L227">        return acceptsSwap;</span>
+    }
+
+    /**
+     * Reports whether the listing shows in search results.
+     *
+     * @return true when the listing is active
+     */
+    public boolean isActive() {
+<span class="fc" id="L236">        return isActive;</span>
+    }
+
+    /**
+     * Shows the listing in search results again.
+     *
+     * @param active true to show it
+     */
+    public void setActive(final boolean active) {
+<span class="fc" id="L245">        this.isActive = active;</span>
+<span class="fc" id="L246">    }</span>
+
+    @Override
+    public boolean equals(final Object other) {
+<span class="nc bnc" id="L250" title="All 2 branches missed.">        if (this == other) {</span>
+<span class="nc" id="L251">            return true;</span>
+        }
+<span class="nc bnc" id="L253" title="All 2 branches missed.">        if (!(other instanceof SessionListing that)) {</span>
+<span class="nc" id="L254">            return false;</span>
+        }
+<span class="nc bnc" id="L256" title="All 2 branches missed.">        return listingId == that.listingId;</span>
+    }
+
+    @Override
+    public int hashCode() {
+<span class="nc" id="L261">        return Objects.hash(listingId);</span>
+    }
+
+    @Override
+    public String toString() {
+<span class="nc" id="L266">        return title + &quot;, &quot; + durationMinutes + &quot; minutes for &quot; + Money.format(price);</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.12.202403310830</span></div></body></html>

@@ -1,0 +1,153 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>SwapOffer.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">JaCoCo Coverage Report</a> &gt; <a href="index.source.html" class="el_package">com.swapience.entity</a> &gt; <span class="el_source">SwapOffer.java</span></div><h1>SwapOffer.java</h1><pre class="source lang-java linenums">package com.swapience.entity;
+
+import com.swapience.util.Validation;
+import java.util.Objects;
+
+/**
+ * An offer to teach something in return instead of paying, requirement FR8.
+ *
+ * &lt;p&gt;This is the idea the platform is named after. Composed by {@link Booking}: an offer
+ * has no life outside the booking it was made on, and only a booking on a listing whose
+ * tutor allows swaps can carry one.&lt;/p&gt;
+ */
+public class SwapOffer {
+
+    /** Identifier, unique across offers. */
+    private final int offerId;
+
+    /** What the learner offers to teach in return. */
+    private final String offeredSkill;
+
+    /** Anything the learner wants to add. */
+    private final String note;
+
+    /** Whether the tutor took the offer. */
+    private boolean accepted;
+
+    /** Whether the tutor has answered at all. */
+    private boolean answered;
+
+    /**
+     * Creates an unanswered offer.
+     *
+     * @param offerId      positive identifier
+     * @param offeredSkill what the learner offers to teach
+     * @param note         anything the learner wants to add
+     */
+<span class="fc" id="L37">    public SwapOffer(final int offerId, final String offeredSkill, final String note) {</span>
+<span class="pc bpc" id="L38" title="1 of 2 branches missed.">        if (offerId &lt;= 0) {</span>
+<span class="nc" id="L39">            throw new IllegalArgumentException(</span>
+                    &quot;Offer id must be positive but was &quot; + offerId + &quot;.&quot;);
+        }
+<span class="fc" id="L42">        this.offerId = offerId;</span>
+<span class="fc" id="L43">        this.offeredSkill = Validation.requireText(offeredSkill, &quot;Offered skill&quot;);</span>
+<span class="pc bpc" id="L44" title="1 of 2 branches missed.">        this.note = note == null ? &quot;&quot; : note.trim();</span>
+<span class="fc" id="L45">    }</span>
+
+    /**
+     * The tutor takes the offer, so no money changes hands.
+     *
+     * @return true when the offer moved from unanswered to accepted
+     */
+    public boolean accept() {
+<span class="fc bfc" id="L53" title="All 2 branches covered.">        if (answered) {</span>
+<span class="fc" id="L54">            return false;</span>
+        }
+<span class="fc" id="L56">        accepted = true;</span>
+<span class="fc" id="L57">        answered = true;</span>
+<span class="fc" id="L58">        return true;</span>
+    }
+
+    /**
+     * The tutor turns the offer down, so the booking falls back to a paid session.
+     *
+     * @return true when the offer moved from unanswered to rejected
+     */
+    public boolean reject() {
+<span class="fc bfc" id="L67" title="All 2 branches covered.">        if (answered) {</span>
+<span class="fc" id="L68">            return false;</span>
+        }
+<span class="fc" id="L70">        accepted = false;</span>
+<span class="fc" id="L71">        answered = true;</span>
+<span class="fc" id="L72">        return true;</span>
+    }
+
+    /**
+     * Returns the identifier.
+     *
+     * @return the offer id
+     */
+    public int getOfferId() {
+<span class="fc" id="L81">        return offerId;</span>
+    }
+
+    /**
+     * Returns what the learner offers to teach.
+     *
+     * @return the offered skill
+     */
+    public String getOfferedSkill() {
+<span class="fc" id="L90">        return offeredSkill;</span>
+    }
+
+    /**
+     * Returns anything the learner added.
+     *
+     * @return the note, never null
+     */
+    public String getNote() {
+<span class="fc" id="L99">        return note;</span>
+    }
+
+    /**
+     * Reports whether the tutor took the offer.
+     *
+     * @return true when accepted
+     */
+    public boolean isAccepted() {
+<span class="fc" id="L108">        return accepted;</span>
+    }
+
+    /**
+     * Reports whether the tutor has answered.
+     *
+     * @return true when answered either way
+     */
+    public boolean isAnswered() {
+<span class="fc" id="L117">        return answered;</span>
+    }
+
+    /**
+     * Sets the answer when loading from file.
+     *
+     * @param accepted whether the tutor took the offer
+     * @param answered whether the tutor answered at all
+     */
+    public void restore(final boolean accepted, final boolean answered) {
+<span class="fc" id="L127">        this.accepted = accepted;</span>
+<span class="fc" id="L128">        this.answered = answered;</span>
+<span class="fc" id="L129">    }</span>
+
+    @Override
+    public boolean equals(final Object other) {
+<span class="pc bpc" id="L133" title="1 of 2 branches missed.">        if (this == other) {</span>
+<span class="nc" id="L134">            return true;</span>
+        }
+<span class="pc bpc" id="L136" title="1 of 2 branches missed.">        if (!(other instanceof SwapOffer that)) {</span>
+<span class="nc" id="L137">            return false;</span>
+        }
+<span class="pc bpc" id="L139" title="1 of 2 branches missed.">        return offerId == that.offerId;</span>
+    }
+
+    @Override
+    public int hashCode() {
+<span class="fc" id="L144">        return Objects.hash(offerId);</span>
+    }
+
+    @Override
+    public String toString() {
+<span class="pc bpc" id="L149" title="3 of 4 branches missed.">        final String answer = answered ? (accepted ? &quot; (accepted)&quot; : &quot; (rejected)&quot;) : &quot;&quot;;</span>
+<span class="fc" id="L150">        return &quot;Swap: &quot; + offeredSkill + answer;</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.12.202403310830</span></div></body></html>
