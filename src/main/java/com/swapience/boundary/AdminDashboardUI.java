@@ -92,8 +92,16 @@ public class AdminDashboardUI extends JPanel implements ModelListener {
 
         profileTable.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
         disputeTable.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
-        final JSplitPane split = new JSplitPane(JSplitPane.VERTICAL_SPLIT,
-                new JScrollPane(profileTable), new JScrollPane(disputeTable));
+        // Each table carries a title, because the four buttons below act on two
+        // different tables and an administrator should not have to work out which.
+        final JScrollPane profilePane = new JScrollPane(profileTable);
+        profilePane.setBorder(BorderFactory.createTitledBorder("Tutor profiles waiting for a"
+                + " decision"));
+        final JScrollPane disputePane = new JScrollPane(disputeTable);
+        disputePane.setBorder(BorderFactory.createTitledBorder("Open disputes, with the money"
+                + " still held"));
+        final JSplitPane split = new JSplitPane(JSplitPane.VERTICAL_SPLIT, profilePane,
+                disputePane);
         split.setResizeWeight(0.5d);
         add(split, BorderLayout.CENTER);
 

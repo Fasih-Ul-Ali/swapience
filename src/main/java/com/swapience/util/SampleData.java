@@ -52,11 +52,7 @@ public final class SampleData {
                 "242102@students.au.edu.pk", 5, "Creative Technologies");
         final Student hira = register(facade, "Hira Nadeem",
                 "242103@students.au.edu.pk", 3, "Electrical Engineering");
-        // One senior administrator, so the approval queue and the dispute screen can be
-        // reached at all. Without an administrator account the administration tab never
-        // appears, because MainWindow adds it only for an Admin.
-        registerAdmin(facade, "Platform Office", "office@students.au.edu.pk",
-                Admin.LEVEL_SENIOR);
+        seedAdministrator(facade);
 
         final Skill figma = facade.profiles().addSkill("Figma basics", "Design", "Beginner");
         final Skill java = facade.profiles().addSkill("Java for beginners", "Programming",
@@ -100,6 +96,22 @@ public final class SampleData {
         facade.store().saveAll();
         LOG.log(Level.INFO, "Sample data created. Every account uses the password {0}.",
                 SAMPLE_PASSWORD);
+    }
+
+    /**
+     * Opens the one administrator account the sample data needs.
+     *
+     * <p>Without an administrator the administration tab never appears, because
+     * MainWindow adds it only for an {@link Admin}, and the approval queue and the
+     * dispute screen cannot be reached at all.</p>
+     *
+     * @param facade the platform
+     * @throws SwapienceException when the account cannot be opened
+     */
+    private static void seedAdministrator(final SwapienceFacade facade)
+            throws SwapienceException {
+        registerAdmin(facade, "Platform Office", "office@students.au.edu.pk",
+                Admin.LEVEL_SENIOR);
     }
 
     /**
