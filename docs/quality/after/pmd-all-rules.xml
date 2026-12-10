@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<pmd xmlns="http://pmd.sourceforge.net/report/2.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://pmd.sourceforge.net/report/2.0.0 https://pmd.github.io/schema/report_2_0_0.xsd" version="7.8.0" timestamp="2026-12-11T01:09:50.606">
+<pmd xmlns="http://pmd.sourceforge.net/report/2.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://pmd.sourceforge.net/report/2.0.0 https://pmd.github.io/schema/report_2_0_0.xsd" version="7.8.0" timestamp="2026-12-11T01:25:02.714">
 <file name="src/main/java/com/swapience/Main.java">
 <violation beginline="41" endline="41" begincolumn="24" endcolumn="33" rule="AvoidCatchingGenericException" ruleset="Design" package="com.swapience" class="Main" method="main" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.8.0/pmd_rules_java_design.html#avoidcatchinggenericexception" priority="3">
 Avoid catching generic exceptions such as NullPointerException, RuntimeException, Exception in try-catch block
@@ -21,10 +21,10 @@ Overridable method called during object construction: JComponent.setBorder(Borde
 <violation beginline="91" endline="91" begincolumn="9" endcolumn="37" rule="ConstructorCallsOverridableMethod" ruleset="Error Prone" package="com.swapience.boundary" class="AdminDashboardUI" method="AdminDashboardUI" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.8.0/pmd_rules_java_errorprone.html#constructorcallsoverridablemethod" priority="1">
 Overridable method called during object construction: Container.add(Component, Object) 
 </violation>
-<violation beginline="98" endline="98" begincolumn="9" endcolumn="40" rule="ConstructorCallsOverridableMethod" ruleset="Error Prone" package="com.swapience.boundary" class="AdminDashboardUI" method="AdminDashboardUI" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.8.0/pmd_rules_java_errorprone.html#constructorcallsoverridablemethod" priority="1">
+<violation beginline="106" endline="106" begincolumn="9" endcolumn="40" rule="ConstructorCallsOverridableMethod" ruleset="Error Prone" package="com.swapience.boundary" class="AdminDashboardUI" method="AdminDashboardUI" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.8.0/pmd_rules_java_errorprone.html#constructorcallsoverridablemethod" priority="1">
 Overridable method called during object construction: Container.add(Component, Object) 
 </violation>
-<violation beginline="105" endline="105" begincolumn="9" endcolumn="41" rule="ConstructorCallsOverridableMethod" ruleset="Error Prone" package="com.swapience.boundary" class="AdminDashboardUI" method="AdminDashboardUI" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.8.0/pmd_rules_java_errorprone.html#constructorcallsoverridablemethod" priority="1">
+<violation beginline="113" endline="113" begincolumn="9" endcolumn="41" rule="ConstructorCallsOverridableMethod" ruleset="Error Prone" package="com.swapience.boundary" class="AdminDashboardUI" method="AdminDashboardUI" externalInfoUrl="https://docs.pmd-code.org/pmd-doc-7.8.0/pmd_rules_java_errorprone.html#constructorcallsoverridablemethod" priority="1">
 Overridable method called during object construction: Container.add(Component, Object) 
 </violation>
 </file>

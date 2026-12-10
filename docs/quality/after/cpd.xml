@@ -2,13 +2,13 @@
 <pmd-cpd xmlns="https://pmd-code.org/schema/cpd-report"
          xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
          pmdVersion="7.8.0"
-         timestamp="2026-12-11T01:09:49.333433742+05:00"
+         timestamp="2026-12-11T01:25:06.914780725+05:00"
          version="1.0.0"
          xsi:schemaLocation="https://pmd-code.org/schema/cpd-report https://pmd.github.io/schema/cpd-report_1_0_0.xsd">
    <file path="/home/claude/swapience-v2/src/main/java/com/swapience/Main.java"
          totalNumberOfTokens="219"/>
    <file path="/home/claude/swapience-v2/src/main/java/com/swapience/boundary/AdminDashboardUI.java"
-         totalNumberOfTokens="1127"/>
+         totalNumberOfTokens="1163"/>
    <file path="/home/claude/swapience-v2/src/main/java/com/swapience/boundary/BookingUI.java"
          totalNumberOfTokens="1451"/>
    <file path="/home/claude/swapience-v2/src/main/java/com/swapience/boundary/LoginUI.java"
@@ -166,7 +166,7 @@
    <file path="/home/claude/swapience-v2/src/main/java/com/swapience/util/PasswordHasher.java"
          totalNumberOfTokens="475"/>
    <file path="/home/claude/swapience-v2/src/main/java/com/swapience/util/SampleData.java"
-         totalNumberOfTokens="618"/>
+         totalNumberOfTokens="764"/>
    <file path="/home/claude/swapience-v2/src/main/java/com/swapience/util/Validation.java"
          totalNumberOfTokens="215"/>
 </pmd-cpd>

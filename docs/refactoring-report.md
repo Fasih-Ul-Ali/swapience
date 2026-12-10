@@ -41,18 +41,28 @@ than by eye.
 
 | | Before | After |
 |---|---:|---:|
-| Longest method | 57 lines | 48 lines |
-| Methods over 30 lines | 10 | 8 |
 | Longest method in `control/` | 57 lines | 39 lines |
-| Longest method in `repository/` | 54 lines | 22 lines |
-| Methods | 495 | 507 |
-| Lines of Java | 9,344 | 9,808 |
+| Longest method in `repository/` | 54 lines | 25 lines |
+| Methods over 30 lines, `control/` | 5 | 4 |
+| Methods over 30 lines, `repository/` | 1 | 0 |
+| Methods over 30 lines, whole project | 10 | 8 |
+| Methods | 495 | 509 |
+| Lines of Java | 9,344 | 9,865 |
 
-The file grew. Splitting a long method into named steps adds a signature, a Javadoc block
-and a call, so the line count going up is what a successful extraction looks like. The
-number worth watching is the longest method, and the three that remain over forty lines
-are a Swing panel's layout code, the logging setup and the sample data seeder, none of
-which has a decision in it worth separating.
+The two packages that hold the rules are the ones that moved: the longest method in
+`control/` came down from 57 lines to 39, and `repository/` has nothing over thirty lines
+left at all.
+
+Across the whole project the longest method is still 57 lines, because
+`SampleData.seedIfEmpty` grew when the administrator account was added to it and is now
+the longest. That is a list of sample records being created one after another, with no
+decision in it to separate, so splitting it would produce `seedStudents`, `seedProfiles`
+and `seedListings`, each called once from the next, and a reader would have to follow four
+methods to see what the sample data is.
+
+The line count also went up, by about five hundred. Splitting a long method into named
+steps adds a signature, a Javadoc block and a call each time, so a line count rising is
+what a successful extraction looks like rather than a cost.
 
 ### Tests and coverage
 
