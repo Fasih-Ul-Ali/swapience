@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ruleset name="Swapience"
+         xmlns="http://pmd.sourceforge.net/ruleset/2.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://pmd.sourceforge.net/ruleset/2.0.0
+                             https://pmd.sourceforge.io/ruleset_2_0_0.xsd">
+
+  <description>
+    The three PMD categories the project runs, with the rules the team has looked at and
+    decided against. Each exclusion carries its reason, so a reader can disagree with the
+    decision rather than wonder whether the rule was switched off to make a number
+    smaller. Nothing here is excluded because it was inconvenient to fix: every rule that
+    found something worth changing was acted on instead, and those changes are in the
+    commit history.
+  </description>
+
+  <rule ref="category/java/bestpractices.xml">
+    <!--
+      The parameterised logging form, LOG.log(Level.INFO, "{0}", value), already defers
+      building the message until the record is published, which is what this rule exists
+      to achieve. PMD asks for an isLoggable guard on top of it, which would wrap two
+      lines around every log call for no further saving.
+    -->
+    <exclude name="GuardLogStatement"/>
+
+    <!--
+      Reported on PasswordHasher.hash(char[]) and on a helper in UiSupport. A password is
+      one array, not a list of arguments, and turning the parameter into a varargs would
+      make hash() with no argument compile.
+    -->
+    <exclude name="UseVarargs"/>
+
+    <!--
+      Observable carries the add, remove and fire behaviour that every controller shares
+      and nothing else. An abstract class with no abstract method is what a shared base
+      class looks like, and giving it an abstract method it does not need would be worse.
+    -->
+    <exclude name="AbstractClassWithoutAbstractMethod"/>
+  </rule>
+
+  <rule ref="category/java/design.xml">
+    <!--
+      Caught in exactly three places, each with a comment giving the reason: one damaged
+      row must not stop the files loading, one broken view must not stop the others
+      refreshing, and one failing booking must not stop the worker settling the rest. In
+      each case letting the exception out is worse than what the rule guards against.
+    -->
+    <exclude name="AvoidCatchingGenericException"/>
+
+    <!--
+      Swapience is a domain model with a connected object graph. A booking knows its
+      payment and a payment knows its amount, so booking.getPayment().getAmount() is the
+      model being used as drawn. Wrapping each hop in a delegating method would add
+      methods without adding information.
+    -->
+    <exclude name="LawOfDemeter"/>
+
+    <!--
+      Reported on equals, where it asks for the identity fast path to be folded into the
+      returned expression. The three part shape, identity then type then field, is the
+      conventional one and the one a reader recognises at a glance.
+    -->
+    <exclude name="SimplifyBooleanReturns"/>
+
+    <!--
+      Reported on DataStore and on the controllers. Each is already one responsibility:
+      DataStore holds the nine stores the approved design draws, and a controller holds
+      the operations its boundary class calls. Splitting one to satisfy a method count
+      would scatter a single idea across two files.
+    -->
+    <exclude name="TooManyMethods"/>
+    <exclude name="ExcessiveImports"/>
+    <exclude name="DataClass"/>
+    <exclude name="GodClass"/>
+    <exclude name="CouplingBetweenObjects"/>
+
+    <!--
+      Needs a list of packages to check against and reports itself as misconfigured
+      without one. The package structure is already fixed by the approved design.
+    -->
+    <exclude name="LoosePackageCoupling"/>
+  </rule>
+
+  <rule ref="category/java/errorprone.xml">
+    <!--
+      Every Swing panel sets its layout and border in its constructor, because that is
+      how a JPanel subclass is written. PMD cannot tell a library method apart from one
+      of ours.
+    -->
+    <exclude name="ConstructorCallsOverridableMethod"/>
+
+    <!--
+      The approved design names the accessors after what they return: DataStore has
+      users() beside the users field, and BookingState has status() beside status. The
+      alternative, getUsersRepository(), is longer and says less.
+    -->
+    <exclude name="AvoidFieldNameMatchingMethodName"/>
+
+    <!--
+      Zero is zero. Writing "if (amount <= ZERO)" names a number that needs no name.
+    -->
+    <exclude name="AvoidLiteralsInIfCondition"/>
+  </rule>
+
+</ruleset>

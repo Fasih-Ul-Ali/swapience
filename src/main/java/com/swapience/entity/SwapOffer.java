@@ -133,10 +133,10 @@ public class SwapOffer {
         if (this == other) {
             return true;
         }
-        if (!(other instanceof SwapOffer)) {
+        if (!(other instanceof SwapOffer that)) {
             return false;
         }
-        return offerId == ((SwapOffer) other).offerId;
+        return offerId == that.offerId;
     }
 
     @Override

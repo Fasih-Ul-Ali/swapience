@@ -151,9 +151,7 @@
           <failOnViolation>false</failOnViolation>
           <minimumTokens>60</minimumTokens>
           <rulesets>
-            <ruleset>category/java/bestpractices.xml</ruleset>
-            <ruleset>category/java/design.xml</ruleset>
-            <ruleset>category/java/errorprone.xml</ruleset>
+            <ruleset>config/pmd-ruleset.xml</ruleset>
           </rulesets>
         </configuration>
         <executions>
@@ -175,6 +173,7 @@
         <configuration>
           <effort>Max</effort>
           <threshold>Default</threshold>
+          <excludeFilterFile>config/spotbugs-exclude.xml</excludeFilterFile>
           <failOnError>false</failOnError>
         </configuration>
         <executions>

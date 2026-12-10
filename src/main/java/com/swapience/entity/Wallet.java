@@ -168,10 +168,10 @@ public class Wallet {
         if (this == other) {
             return true;
         }
-        if (!(other instanceof Wallet)) {
+        if (!(other instanceof Wallet that)) {
             return false;
         }
-        return walletId == ((Wallet) other).walletId;
+        return walletId == that.walletId;
     }
 
     @Override

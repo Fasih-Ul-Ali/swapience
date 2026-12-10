@@ -228,10 +228,10 @@ public class Payment {
         if (this == other) {
             return true;
         }
-        if (!(other instanceof Payment)) {
+        if (!(other instanceof Payment that)) {
             return false;
         }
-        return paymentId == ((Payment) other).paymentId;
+        return paymentId == that.paymentId;
     }
 
     @Override

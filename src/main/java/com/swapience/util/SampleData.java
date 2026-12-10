@@ -8,6 +8,7 @@ import com.swapience.entity.TutorProfile;
 import com.swapience.exception.SwapienceException;
 import com.swapience.pattern.facade.SwapienceFacade;
 import java.time.LocalDateTime;
+import java.util.logging.Level;
 import java.util.logging.Logger;
 
 /**
@@ -80,7 +81,8 @@ public final class SampleData {
         facade.bookings().createBooking(design, bilal,
                 LocalDateTime.now().plusDays(2).withMinute(0).withSecond(0).withNano(0), null);
 
-        LOG.info("Sample data created. Every account uses the password " + SAMPLE_PASSWORD + ".");
+        LOG.log(Level.INFO, "Sample data created. Every account uses the password {0}.",
+                SAMPLE_PASSWORD);
     }
 
     private static Student register(final SwapienceFacade facade, final String name,

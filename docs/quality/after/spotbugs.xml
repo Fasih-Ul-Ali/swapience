@@ -1,0 +1,163 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<BugCollection version="4.8.6" sequence="0" timestamp="1796933322703" analysisTimestamp="1796933367549" release="">
+  <Project projectName="">
+    <Jar>/tmp/v2</Jar>
+  </Project>
+  <Errors errors="0" missingClasses="0"></Errors>
+  <FindBugsSummary timestamp="Fri, 11 Dec 2026 01:08:42 +0500" total_classes="88" referenced_classes="536" total_bugs="0" total_size="3861" num_packages="14" java_version="21.0.12.1" vm_version="21.0.12.1+1-1-24.04.4-Ubuntu" cpu_seconds="14.02" clock_seconds="7.18" peak_mbytes="304.99" alloc_mbytes="1494.00" gc_seconds="0.24">
+    <PackageStats package="com.swapience" total_bugs="0" total_types="1" total_size="33">
+      <ClassStats class="com.swapience.Main" sourceFile="Main.java" interface="false" size="33" bugs="0"/>
+    </PackageStats>
+    <PackageStats package="com.swapience.boundary" total_bugs="0" total_types="13" total_size="892">
+      <ClassStats class="com.swapience.boundary.AdminDashboardUI" sourceFile="AdminDashboardUI.java" interface="false" size="138" bugs="0"/>
+      <ClassStats class="com.swapience.boundary.BookingUI" sourceFile="BookingUI.java" interface="false" size="172" bugs="0"/>
+      <ClassStats class="com.swapience.boundary.BookingUI$BookingAction" sourceFile="BookingUI.java" interface="true" size="2" bugs="0"/>
+      <ClassStats class="com.swapience.boundary.BookingUI$BookingStep" sourceFile="BookingUI.java" interface="true" size="2" bugs="0"/>
+      <ClassStats class="com.swapience.boundary.LoginUI" sourceFile="LoginUI.java" interface="false" size="51" bugs="0"/>
+      <ClassStats class="com.swapience.boundary.MainWindow" sourceFile="MainWindow.java" interface="false" size="85" bugs="0"/>
+      <ClassStats class="com.swapience.boundary.PaymentUI" sourceFile="PaymentUI.java" interface="false" size="78" bugs="0"/>
+      <ClassStats class="com.swapience.boundary.RegistrationUI" sourceFile="RegistrationUI.java" interface="false" size="61" bugs="0"/>
+      <ClassStats class="com.swapience.boundary.ReviewUI" sourceFile="ReviewUI.java" interface="false" size="40" bugs="0"/>
+      <ClassStats class="com.swapience.boundary.SearchUI" sourceFile="SearchUI.java" interface="false" size="93" bugs="0"/>
+      <ClassStats class="com.swapience.boundary.TutorDashboardUI" sourceFile="TutorDashboardUI.java" interface="false" size="138" bugs="0"/>
+      <ClassStats class="com.swapience.boundary.UiSupport" sourceFile="UiSupport.java" interface="false" size="26" bugs="0"/>
+      <ClassStats class="com.swapience.boundary.UiSupport$1" sourceFile="UiSupport.java" interface="false" size="6" bugs="0"/>
+    </PackageStats>
+    <PackageStats package="com.swapience.control" total_bugs="0" total_types="9" total_size="696">
+      <ClassStats class="com.swapience.control.AuthController" sourceFile="AuthController.java" interface="false" size="68" bugs="0"/>
+      <ClassStats class="com.swapience.control.AutoConfirmWorker" sourceFile="AutoConfirmWorker.java" interface="false" size="84" bugs="0"/>
+      <ClassStats class="com.swapience.control.AutoConfirmWorker$SettlementAction" sourceFile="AutoConfirmWorker.java" interface="true" size="2" bugs="0"/>
+      <ClassStats class="com.swapience.control.BookingController" sourceFile="BookingController.java" interface="false" size="176" bugs="0"/>
+      <ClassStats class="com.swapience.control.NotificationService" sourceFile="NotificationService.java" interface="false" size="26" bugs="0"/>
+      <ClassStats class="com.swapience.control.PaymentController" sourceFile="PaymentController.java" interface="false" size="152" bugs="0"/>
+      <ClassStats class="com.swapience.control.ProfileController" sourceFile="ProfileController.java" interface="false" size="63" bugs="0"/>
+      <ClassStats class="com.swapience.control.ReviewController" sourceFile="ReviewController.java" interface="false" size="54" bugs="0"/>
+      <ClassStats class="com.swapience.control.SearchController" sourceFile="SearchController.java" interface="false" size="71" bugs="0"/>
+    </PackageStats>
+    <PackageStats package="com.swapience.entity" total_bugs="0" total_types="14" total_size="834">
+      <ClassStats class="com.swapience.entity.Admin" sourceFile="Admin.java" interface="false" size="20" bugs="0"/>
+      <ClassStats class="com.swapience.entity.Booking" sourceFile="Booking.java" interface="false" size="117" bugs="0"/>
+      <ClassStats class="com.swapience.entity.BookingStatus" sourceFile="BookingStatus.java" interface="false" size="24" bugs="0"/>
+      <ClassStats class="com.swapience.entity.Notification" sourceFile="Notification.java" interface="false" size="41" bugs="0"/>
+      <ClassStats class="com.swapience.entity.Payment" sourceFile="Payment.java" interface="false" size="83" bugs="0"/>
+      <ClassStats class="com.swapience.entity.ProfileData" sourceFile="ProfileData.java" interface="false" size="24" bugs="0"/>
+      <ClassStats class="com.swapience.entity.Review" sourceFile="Review.java" interface="false" size="54" bugs="0"/>
+      <ClassStats class="com.swapience.entity.SessionListing" sourceFile="SessionListing.java" interface="false" size="86" bugs="0"/>
+      <ClassStats class="com.swapience.entity.Skill" sourceFile="Skill.java" interface="false" size="32" bugs="0"/>
+      <ClassStats class="com.swapience.entity.Student" sourceFile="Student.java" interface="false" size="46" bugs="0"/>
+      <ClassStats class="com.swapience.entity.SwapOffer" sourceFile="SwapOffer.java" interface="false" size="51" bugs="0"/>
+      <ClassStats class="com.swapience.entity.TutorProfile" sourceFile="TutorProfile.java" interface="false" size="113" bugs="0"/>
+      <ClassStats class="com.swapience.entity.User" sourceFile="User.java" interface="false" size="78" bugs="0"/>
+      <ClassStats class="com.swapience.entity.Wallet" sourceFile="Wallet.java" interface="false" size="65" bugs="0"/>
+    </PackageStats>
+    <PackageStats package="com.swapience.exception" total_bugs="0" total_types="6" total_size="42">
+      <ClassStats class="com.swapience.exception.DisputeException" sourceFile="DisputeException.java" interface="false" size="5" bugs="0"/>
+      <ClassStats class="com.swapience.exception.IllegalBookingStateException" sourceFile="IllegalBookingStateException.java" interface="false" size="5" bugs="0"/>
+      <ClassStats class="com.swapience.exception.InsufficientBalanceException" sourceFile="InsufficientBalanceException.java" interface="false" size="14" bugs="0"/>
+      <ClassStats class="com.swapience.exception.InvalidEmailDomainException" sourceFile="InvalidEmailDomainException.java" interface="false" size="5" bugs="0"/>
+      <ClassStats class="com.swapience.exception.SlotUnavailableException" sourceFile="SlotUnavailableException.java" interface="false" size="5" bugs="0"/>
+      <ClassStats class="com.swapience.exception.SwapienceException" sourceFile="SwapienceException.java" interface="false" size="8" bugs="0"/>
+    </PackageStats>
+    <PackageStats package="com.swapience.pattern.adapter" total_bugs="0" total_types="5" total_size="111">
+      <ClassStats class="com.swapience.pattern.adapter.DemoPaymentGateway" sourceFile="DemoPaymentGateway.java" interface="false" size="26" bugs="0"/>
+      <ClassStats class="com.swapience.pattern.adapter.GatewayResult" sourceFile="GatewayResult.java" interface="false" size="22" bugs="0"/>
+      <ClassStats class="com.swapience.pattern.adapter.JazzCashGateway" sourceFile="JazzCashGateway.java" interface="false" size="33" bugs="0"/>
+      <ClassStats class="com.swapience.pattern.adapter.JazzCashMerchantApi" sourceFile="JazzCashMerchantApi.java" interface="false" size="25" bugs="0"/>
+      <ClassStats class="com.swapience.pattern.adapter.PaymentGateway" sourceFile="PaymentGateway.java" interface="true" size="5" bugs="0"/>
+    </PackageStats>
+    <PackageStats package="com.swapience.pattern.facade" total_bugs="0" total_types="1" total_size="71">
+      <ClassStats class="com.swapience.pattern.facade.SwapienceFacade" sourceFile="SwapienceFacade.java" interface="false" size="71" bugs="0"/>
+    </PackageStats>
+    <PackageStats package="com.swapience.pattern.factory" total_bugs="0" total_types="1" total_size="16">
+      <ClassStats class="com.swapience.pattern.factory.PaymentFactory" sourceFile="PaymentFactory.java" interface="false" size="16" bugs="0"/>
+    </PackageStats>
+    <PackageStats package="com.swapience.pattern.observer" total_bugs="0" total_types="4" total_size="67">
+      <ClassStats class="com.swapience.pattern.observer.ModelEvent" sourceFile="ModelEvent.java" interface="false" size="18" bugs="0"/>
+      <ClassStats class="com.swapience.pattern.observer.ModelEventType" sourceFile="ModelEventType.java" interface="false" size="20" bugs="0"/>
+      <ClassStats class="com.swapience.pattern.observer.ModelListener" sourceFile="ModelListener.java" interface="true" size="2" bugs="0"/>
+      <ClassStats class="com.swapience.pattern.observer.Observable" sourceFile="Observable.java" interface="false" size="27" bugs="0"/>
+    </PackageStats>
+    <PackageStats package="com.swapience.pattern.singleton" total_bugs="0" total_types="2" total_size="62">
+      <ClassStats class="com.swapience.pattern.singleton.AppConfig" sourceFile="AppConfig.java" interface="false" size="55" bugs="0"/>
+      <ClassStats class="com.swapience.pattern.singleton.AppConfig$Holder" sourceFile="AppConfig.java" interface="false" size="7" bugs="0"/>
+    </PackageStats>
+    <PackageStats package="com.swapience.pattern.state" total_bugs="0" total_types="8" total_size="124">
+      <ClassStats class="com.swapience.pattern.state.AwaitingConfirmationState" sourceFile="AwaitingConfirmationState.java" interface="false" size="13" bugs="0"/>
+      <ClassStats class="com.swapience.pattern.state.BookingState" sourceFile="BookingState.java" interface="false" size="28" bugs="0"/>
+      <ClassStats class="com.swapience.pattern.state.BookingStates" sourceFile="BookingStates.java" interface="false" size="21" bugs="0"/>
+      <ClassStats class="com.swapience.pattern.state.ClosedState" sourceFile="ClosedState.java" interface="false" size="10" bugs="0"/>
+      <ClassStats class="com.swapience.pattern.state.ConfirmedState" sourceFile="ConfirmedState.java" interface="false" size="16" bugs="0"/>
+      <ClassStats class="com.swapience.pattern.state.DisputedState" sourceFile="DisputedState.java" interface="false" size="11" bugs="0"/>
+      <ClassStats class="com.swapience.pattern.state.InProgressState" sourceFile="InProgressState.java" interface="false" size="11" bugs="0"/>
+      <ClassStats class="com.swapience.pattern.state.PendingState" sourceFile="PendingState.java" interface="false" size="14" bugs="0"/>
+    </PackageStats>
+    <PackageStats package="com.swapience.pattern.strategy" total_bugs="0" total_types="4" total_size="34">
+      <ClassStats class="com.swapience.pattern.strategy.FullRefundPolicy" sourceFile="FullRefundPolicy.java" interface="false" size="7" bugs="0"/>
+      <ClassStats class="com.swapience.pattern.strategy.NoRefundPolicy" sourceFile="NoRefundPolicy.java" interface="false" size="7" bugs="0"/>
+      <ClassStats class="com.swapience.pattern.strategy.RefundPolicy" sourceFile="RefundPolicy.java" interface="true" size="3" bugs="0"/>
+      <ClassStats class="com.swapience.pattern.strategy.RefundPolicySelector" sourceFile="RefundPolicySelector.java" interface="false" size="17" bugs="0"/>
+    </PackageStats>
+    <PackageStats package="com.swapience.repository" total_bugs="0" total_types="12" total_size="645">
+      <ClassStats class="com.swapience.repository.BookingRepository" sourceFile="BookingRepository.java" interface="false" size="54" bugs="0"/>
+      <ClassStats class="com.swapience.repository.CsvRepository" sourceFile="CsvRepository.java" interface="false" size="62" bugs="0"/>
+      <ClassStats class="com.swapience.repository.DataStore" sourceFile="DataStore.java" interface="false" size="200" bugs="0"/>
+      <ClassStats class="com.swapience.repository.NotificationRepository" sourceFile="NotificationRepository.java" interface="false" size="34" bugs="0"/>
+      <ClassStats class="com.swapience.repository.PaymentRepository" sourceFile="PaymentRepository.java" interface="false" size="42" bugs="0"/>
+      <ClassStats class="com.swapience.repository.Repository" sourceFile="Repository.java" interface="true" size="6" bugs="0"/>
+      <ClassStats class="com.swapience.repository.ReviewRepository" sourceFile="ReviewRepository.java" interface="false" size="32" bugs="0"/>
+      <ClassStats class="com.swapience.repository.SessionListingRepository" sourceFile="SessionListingRepository.java" interface="false" size="38" bugs="0"/>
+      <ClassStats class="com.swapience.repository.SkillRepository" sourceFile="SkillRepository.java" interface="false" size="30" bugs="0"/>
+      <ClassStats class="com.swapience.repository.SwapOfferRepository" sourceFile="SwapOfferRepository.java" interface="false" size="38" bugs="0"/>
+      <ClassStats class="com.swapience.repository.TutorProfileRepository" sourceFile="TutorProfileRepository.java" interface="false" size="43" bugs="0"/>
+      <ClassStats class="com.swapience.repository.UserRepository" sourceFile="UserRepository.java" interface="false" size="66" bugs="0"/>
+    </PackageStats>
+    <PackageStats package="com.swapience.util" total_bugs="0" total_types="8" total_size="234">
+      <ClassStats class="com.swapience.util.CsvUtil" sourceFile="CsvUtil.java" interface="false" size="46" bugs="0"/>
+      <ClassStats class="com.swapience.util.IdGenerator" sourceFile="IdGenerator.java" interface="false" size="13" bugs="0"/>
+      <ClassStats class="com.swapience.util.LoggingConfig" sourceFile="LoggingConfig.java" interface="false" size="36" bugs="0"/>
+      <ClassStats class="com.swapience.util.LoggingConfig$1" sourceFile="LoggingConfig.java" interface="false" size="9" bugs="0"/>
+      <ClassStats class="com.swapience.util.Money" sourceFile="Money.java" interface="false" size="12" bugs="0"/>
+      <ClassStats class="com.swapience.util.PasswordHasher" sourceFile="PasswordHasher.java" interface="false" size="47" bugs="0"/>
+      <ClassStats class="com.swapience.util.SampleData" sourceFile="SampleData.java" interface="false" size="49" bugs="0"/>
+      <ClassStats class="com.swapience.util.Validation" sourceFile="Validation.java" interface="false" size="22" bugs="0"/>
+    </PackageStats>
+    <FindBugsProfile>
+      <ClassProfile name="edu.umd.cs.findbugs.classfile.engine.ClassInfoAnalysisEngine" totalMilliseconds="675" invocations="2382" avgMicrosecondsPerInvocation="283" maxMicrosecondsPerInvocation="15063" standardDeviationMicrosecondsPerInvocation="766"/>
+      <ClassProfile name="edu.umd.cs.findbugs.detect.FindNoSideEffectMethods" totalMilliseconds="425" invocations="536" avgMicrosecondsPerInvocation="793" maxMicrosecondsPerInvocation="26920" standardDeviationMicrosecondsPerInvocation="1955"/>
+      <ClassProfile name="edu.umd.cs.findbugs.detect.FieldItemSummary" totalMilliseconds="390" invocations="536" avgMicrosecondsPerInvocation="727" maxMicrosecondsPerInvocation="18450" standardDeviationMicrosecondsPerInvocation="1526"/>
+      <ClassProfile name="edu.umd.cs.findbugs.OpcodeStack$JumpInfoFactory" totalMilliseconds="244" invocations="1767" avgMicrosecondsPerInvocation="138" maxMicrosecondsPerInvocation="10033" standardDeviationMicrosecondsPerInvocation="413"/>
+      <ClassProfile name="edu.umd.cs.findbugs.classfile.engine.bcel.IsNullValueDataflowFactory" totalMilliseconds="243" invocations="751" avgMicrosecondsPerInvocation="323" maxMicrosecondsPerInvocation="8951" standardDeviationMicrosecondsPerInvocation="878"/>
+      <ClassProfile name="edu.umd.cs.findbugs.ba.npe.NullDerefAndRedundantComparisonFinder" totalMilliseconds="241" invocations="724" avgMicrosecondsPerInvocation="333" maxMicrosecondsPerInvocation="26015" standardDeviationMicrosecondsPerInvocation="1393"/>
+      <ClassProfile name="edu.umd.cs.findbugs.classfile.engine.bcel.JavaClassAnalysisEngine" totalMilliseconds="193" invocations="653" avgMicrosecondsPerInvocation="296" maxMicrosecondsPerInvocation="30654" standardDeviationMicrosecondsPerInvocation="1756"/>
+      <ClassProfile name="edu.umd.cs.findbugs.classfile.engine.ClassDataAnalysisEngine" totalMilliseconds="190" invocations="2390" avgMicrosecondsPerInvocation="79" maxMicrosecondsPerInvocation="4858" standardDeviationMicrosecondsPerInvocation="229"/>
+      <ClassProfile name="edu.umd.cs.findbugs.classfile.engine.bcel.TypeDataflowFactory" totalMilliseconds="179" invocations="773" avgMicrosecondsPerInvocation="232" maxMicrosecondsPerInvocation="27413" standardDeviationMicrosecondsPerInvocation="1094"/>
+      <ClassProfile name="edu.umd.cs.findbugs.classfile.engine.bcel.ValueNumberDataflowFactory" totalMilliseconds="173" invocations="789" avgMicrosecondsPerInvocation="219" maxMicrosecondsPerInvocation="14681" standardDeviationMicrosecondsPerInvocation="745"/>
+      <ClassProfile name="edu.umd.cs.findbugs.classfile.engine.bcel.UnconditionalValueDerefDataflowFactory" totalMilliseconds="162" invocations="751" avgMicrosecondsPerInvocation="217" maxMicrosecondsPerInvocation="13961" standardDeviationMicrosecondsPerInvocation="715"/>
+      <ClassProfile name="edu.umd.cs.findbugs.classfile.engine.bcel.CFGFactory" totalMilliseconds="155" invocations="751" avgMicrosecondsPerInvocation="207" maxMicrosecondsPerInvocation="9102" standardDeviationMicrosecondsPerInvocation="654"/>
+      <ClassProfile name="edu.umd.cs.findbugs.detect.NoteDirectlyRelevantTypeQualifiers" totalMilliseconds="144" invocations="536" avgMicrosecondsPerInvocation="270" maxMicrosecondsPerInvocation="25173" standardDeviationMicrosecondsPerInvocation="1147"/>
+      <ClassProfile name="edu.umd.cs.findbugs.util.TopologicalSort" totalMilliseconds="125" invocations="2310" avgMicrosecondsPerInvocation="54" maxMicrosecondsPerInvocation="15769" standardDeviationMicrosecondsPerInvocation="406"/>
+      <ClassProfile name="edu.umd.cs.findbugs.detect.BuildObligationPolicyDatabase" totalMilliseconds="120" invocations="536" avgMicrosecondsPerInvocation="224" maxMicrosecondsPerInvocation="29899" standardDeviationMicrosecondsPerInvocation="1334"/>
+      <ClassProfile name="edu.umd.cs.findbugs.detect.FindRefComparison$SpecialTypeAnalysis" totalMilliseconds="115" invocations="564" avgMicrosecondsPerInvocation="205" maxMicrosecondsPerInvocation="5627" standardDeviationMicrosecondsPerInvocation="560"/>
+      <ClassProfile name="edu.umd.cs.findbugs.classfile.engine.bcel.MethodGenFactory" totalMilliseconds="111" invocations="772" avgMicrosecondsPerInvocation="144" maxMicrosecondsPerInvocation="51361" standardDeviationMicrosecondsPerInvocation="1869"/>
+      <ClassProfile name="edu.umd.cs.findbugs.detect.ExplicitSerialization" totalMilliseconds="99" invocations="536" avgMicrosecondsPerInvocation="185" maxMicrosecondsPerInvocation="16000" standardDeviationMicrosecondsPerInvocation="1146"/>
+      <ClassProfile name="edu.umd.cs.findbugs.detect.FunctionsThatMightBeMistakenForProcedures" totalMilliseconds="97" invocations="536" avgMicrosecondsPerInvocation="182" maxMicrosecondsPerInvocation="4845" standardDeviationMicrosecondsPerInvocation="478"/>
+      <ClassProfile name="edu.umd.cs.findbugs.detect.CalledMethods" totalMilliseconds="85" invocations="536" avgMicrosecondsPerInvocation="159" maxMicrosecondsPerInvocation="4135" standardDeviationMicrosecondsPerInvocation="357"/>
+      <ClassProfile name="edu.umd.cs.findbugs.detect.EqualsOperandShouldHaveClassCompatibleWithThis" totalMilliseconds="82" invocations="536" avgMicrosecondsPerInvocation="154" maxMicrosecondsPerInvocation="35780" standardDeviationMicrosecondsPerInvocation="1551"/>
+      <ClassProfile name="edu.umd.cs.findbugs.classfile.engine.bcel.ConstantDataflowFactory" totalMilliseconds="80" invocations="751" avgMicrosecondsPerInvocation="107" maxMicrosecondsPerInvocation="28884" standardDeviationMicrosecondsPerInvocation="1089"/>
+      <ClassProfile name="edu.umd.cs.findbugs.detect.OverridingEqualsNotSymmetrical" totalMilliseconds="80" invocations="536" avgMicrosecondsPerInvocation="149" maxMicrosecondsPerInvocation="6747" standardDeviationMicrosecondsPerInvocation="413"/>
+      <ClassProfile name="edu.umd.cs.findbugs.detect.ConstructorThrow" totalMilliseconds="78" invocations="88" avgMicrosecondsPerInvocation="893" maxMicrosecondsPerInvocation="6128" standardDeviationMicrosecondsPerInvocation="1379"/>
+      <ClassProfile name="edu.umd.cs.findbugs.detect.BuildStringPassthruGraph" totalMilliseconds="67" invocations="536" avgMicrosecondsPerInvocation="126" maxMicrosecondsPerInvocation="8097" standardDeviationMicrosecondsPerInvocation="482"/>
+      <ClassProfile name="edu.umd.cs.findbugs.detect.UnreadFields" totalMilliseconds="60" invocations="88" avgMicrosecondsPerInvocation="682" maxMicrosecondsPerInvocation="4987" standardDeviationMicrosecondsPerInvocation="1114"/>
+      <ClassProfile name="edu.umd.cs.findbugs.detect.ReflectiveClasses" totalMilliseconds="57" invocations="536" avgMicrosecondsPerInvocation="107" maxMicrosecondsPerInvocation="3639" standardDeviationMicrosecondsPerInvocation="262"/>
+      <ClassProfile name="edu.umd.cs.findbugs.detect.LoadOfKnownNullValue" totalMilliseconds="57" invocations="88" avgMicrosecondsPerInvocation="651" maxMicrosecondsPerInvocation="5761" standardDeviationMicrosecondsPerInvocation="1242"/>
+      <ClassProfile name="edu.umd.cs.findbugs.detect.FindOpenStream" totalMilliseconds="52" invocations="88" avgMicrosecondsPerInvocation="601" maxMicrosecondsPerInvocation="11293" standardDeviationMicrosecondsPerInvocation="1733"/>
+      <ClassProfile name="edu.umd.cs.findbugs.ba.npe.TypeQualifierNullnessAnnotationDatabase" totalMilliseconds="46" invocations="10645" avgMicrosecondsPerInvocation="4" maxMicrosecondsPerInvocation="4092" standardDeviationMicrosecondsPerInvocation="69"/>
+      <ClassProfile name="edu.umd.cs.findbugs.detect.FindInconsistentSync2" totalMilliseconds="42" invocations="88" avgMicrosecondsPerInvocation="481" maxMicrosecondsPerInvocation="4689" standardDeviationMicrosecondsPerInvocation="858"/>
+      <ClassProfile name="edu.umd.cs.findbugs.detect.CheckRelaxingNullnessAnnotation" totalMilliseconds="40" invocations="88" avgMicrosecondsPerInvocation="462" maxMicrosecondsPerInvocation="4661" standardDeviationMicrosecondsPerInvocation="928"/>
+      <ClassProfile name="edu.umd.cs.findbugs.detect.FindNullDeref" totalMilliseconds="40" invocations="88" avgMicrosecondsPerInvocation="462" maxMicrosecondsPerInvocation="16567" standardDeviationMicrosecondsPerInvocation="1854"/>
+    </FindBugsProfile>
+  </FindBugsSummary>
+  <ClassFeatures></ClassFeatures>
+  <History></History>
+</BugCollection>

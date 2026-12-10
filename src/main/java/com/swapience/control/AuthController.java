@@ -35,7 +35,7 @@ public class AuthController extends Observable {
     private final NotificationService notifications;
 
     /** The user currently signed in, or null. */
-    private User signedIn;
+    private Optional<User> signedIn = Optional.empty();
 
     /**
      * Creates the controller.
@@ -107,10 +107,11 @@ public class AuthController extends Observable {
             throw new SwapienceException(
                     "That email and password do not match a verified account.");
         }
-        signedIn = found.get();
-        LOG.log(Level.INFO, "{0} signed in.", signedIn.getEmail());
-        fireEvent(new ModelEvent(ModelEventType.SESSION_CHANGED, signedIn, "Signed in."));
-        return signedIn;
+        final User user = found.get();
+        signedIn = Optional.of(user);
+        LOG.log(Level.INFO, "{0} signed in.", user.getEmail());
+        fireEvent(new ModelEvent(ModelEventType.SESSION_CHANGED, user, "Signed in."));
+        return user;
     }
 
     /**
@@ -134,11 +135,11 @@ public class AuthController extends Observable {
 
     /** Signs the current user out. */
     public void logout() {
-        if (signedIn != null) {
-            signedIn.logout();
-            LOG.log(Level.INFO, "{0} signed out.", signedIn.getEmail());
-        }
-        signedIn = null;
+        signedIn.ifPresent(user -> {
+            user.logout();
+            LOG.log(Level.INFO, "{0} signed out.", user.getEmail());
+        });
+        signedIn = Optional.empty();
         fireEvent(new ModelEvent(ModelEventType.SESSION_CHANGED, null, "Signed out."));
     }
 
@@ -148,7 +149,7 @@ public class AuthController extends Observable {
      * @return the user, or empty when nobody is signed in
      */
     public Optional<User> currentUser() {
-        return Optional.ofNullable(signedIn);
+        return signedIn;
     }
 
     private String rollNumberFrom(final String address) {

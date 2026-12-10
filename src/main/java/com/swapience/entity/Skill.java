@@ -83,10 +83,10 @@ public class Skill {
         if (this == other) {
             return true;
         }
-        if (!(other instanceof Skill)) {
+        if (!(other instanceof Skill that)) {
             return false;
         }
-        return skillId == ((Skill) other).skillId;
+        return skillId == that.skillId;
     }
 
     @Override

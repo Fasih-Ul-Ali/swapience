@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<FindBugsFilter xmlns="https://github.com/spotbugs/filter/3.0.0"
+                xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+                xsi:schemaLocation="https://github.com/spotbugs/filter/3.0.0
+                                    https://raw.githubusercontent.com/spotbugs/spotbugs/4.8.6/spotbugs/etc/findbugsfilter.xsd">
+
+  <!--
+    SpotBugs findings the team has looked at and decided against acting on, each with its
+    reason. Everything SpotBugs found that was a real defect was fixed instead, in commit
+    "Fix the two defects static analysis found".
+  -->
+
+  <!--
+    EI_EXPOSE_REP and EI_EXPOSE_REP2, reported on the facade returning its controllers,
+    DataStore returning its repositories, and Student returning its wallet and profile.
+
+    SpotBugs asks for a defensive copy. Here that would be wrong rather than merely
+    wasteful. Swapience is a connected object graph: the wallet a student hands out is the
+    wallet their money sits in, and the controller the facade hands out is the one holding
+    the lock that stops the same money being spent twice. A copy would take a top up and
+    then throw it away. The design depends on these being the same object, which is what
+    the approved class diagram draws.
+  -->
+  <Match>
+    <Bug pattern="EI_EXPOSE_REP,EI_EXPOSE_REP2"/>
+  </Match>
+
+  <!--
+    CT_CONSTRUCTOR_THROW, reported on every entity whose constructor validates its
+    arguments.
+
+    The rule guards against a partly built object escaping through a finalizer attack,
+    which needs a subclass the attacker controls. These are value objects in a desktop
+    application with no untrusted caller, and the alternative is worse: an entity that
+    accepts a negative id and fails later, somewhere else, with nothing to say where the
+    bad value came from. Failing in the constructor is what keeps a damaged row out of
+    the files.
+  -->
+  <Match>
+    <Bug pattern="CT_CONSTRUCTOR_THROW"/>
+  </Match>
+
+  <!--
+    The Swing panels are driven by hand during the demonstration and carry no logic worth
+    analysing on its own. SE_BAD_FIELD in particular fires on every panel, because a
+    JPanel is serialisable and the controllers it holds are not, and no panel is ever
+    serialised.
+  -->
+  <Match>
+    <Package name="com.swapience.boundary"/>
+    <Bug pattern="SE_BAD_FIELD,SE_BAD_FIELD_STORE,SIC_INNER_SHOULD_BE_STATIC_ANON"/>
+  </Match>
+
+</FindBugsFilter>

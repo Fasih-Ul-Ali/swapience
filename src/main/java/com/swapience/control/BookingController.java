@@ -46,6 +46,9 @@ public class BookingController extends Observable {
      */
     private static final int HOURS_IN_A_WEEK = 24 * 7;
 
+    /** What a missing booking is called in the message the caller sees. */
+    private static final String BOOKING = "Booking";
+
     /** Every store. */
     private final DataStore store;
 
@@ -167,10 +170,42 @@ public class BookingController extends Observable {
         Validation.requireNotNull(l, "Listing");
         Validation.requireNotNull(st, "Learner");
         Validation.requireNotNull(scheduledAt, "Start time");
+        checkListingCanBeBooked(l, swapSkill);
+        checkLearnerCanBook(l, st, scheduledAt);
+    }
 
+    /**
+     * Checks what has to be true of the listing itself.
+     *
+     * @param l         the listing being booked
+     * @param swapSkill what the learner offers to teach in return, or null to pay
+     * @throws SwapienceException when the listing cannot take this booking
+     */
+    private void checkListingCanBeBooked(final SessionListing l, final String swapSkill)
+            throws SwapienceException {
         if (!l.isActive()) {
             throw new SwapienceException("That listing is no longer available.");
         }
+        if (l.getPrice() < config.getMinimumPrice()) {
+            throw new SwapienceException("The smallest session the platform allows is PKR "
+                    + config.getMinimumPrice() + ".");
+        }
+        if (swapSkill != null && !l.isAcceptsSwap()) {
+            throw new SwapienceException("This tutor does not accept a skill swap.");
+        }
+    }
+
+    /**
+     * Checks what has to be true of the learner and of the slot they chose.
+     *
+     * @param l           the listing being booked
+     * @param st          the learner
+     * @param scheduledAt when the session should start
+     * @throws SlotUnavailableException when the slot is already taken
+     * @throws SwapienceException       when the learner may not book this listing
+     */
+    private void checkLearnerCanBook(final SessionListing l, final Student st,
+                                     final LocalDateTime scheduledAt) throws SwapienceException {
         if (!st.isVerified()) {
             throw new SwapienceException("Verify your email before booking a session.");
         }
@@ -179,13 +214,6 @@ public class BookingController extends Observable {
         }
         if (!scheduledAt.isAfter(LocalDateTime.now())) {
             throw new SwapienceException("Choose a time in the future.");
-        }
-        if (l.getPrice() < config.getMinimumPrice()) {
-            throw new SwapienceException("The smallest session the platform allows is PKR "
-                    + config.getMinimumPrice() + ".");
-        }
-        if (swapSkill != null && !l.isAcceptsSwap()) {
-            throw new SwapienceException("This tutor does not accept a skill swap.");
         }
         if (!l.isAvailable(scheduledAt)) {
             throw new SlotUnavailableException(scheduledAt);
@@ -203,6 +231,16 @@ public class BookingController extends Observable {
         booking.setSwapOffer(offer);
         store.swapOffers().save(offer);
         store.swapOffers().link(offer.getOfferId(), booking.getBookingId());
+    }
+
+    /**
+     * Returns how a booking is named in a message shown to a student.
+     *
+     * @param b the booking
+     * @return the label, for example "Session 14"
+     */
+    private static String sessionLabel(final Booking b) {
+        return "Session " + b.getBookingId();
     }
 
     /**
@@ -234,7 +272,7 @@ public class BookingController extends Observable {
      * @throws SwapienceException when the move does not belong to the current state
      */
     public boolean completeSession(final Booking b) throws SwapienceException {
-        Validation.requireNotNull(b, "Booking");
+        Validation.requireNotNull(b, BOOKING);
         advance(b, BookingStates.of(b.getStatus()).markComplete(b));
         store.bookings().save(b);
         LOG.log(Level.INFO, "Booking {0} marked delivered by the tutor.", b.getBookingId());
@@ -254,7 +292,7 @@ public class BookingController extends Observable {
      * @throws SwapienceException when the move does not belong to the current state
      */
     public boolean startSession(final Booking b) throws SwapienceException {
-        Validation.requireNotNull(b, "Booking");
+        Validation.requireNotNull(b, BOOKING);
         advance(b, BookingStates.of(b.getStatus()).sessionStarted(b));
         store.bookings().save(b);
         fireEvent(new ModelEvent(ModelEventType.BOOKING_CHANGED, b, "The session has started."));
@@ -294,7 +332,7 @@ public class BookingController extends Observable {
      */
     public boolean cancelBooking(final Booking b, final int userId, final String reason)
             throws SwapienceException {
-        Validation.requireNotNull(b, "Booking");
+        Validation.requireNotNull(b, BOOKING);
         if (b.getLearnerId() != userId && b.getTutorId() != userId) {
             throw new SwapienceException("Only the learner or the tutor can cancel this session.");
         }
@@ -313,7 +351,7 @@ public class BookingController extends Observable {
         LOG.log(Level.INFO, "Booking {0} cancelled, {1}.",
                 new Object[]{b.getBookingId(), policy.describe()});
         learnerStudent(b).ifPresent(st -> notifications.send(st,
-                "Session " + b.getBookingId() + " was cancelled, " + policy.describe() + "."));
+                sessionLabel(b) + " was cancelled, " + policy.describe() + "."));
         fireEvent(new ModelEvent(ModelEventType.BOOKING_CHANGED, b,
                 "Cancelled, " + policy.describe() + "."));
         return true;
@@ -328,7 +366,7 @@ public class BookingController extends Observable {
      * @throws SwapienceException when the move does not belong to the current state
      */
     public boolean raiseDispute(final Booking b, final String reason) throws SwapienceException {
-        Validation.requireNotNull(b, "Booking");
+        Validation.requireNotNull(b, BOOKING);
         if (reason == null || reason.trim().isEmpty()) {
             throw new DisputeException("Say what went wrong so an administrator can judge it.");
         }
@@ -337,8 +375,7 @@ public class BookingController extends Observable {
         LOG.log(Level.WARNING, "Booking {0} was disputed: {1}",
                 new Object[]{b.getBookingId(), reason});
         tutorStudent(b).ifPresent(t -> notifications.send(t,
-                "Session " + b.getBookingId()
-                        + " has been disputed and is with an administrator."));
+                sessionLabel(b) + " has been disputed and is with an administrator."));
         fireEvent(new ModelEvent(ModelEventType.BOOKING_CHANGED, b, "Sent to an administrator."));
         return true;
     }
@@ -353,7 +390,7 @@ public class BookingController extends Observable {
      */
     public boolean resolveDispute(final Booking b, final boolean tutorAtFault)
             throws SwapienceException {
-        Validation.requireNotNull(b, "Booking");
+        Validation.requireNotNull(b, BOOKING);
         return settle(b, BookingStates.of(b.getStatus()).resolveDispute(b, tutorAtFault),
                 tutorAtFault);
     }
@@ -379,7 +416,7 @@ public class BookingController extends Observable {
 
     private boolean settle(final Booking b, final BookingStatus next, final boolean refund)
             throws SwapienceException {
-        Validation.requireNotNull(b, "Booking");
+        Validation.requireNotNull(b, BOOKING);
         if (refund) {
             payments.processRefund(b);
         } else {

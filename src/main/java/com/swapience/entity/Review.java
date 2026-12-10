@@ -151,10 +151,10 @@ public class Review {
         if (this == other) {
             return true;
         }
-        if (!(other instanceof Review)) {
+        if (!(other instanceof Review that)) {
             return false;
         }
-        return reviewId == ((Review) other).reviewId;
+        return reviewId == that.reviewId;
     }
 
     @Override

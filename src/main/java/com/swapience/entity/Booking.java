@@ -370,10 +370,10 @@ public class Booking {
         if (this == other) {
             return true;
         }
-        if (!(other instanceof Booking)) {
+        if (!(other instanceof Booking that)) {
             return false;
         }
-        return bookingId == ((Booking) other).bookingId;
+        return bookingId == that.bookingId;
     }
 
     @Override

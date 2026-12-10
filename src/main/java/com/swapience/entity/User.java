@@ -230,10 +230,10 @@ public abstract class User {
         if (this == other) {
             return true;
         }
-        if (!(other instanceof User)) {
+        if (!(other instanceof User that)) {
             return false;
         }
-        return userId == ((User) other).userId;
+        return userId == that.userId;
     }
 
     @Override

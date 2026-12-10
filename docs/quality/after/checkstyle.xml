@@ -1,0 +1,234 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<checkstyle version="10.21.0">
+<file name="/home/claude/swapience-v2/src/test/java/com/swapience/util/PasswordHasherTest.java">
+</file>
+<file name="/home/claude/swapience-v2/src/test/java/com/swapience/util/MoneyTest.java">
+</file>
+<file name="/home/claude/swapience-v2/src/test/java/com/swapience/util/CsvUtilTest.java">
+</file>
+<file name="/home/claude/swapience-v2/src/test/java/com/swapience/util/ValidationTest.java">
+</file>
+<file name="/home/claude/swapience-v2/src/test/java/com/swapience/repository/PersistenceTest.java">
+</file>
+<file name="/home/claude/swapience-v2/src/test/java/com/swapience/TestFixture.java">
+</file>
+<file name="/home/claude/swapience-v2/src/test/java/com/swapience/Fixtures.java">
+</file>
+<file name="/home/claude/swapience-v2/src/test/java/com/swapience/pattern/SwapienceFacadeTest.java">
+</file>
+<file name="/home/claude/swapience-v2/src/test/java/com/swapience/pattern/RefundPolicyTest.java">
+</file>
+<file name="/home/claude/swapience-v2/src/test/java/com/swapience/pattern/ObserverTest.java">
+</file>
+<file name="/home/claude/swapience-v2/src/test/java/com/swapience/pattern/PaymentFactoryTest.java">
+</file>
+<file name="/home/claude/swapience-v2/src/test/java/com/swapience/pattern/PaymentGatewayTest.java">
+</file>
+<file name="/home/claude/swapience-v2/src/test/java/com/swapience/pattern/BookingStateTest.java">
+</file>
+<file name="/home/claude/swapience-v2/src/test/java/com/swapience/pattern/AppConfigTest.java">
+</file>
+<file name="/home/claude/swapience-v2/src/test/java/com/swapience/control/BookingControllerTest.java">
+</file>
+<file name="/home/claude/swapience-v2/src/test/java/com/swapience/control/PaymentControllerTest.java">
+</file>
+<file name="/home/claude/swapience-v2/src/test/java/com/swapience/control/ProfileControllerTest.java">
+</file>
+<file name="/home/claude/swapience-v2/src/test/java/com/swapience/control/NotificationServiceTest.java">
+</file>
+<file name="/home/claude/swapience-v2/src/test/java/com/swapience/control/SearchControllerTest.java">
+</file>
+<file name="/home/claude/swapience-v2/src/test/java/com/swapience/control/AuthControllerTest.java">
+</file>
+<file name="/home/claude/swapience-v2/src/test/java/com/swapience/control/AutoConfirmWorkerTest.java">
+</file>
+<file name="/home/claude/swapience-v2/src/test/java/com/swapience/control/ReviewControllerTest.java">
+</file>
+<file name="/home/claude/swapience-v2/src/test/java/com/swapience/entity/WalletTest.java">
+</file>
+<file name="/home/claude/swapience-v2/src/test/java/com/swapience/entity/UserTest.java">
+</file>
+<file name="/home/claude/swapience-v2/src/test/java/com/swapience/entity/PaymentTest.java">
+</file>
+<file name="/home/claude/swapience-v2/src/test/java/com/swapience/entity/SessionListingTest.java">
+</file>
+<file name="/home/claude/swapience-v2/src/test/java/com/swapience/entity/SwapOfferTest.java">
+</file>
+<file name="/home/claude/swapience-v2/src/test/java/com/swapience/entity/ReviewTest.java">
+</file>
+<file name="/home/claude/swapience-v2/src/test/java/com/swapience/entity/TutorProfileTest.java">
+</file>
+<file name="/home/claude/swapience-v2/src/test/java/com/swapience/entity/SmallEntityTest.java">
+</file>
+<file name="/home/claude/swapience-v2/src/test/java/com/swapience/entity/BookingTest.java">
+</file>
+<file name="/home/claude/swapience-v2/src/main/java/com/swapience/util/Validation.java">
+</file>
+<file name="/home/claude/swapience-v2/src/main/java/com/swapience/util/LoggingConfig.java">
+</file>
+<file name="/home/claude/swapience-v2/src/main/java/com/swapience/util/PasswordHasher.java">
+</file>
+<file name="/home/claude/swapience-v2/src/main/java/com/swapience/util/IdGenerator.java">
+</file>
+<file name="/home/claude/swapience-v2/src/main/java/com/swapience/util/Money.java">
+</file>
+<file name="/home/claude/swapience-v2/src/main/java/com/swapience/util/CsvUtil.java">
+</file>
+<file name="/home/claude/swapience-v2/src/main/java/com/swapience/util/SampleData.java">
+</file>
+<file name="/home/claude/swapience-v2/src/main/java/com/swapience/repository/SwapOfferRepository.java">
+</file>
+<file name="/home/claude/swapience-v2/src/main/java/com/swapience/repository/UserRepository.java">
+</file>
+<file name="/home/claude/swapience-v2/src/main/java/com/swapience/repository/SessionListingRepository.java">
+</file>
+<file name="/home/claude/swapience-v2/src/main/java/com/swapience/repository/NotificationRepository.java">
+</file>
+<file name="/home/claude/swapience-v2/src/main/java/com/swapience/repository/BookingRepository.java">
+</file>
+<file name="/home/claude/swapience-v2/src/main/java/com/swapience/repository/TutorProfileRepository.java">
+</file>
+<file name="/home/claude/swapience-v2/src/main/java/com/swapience/repository/Repository.java">
+</file>
+<file name="/home/claude/swapience-v2/src/main/java/com/swapience/repository/SkillRepository.java">
+</file>
+<file name="/home/claude/swapience-v2/src/main/java/com/swapience/repository/CsvRepository.java">
+</file>
+<file name="/home/claude/swapience-v2/src/main/java/com/swapience/repository/ReviewRepository.java">
+</file>
+<file name="/home/claude/swapience-v2/src/main/java/com/swapience/repository/DataStore.java">
+</file>
+<file name="/home/claude/swapience-v2/src/main/java/com/swapience/repository/PaymentRepository.java">
+</file>
+<file name="/home/claude/swapience-v2/src/main/java/com/swapience/boundary/TutorDashboardUI.java">
+</file>
+<file name="/home/claude/swapience-v2/src/main/java/com/swapience/boundary/LoginUI.java">
+</file>
+<file name="/home/claude/swapience-v2/src/main/java/com/swapience/boundary/SearchUI.java">
+</file>
+<file name="/home/claude/swapience-v2/src/main/java/com/swapience/boundary/AdminDashboardUI.java">
+</file>
+<file name="/home/claude/swapience-v2/src/main/java/com/swapience/boundary/UiSupport.java">
+</file>
+<file name="/home/claude/swapience-v2/src/main/java/com/swapience/boundary/MainWindow.java">
+</file>
+<file name="/home/claude/swapience-v2/src/main/java/com/swapience/boundary/PaymentUI.java">
+</file>
+<file name="/home/claude/swapience-v2/src/main/java/com/swapience/boundary/ReviewUI.java">
+<error line="56" column="46" severity="warning" message="&apos;booking&apos; hides a field." source="com.puppycrawl.tools.checkstyle.checks.coding.HiddenFieldCheck"/>
+</file>
+<file name="/home/claude/swapience-v2/src/main/java/com/swapience/boundary/RegistrationUI.java">
+</file>
+<file name="/home/claude/swapience-v2/src/main/java/com/swapience/boundary/BookingUI.java">
+</file>
+<file name="/home/claude/swapience-v2/src/main/java/com/swapience/exception/InvalidEmailDomainException.java">
+</file>
+<file name="/home/claude/swapience-v2/src/main/java/com/swapience/exception/DisputeException.java">
+</file>
+<file name="/home/claude/swapience-v2/src/main/java/com/swapience/exception/SlotUnavailableException.java">
+</file>
+<file name="/home/claude/swapience-v2/src/main/java/com/swapience/exception/SwapienceException.java">
+</file>
+<file name="/home/claude/swapience-v2/src/main/java/com/swapience/exception/InsufficientBalanceException.java">
+</file>
+<file name="/home/claude/swapience-v2/src/main/java/com/swapience/exception/IllegalBookingStateException.java">
+</file>
+<file name="/home/claude/swapience-v2/src/main/java/com/swapience/pattern/facade/SwapienceFacade.java">
+</file>
+<file name="/home/claude/swapience-v2/src/main/java/com/swapience/pattern/singleton/AppConfig.java">
+</file>
+<file name="/home/claude/swapience-v2/src/main/java/com/swapience/pattern/adapter/JazzCashGateway.java">
+</file>
+<file name="/home/claude/swapience-v2/src/main/java/com/swapience/pattern/adapter/GatewayResult.java">
+</file>
+<file name="/home/claude/swapience-v2/src/main/java/com/swapience/pattern/adapter/PaymentGateway.java">
+</file>
+<file name="/home/claude/swapience-v2/src/main/java/com/swapience/pattern/adapter/DemoPaymentGateway.java">
+</file>
+<file name="/home/claude/swapience-v2/src/main/java/com/swapience/pattern/adapter/JazzCashMerchantApi.java">
+</file>
+<file name="/home/claude/swapience-v2/src/main/java/com/swapience/pattern/state/AwaitingConfirmationState.java">
+</file>
+<file name="/home/claude/swapience-v2/src/main/java/com/swapience/pattern/state/PendingState.java">
+</file>
+<file name="/home/claude/swapience-v2/src/main/java/com/swapience/pattern/state/ConfirmedState.java">
+</file>
+<file name="/home/claude/swapience-v2/src/main/java/com/swapience/pattern/state/BookingState.java">
+</file>
+<file name="/home/claude/swapience-v2/src/main/java/com/swapience/pattern/state/InProgressState.java">
+</file>
+<file name="/home/claude/swapience-v2/src/main/java/com/swapience/pattern/state/BookingStates.java">
+</file>
+<file name="/home/claude/swapience-v2/src/main/java/com/swapience/pattern/state/DisputedState.java">
+</file>
+<file name="/home/claude/swapience-v2/src/main/java/com/swapience/pattern/state/ClosedState.java">
+</file>
+<file name="/home/claude/swapience-v2/src/main/java/com/swapience/pattern/observer/ModelEvent.java">
+</file>
+<file name="/home/claude/swapience-v2/src/main/java/com/swapience/pattern/observer/ModelEventType.java">
+</file>
+<file name="/home/claude/swapience-v2/src/main/java/com/swapience/pattern/observer/ModelListener.java">
+</file>
+<file name="/home/claude/swapience-v2/src/main/java/com/swapience/pattern/observer/Observable.java">
+</file>
+<file name="/home/claude/swapience-v2/src/main/java/com/swapience/pattern/strategy/FullRefundPolicy.java">
+</file>
+<file name="/home/claude/swapience-v2/src/main/java/com/swapience/pattern/strategy/RefundPolicy.java">
+</file>
+<file name="/home/claude/swapience-v2/src/main/java/com/swapience/pattern/strategy/NoRefundPolicy.java">
+</file>
+<file name="/home/claude/swapience-v2/src/main/java/com/swapience/pattern/strategy/RefundPolicySelector.java">
+</file>
+<file name="/home/claude/swapience-v2/src/main/java/com/swapience/pattern/factory/PaymentFactory.java">
+</file>
+<file name="/home/claude/swapience-v2/src/main/java/com/swapience/control/SearchController.java">
+</file>
+<file name="/home/claude/swapience-v2/src/main/java/com/swapience/control/BookingController.java">
+</file>
+<file name="/home/claude/swapience-v2/src/main/java/com/swapience/control/ReviewController.java">
+</file>
+<file name="/home/claude/swapience-v2/src/main/java/com/swapience/control/ProfileController.java">
+</file>
+<file name="/home/claude/swapience-v2/src/main/java/com/swapience/control/AuthController.java">
+</file>
+<file name="/home/claude/swapience-v2/src/main/java/com/swapience/control/PaymentController.java">
+</file>
+<file name="/home/claude/swapience-v2/src/main/java/com/swapience/control/NotificationService.java">
+</file>
+<file name="/home/claude/swapience-v2/src/main/java/com/swapience/control/AutoConfirmWorker.java">
+</file>
+<file name="/home/claude/swapience-v2/src/main/java/com/swapience/Main.java">
+</file>
+<file name="/home/claude/swapience-v2/src/main/java/com/swapience/entity/Wallet.java">
+</file>
+<file name="/home/claude/swapience-v2/src/main/java/com/swapience/entity/SessionListing.java">
+</file>
+<file name="/home/claude/swapience-v2/src/main/java/com/swapience/entity/BookingStatus.java">
+</file>
+<file name="/home/claude/swapience-v2/src/main/java/com/swapience/entity/ProfileData.java">
+</file>
+<file name="/home/claude/swapience-v2/src/main/java/com/swapience/entity/TutorProfile.java">
+</file>
+<file name="/home/claude/swapience-v2/src/main/java/com/swapience/entity/User.java">
+<error line="77" column="39" severity="warning" message="&apos;email&apos; hides a field." source="com.puppycrawl.tools.checkstyle.checks.coding.HiddenFieldCheck"/>
+</file>
+<file name="/home/claude/swapience-v2/src/main/java/com/swapience/entity/Notification.java">
+</file>
+<file name="/home/claude/swapience-v2/src/main/java/com/swapience/entity/Skill.java">
+</file>
+<file name="/home/claude/swapience-v2/src/main/java/com/swapience/entity/Review.java">
+</file>
+<file name="/home/claude/swapience-v2/src/main/java/com/swapience/entity/SwapOffer.java">
+<error line="126" column="39" severity="warning" message="&apos;accepted&apos; hides a field." source="com.puppycrawl.tools.checkstyle.checks.coding.HiddenFieldCheck"/>
+<error line="126" column="63" severity="warning" message="&apos;answered&apos; hides a field." source="com.puppycrawl.tools.checkstyle.checks.coding.HiddenFieldCheck"/>
+</file>
+<file name="/home/claude/swapience-v2/src/main/java/com/swapience/entity/Payment.java">
+</file>
+<file name="/home/claude/swapience-v2/src/main/java/com/swapience/entity/Student.java">
+</file>
+<file name="/home/claude/swapience-v2/src/main/java/com/swapience/entity/Booking.java">
+<error line="132" column="40" severity="warning" message="&apos;reason&apos; hides a field." source="com.puppycrawl.tools.checkstyle.checks.coding.HiddenFieldCheck"/>
+</file>
+<file name="/home/claude/swapience-v2/src/main/java/com/swapience/entity/Admin.java">
+</file>
+</checkstyle>

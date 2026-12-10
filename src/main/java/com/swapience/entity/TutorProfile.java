@@ -330,10 +330,10 @@ public class TutorProfile {
         if (this == other) {
             return true;
         }
-        if (!(other instanceof TutorProfile)) {
+        if (!(other instanceof TutorProfile that)) {
             return false;
         }
-        return profileId == ((TutorProfile) other).profileId;
+        return profileId == that.profileId;
     }
 
     @Override

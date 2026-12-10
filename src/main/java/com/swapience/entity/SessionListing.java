@@ -250,10 +250,10 @@ public class SessionListing {
         if (this == other) {
             return true;
         }
-        if (!(other instanceof SessionListing)) {
+        if (!(other instanceof SessionListing that)) {
             return false;
         }
-        return listingId == ((SessionListing) other).listingId;
+        return listingId == that.listingId;
     }
 
     @Override

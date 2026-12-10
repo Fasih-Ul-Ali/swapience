@@ -66,9 +66,9 @@ public final class AppConfig {
 
     private AppConfig() {
         final Properties properties = new Properties();
-        try (InputStream in = AppConfig.class.getClassLoader().getResourceAsStream(FILE_NAME)) {
+        try (InputStream in = AppConfig.class.getResourceAsStream("/" + FILE_NAME)) {
             if (in == null) {
-                LOG.info("No settings file found, using the built in settings.");
+                LOG.log(Level.INFO, "No settings file found, using the built in settings.");
             } else {
                 properties.load(in);
                 LOG.log(Level.INFO, "Settings loaded from {0}.", FILE_NAME);

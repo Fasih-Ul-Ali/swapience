@@ -111,10 +111,10 @@ public class Notification {
         if (this == other) {
             return true;
         }
-        if (!(other instanceof Notification)) {
+        if (!(other instanceof Notification that)) {
             return false;
         }
-        return notificationId == ((Notification) other).notificationId;
+        return notificationId == that.notificationId;
     }
 
     @Override

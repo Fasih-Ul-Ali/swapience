@@ -125,8 +125,8 @@ public abstract class CsvRepository<T> implements Repository<T> {
     public void load() throws IOException {
         items.clear();
         if (!Files.exists(file)) {
-            LOG.info("No file at " + file + " yet, starting with an empty "
-                    + getClass().getSimpleName() + ".");
+            LOG.log(Level.INFO, "No file at {0} yet, starting with an empty {1}.",
+                    new Object[]{file, getClass().getSimpleName()});
             return;
         }
         final List<String> lines = Files.readAllLines(file, StandardCharsets.UTF_8);
@@ -144,7 +144,8 @@ public abstract class CsvRepository<T> implements Repository<T> {
                 LOG.log(Level.WARNING, "Skipping line " + (i + 1) + " of " + file + ".", e);
             }
         }
-        LOG.info("Loaded " + items.size() + " rows from " + file + ".");
+        LOG.log(Level.INFO, "Loaded {0} rows from {1}.",
+                new Object[]{items.size(), file});
     }
 
     /**
