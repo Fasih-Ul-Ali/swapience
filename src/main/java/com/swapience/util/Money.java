@@ -15,7 +15,14 @@ public final class Money {
     private static final double PAISA = 100.0d;
 
     /** Amounts closer together than this are treated as equal. */
-    private static final double TOLERANCE = 0.005d;
+    /**
+     * Half a paisa, the largest difference that still counts as the same amount.
+     *
+     * <p>Public because the controllers compare money too. Without it a balance of
+     * 299.999999 would be treated as short of a 300 rupee session, which is a rounding
+     * artefact rather than a real shortfall.</p>
+     */
+    public static final double TOLERANCE = 0.005d;
 
     private Money() {
         throw new AssertionError("Money holds only static members.");

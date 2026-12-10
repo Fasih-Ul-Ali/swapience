@@ -109,41 +109,13 @@ public class BookingController extends Observable {
     public Booking createBooking(final SessionListing l, final Student st,
                                  final LocalDateTime scheduledAt, final String swapSkill)
             throws SwapienceException {
-        Validation.requireNotNull(l, "Listing");
-        Validation.requireNotNull(st, "Learner");
-        Validation.requireNotNull(scheduledAt, "Start time");
-
-        if (!l.isActive()) {
-            throw new SwapienceException("That listing is no longer available.");
-        }
-        if (!st.isVerified()) {
-            throw new SwapienceException("Verify your email before booking a session.");
-        }
-        final int tutorId = l.getProfileId();
-        if (tutorId == st.getUserId()) {
-            throw new SwapienceException("You cannot book your own listing.");
-        }
-        if (!scheduledAt.isAfter(LocalDateTime.now())) {
-            throw new SwapienceException("Choose a time in the future.");
-        }
-        if (l.getPrice() < config.getMinimumPrice()) {
-            throw new SwapienceException("The smallest session the platform allows is PKR "
-                    + config.getMinimumPrice() + ".");
-        }
-        if (swapSkill != null && !l.isAcceptsSwap()) {
-            throw new SwapienceException("This tutor does not accept a skill swap.");
-        }
-        if (!l.isAvailable(scheduledAt)) {
-            throw new SlotUnavailableException(scheduledAt);
-        }
+        checkBookingIsAllowed(l, st, scheduledAt, swapSkill);
 
         final Booking booking = new Booking((int) store.bookingIds().next(), l.getListingId(),
-                st.getUserId(), tutorId, scheduledAt, l.getDurationMinutes(), LocalDateTime.now());
+                st.getUserId(), l.getProfileId(), scheduledAt, l.getDurationMinutes(),
+                LocalDateTime.now());
         if (swapSkill != null) {
-            final SwapOffer offer = new SwapOffer((int) store.offerIds().next(), swapSkill, "");
-            booking.setSwapOffer(offer);
-            store.swapOffers().save(offer);
-            store.swapOffers().link(offer.getOfferId(), booking.getBookingId());
+            attachSwapOffer(booking, swapSkill);
         }
 
         // The payment is taken before anything is stored, so a wallet that is short
@@ -164,6 +136,65 @@ public class BookingController extends Observable {
                 "You have a new booking for " + scheduledAt + "."));
         fireEvent(new ModelEvent(ModelEventType.BOOKING_CHANGED, booking, "Booking confirmed."));
         return booking;
+    }
+
+    /**
+     * Checks everything that has to be true before a booking may be made.
+     *
+     * <p>Extracted from {@link #createBooking} so that the method reads as the four steps
+     * it takes, make, offer, pay, store, rather than as a wall of guards followed by
+     * them. Each guard throws with a message written for the learner rather than for a
+     * log, because the panel puts the message straight on the screen.</p>
+     *
+     * @param l           the listing being booked
+     * @param st          the learner
+     * @param scheduledAt when the session should start
+     * @param swapSkill   what the learner offers to teach in return, or null to pay
+     * @throws SlotUnavailableException when the slot is already taken
+     * @throws SwapienceException       when any other precondition is broken
+     */
+    private void checkBookingIsAllowed(final SessionListing l, final Student st,
+                                       final LocalDateTime scheduledAt, final String swapSkill)
+            throws SwapienceException {
+        Validation.requireNotNull(l, "Listing");
+        Validation.requireNotNull(st, "Learner");
+        Validation.requireNotNull(scheduledAt, "Start time");
+
+        if (!l.isActive()) {
+            throw new SwapienceException("That listing is no longer available.");
+        }
+        if (!st.isVerified()) {
+            throw new SwapienceException("Verify your email before booking a session.");
+        }
+        if (l.getProfileId() == st.getUserId()) {
+            throw new SwapienceException("You cannot book your own listing.");
+        }
+        if (!scheduledAt.isAfter(LocalDateTime.now())) {
+            throw new SwapienceException("Choose a time in the future.");
+        }
+        if (l.getPrice() < config.getMinimumPrice()) {
+            throw new SwapienceException("The smallest session the platform allows is PKR "
+                    + config.getMinimumPrice() + ".");
+        }
+        if (swapSkill != null && !l.isAcceptsSwap()) {
+            throw new SwapienceException("This tutor does not accept a skill swap.");
+        }
+        if (!l.isAvailable(scheduledAt)) {
+            throw new SlotUnavailableException(scheduledAt);
+        }
+    }
+
+    /**
+     * Records what the learner offers to teach in return, requirement FR8.
+     *
+     * @param booking   the booking being made
+     * @param swapSkill the skill the learner offers
+     */
+    private void attachSwapOffer(final Booking booking, final String swapSkill) {
+        final SwapOffer offer = new SwapOffer((int) store.offerIds().next(), swapSkill, "");
+        booking.setSwapOffer(offer);
+        store.swapOffers().save(offer);
+        store.swapOffers().link(offer.getOfferId(), booking.getBookingId());
     }
 
     /**

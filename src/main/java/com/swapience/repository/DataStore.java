@@ -3,6 +3,7 @@ package com.swapience.repository;
 import com.swapience.entity.Booking;
 import com.swapience.entity.Notification;
 import com.swapience.entity.Payment;
+import com.swapience.entity.Review;
 import com.swapience.entity.SessionListing;
 import com.swapience.entity.Skill;
 import com.swapience.entity.Student;
@@ -168,27 +169,42 @@ public class DataStore {
      * written so that running it twice changes nothing.</p>
      */
     public final void rebuildRelationships() {
-        final Map<Integer, Skill> skillsById = skills.findAll().stream()
-                .collect(Collectors.toMap(Skill::getSkillId, s -> s));
         final Map<Integer, Booking> bookingsById = bookings.findAll().stream()
                 .collect(Collectors.toMap(Booking::getBookingId, b -> b));
 
+        linkProfilesToStudents();
+        linkListingsAndSkillsToProfiles();
+        linkBookingsToListingsAndLearners();
+        linkPaymentsOffersAndReviews(bookingsById);
+        linkNotificationsToUsers();
+    }
+
+    /** Puts each tutor profile back on the student it belongs to. */
+    private void linkProfilesToStudents() {
         for (final Student student : users.findStudents()) {
-            profiles.findById(student.getUserId())
-                    .ifPresent(student::setTutorProfile);
+            profiles.findById(student.getUserId()).ifPresent(student::setTutorProfile);
         }
+    }
+
+    /** Puts each listing and each skill back on the profile that offers it. */
+    private void linkListingsAndSkillsToProfiles() {
+        final Map<Integer, Skill> skillsById = skills.findAll().stream()
+                .collect(Collectors.toMap(Skill::getSkillId, s -> s));
         for (final TutorProfile profile : profiles.findAll()) {
             for (final SessionListing listing : listings.findByProfile(profile.getProfileId())) {
                 profile.createListing(listing);
             }
         }
         for (final SessionListing listing : listings.findAll()) {
-            skillsById.values().stream()
-                    .filter(s -> s.getSkillId() == listing.getSkillId())
-                    .findFirst()
-                    .ifPresent(s -> profiles.findById(listing.getProfileId())
-                            .ifPresent(p -> p.addSkill(s)));
+            final Skill skill = skillsById.get(listing.getSkillId());
+            if (skill != null) {
+                profiles.findById(listing.getProfileId()).ifPresent(p -> p.addSkill(skill));
+            }
         }
+    }
+
+    /** Puts each booking back on its listing and on the learner who made it. */
+    private void linkBookingsToListingsAndLearners() {
         for (final Booking booking : bookings.findAll()) {
             listings.findById(booking.getListingId()).ifPresent(l -> l.addBooking(booking));
             users.findById(booking.getLearnerId())
@@ -196,6 +212,14 @@ public class DataStore {
                     .map(Student.class::cast)
                     .ifPresent(s -> s.addBooking(booking));
         }
+    }
+
+    /**
+     * Puts the payment, the swap offer and the review back on their booking.
+     *
+     * @param bookingsById every booking, by id, so each link is one lookup
+     */
+    private void linkPaymentsOffersAndReviews(final Map<Integer, Booking> bookingsById) {
         for (final Payment payment : payments.findAll()) {
             payments.bookingOf(payment.getPaymentId())
                     .map(bookingsById::get)
@@ -206,16 +230,21 @@ public class DataStore {
                     .map(bookingsById::get)
                     .ifPresent(b -> b.setSwapOffer(offer));
         }
-        reviews.findAll().forEach(r -> {
-            final Booking booking = bookingsById.get(r.getBookingId());
+        for (final Review review : reviews.findAll()) {
+            final Booking booking = bookingsById.get(review.getBookingId());
             if (booking != null) {
-                booking.setReview(r);
+                booking.setReview(review);
             }
-        });
+        }
+    }
+
+    /** Puts each notification back in the inbox it was sent to, without duplicating one. */
+    private void linkNotificationsToUsers() {
         for (final Notification notification : notifications.findAll()) {
             users.findById(notification.getUserId()).ifPresent(u -> {
-                if (u.getNotifications().stream()
-                        .noneMatch(n -> n.getNotificationId() == notification.getNotificationId())) {
+                final boolean alreadyThere = u.getNotifications().stream()
+                        .anyMatch(n -> n.getNotificationId() == notification.getNotificationId());
+                if (!alreadyThere) {
                     u.addNotification(notification);
                 }
             });

@@ -91,30 +91,14 @@ public class PaymentController extends Observable {
             final Wallet wallet = learner.getWallet();
             final double totalBefore = Money.round(wallet.getBalance() + wallet.getHeldAmount());
 
-            Payment payment = b.getPayment();
-            if (payment == null) {
-                payment = factory.createFor(listingOf(b), b.getSwapOffer());
-                b.setPayment(payment);
-                store.payments().save(payment);
-                store.payments().link(payment.getPaymentId(), b.getBookingId());
-            }
+            final Payment payment = paymentFor(b);
             if (!Payment.STATE_PENDING.equals(payment.getState())) {
                 throw new SwapienceException("This booking has already been paid for.");
             }
 
             final double amount = payment.getAmount();
             if (amount > 0.0d) {
-                if (wallet.getBalance() + 0.005d < amount) {
-                    throw new InsufficientBalanceException(wallet.getBalance(), amount);
-                }
-                final GatewayResult result = gateway.capture(learner.getEmail(), amount,
-                        "booking-" + b.getBookingId());
-                if (!result.isSuccessful()) {
-                    throw new SwapienceException(result.getMessage());
-                }
-                if (!wallet.hold(amount)) {
-                    throw new InsufficientBalanceException(wallet.getBalance(), amount);
-                }
+                takeFromWallet(learner, wallet, amount, b.getBookingId());
             }
             payment.hold();
             store.payments().save(payment);
@@ -131,6 +115,58 @@ public class PaymentController extends Observable {
             return payment;
         } finally {
             lock.unlock();
+        }
+    }
+
+    /**
+     * Returns the booking's payment, creating it on the first attempt.
+     *
+     * <p>The factory decides whether it is a money payment or a swap, so this method does
+     * not need to know which, requirement FR8.</p>
+     *
+     * @param b the booking
+     * @return the payment, saved and linked to the booking
+     * @throws SwapienceException when the listing behind the booking is missing
+     */
+    private Payment paymentFor(final Booking b) throws SwapienceException {
+        final Payment existing = b.getPayment();
+        if (existing != null) {
+            return existing;
+        }
+        final Payment payment = factory.createFor(listingOf(b), b.getSwapOffer());
+        b.setPayment(payment);
+        store.payments().save(payment);
+        store.payments().link(payment.getPaymentId(), b.getBookingId());
+        return payment;
+    }
+
+    /**
+     * Moves the price out of the learner's spendable balance and into the held part.
+     *
+     * <p>The balance is checked before the gateway is called so that a short wallet never
+     * reaches the payment service, and checked again by the wallet itself, which is the
+     * check that actually moves the money. Extracted from {@link #holdPayment} so that
+     * the three steps, check, capture, hold, are visible as three steps.</p>
+     *
+     * @param learner   the learner paying
+     * @param wallet    the learner's wallet
+     * @param amount    the price, above zero
+     * @param bookingId the booking the money is held against, used as the reference
+     * @throws InsufficientBalanceException when the wallet is short
+     * @throws SwapienceException           when the payment service refuses the capture
+     */
+    private void takeFromWallet(final Student learner, final Wallet wallet, final double amount,
+                                final int bookingId) throws SwapienceException {
+        if (wallet.getBalance() + Money.TOLERANCE < amount) {
+            throw new InsufficientBalanceException(wallet.getBalance(), amount);
+        }
+        final GatewayResult result = gateway.capture(learner.getEmail(), amount,
+                "booking-" + bookingId);
+        if (!result.isSuccessful()) {
+            throw new SwapienceException(result.getMessage());
+        }
+        if (!wallet.hold(amount)) {
+            throw new InsufficientBalanceException(wallet.getBalance(), amount);
         }
     }
 

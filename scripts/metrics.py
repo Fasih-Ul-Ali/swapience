@@ -99,4 +99,9 @@ def main() -> int:
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    try:
+        sys.exit(main())
+    except BrokenPipeError:
+        # Piping the output into head closes the pipe early, which is not an error.
+        sys.stderr.close()
+        sys.exit(0)
