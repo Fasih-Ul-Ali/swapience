@@ -82,7 +82,8 @@ scripts/               quality.sh and metrics.py
 | [docs/repo-setup.md](docs/repo-setup.md) | How the three of us set the repository up |
 | [docs/commit-plan.md](docs/commit-plan.md) | How the work is divided and how we commit |
 | [docs/release-notes-1.0.0.md](docs/release-notes-1.0.0.md) | What is in this release |
-| [docs/coverage/](docs/coverage/) | The JaCoCo report, opened from `index.html` |
+| [docs/coverage/](docs/coverage/) | The JaCoCo report, opened from `index.html`, with the summary also exported as PDF and PNG |
+| [docs/javadoc/](docs/javadoc/) | Generated API documentation for every public class, opened from `index.html` |
 | [docs/quality/](docs/quality/) | The static analysis reports, before and after |
 
 ## Quality gates
