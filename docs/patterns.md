@@ -1,8 +1,20 @@
 # Design patterns
 
-Seven patterns are used. Each section says what problem the pattern solves here, where it
-lives, and what it costs, because a pattern that costs nothing usually is not doing
+## Pattern documentation table
+
+The summary the brief asks for. The sections below give the full reasoning for each,
+including what it costs, because a pattern that costs nothing is usually not doing
 anything.
+
+| Pattern | Category | Classes involved | Problem it solves |
+|---|---|---|---|
+| Singleton | Creational | `AppConfig` | Four controllers and the background worker all need the same figures: the 48 hour confirmation window, the 24 hour free cancellation window, the 15 minute payment timeout and the PKR 100 price floor. Written as literals they would be scattered and changing one would mean finding every copy |
+| Factory | Creational | `PaymentFactory`, `Payment`, `SessionListing`, `SwapOffer` | A booking is paid for in rupees or by a skill swap, which produce payments that behave differently. The booking controller should not have to know which, and with the factory it treats both the same way with no branch on the kind |
+| Adapter | Structural | `PaymentGateway`, `DemoPaymentGateway`, `JazzCashGateway`, `JazzCashMerchantApi`, `GatewayResult` | A live mobile wallet needs a merchant account, which needs a registered business the team does not have. The adapter lets the platform be written and tested now against a demonstration gateway and the real client dropped in later behind the same interface. This is requirement NFR7 |
+| Facade | Structural | `SwapienceFacade` and the seven controllers | A Swing panel that wanted to book a session would otherwise have to assemble a booking controller, a payment controller, a store, a factory and a gateway, so every panel would know the whole wiring and a change to it would touch all eight |
+| Observer | Behavioural | `Observable`, `ModelListener`, `ModelEvent`, `ModelEventType`, every controller, every panel | A booking confirmed on one screen changes the balance shown on another and adds a line to a third. Without this the booking controller would have to know which panels exist, which is the dependency running the wrong way |
+| Strategy | Behavioural | `RefundPolicy`, `FullRefundPolicy`, `NoRefundPolicy`, `RefundPolicySelector` | How much of a cancelled booking is refunded has four different answers depending on who cancelled and how close to the session. Keeping them apart puts the rule in one place and lets the 24 hour boundary be tested without going near a booking controller |
+| State | Behavioural | `BookingState` and its seven subclasses, `BookingStates`, `Booking`, `BookingStatus` | A booking has eight states and ten events can be fired at it. That is eighty combinations and the approved diagram draws thirteen. A switch would let a missing case pay a tutor for a session that never ran; with a refusing default a transition has to be written to exist |
 
 ---
 

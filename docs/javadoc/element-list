@@ -1,0 +1,14 @@
+com.swapience
+com.swapience.boundary
+com.swapience.control
+com.swapience.entity
+com.swapience.exception
+com.swapience.pattern.adapter
+com.swapience.pattern.facade
+com.swapience.pattern.factory
+com.swapience.pattern.observer
+com.swapience.pattern.singleton
+com.swapience.pattern.state
+com.swapience.pattern.strategy
+com.swapience.repository
+com.swapience.util
