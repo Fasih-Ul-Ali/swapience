@@ -7,11 +7,7 @@ and pays in rupees or in a skill of their own.
 Built for SE 321, Software Construction and Development, as the implementation of the
 object oriented analysis approved in Assignment 2.
 
-![build](https://github.com/OWNER/swapience/actions/workflows/build.yml/badge.svg)
-
-> Replace `OWNER` in the badge above with the GitHub account or organisation the
-> repository lives under. The badge then shows whether the latest push compiled, passed
-> its tests and cleared the quality gates.
+![build](https://github.com/Fasih-Ul-Ali/swapience/actions/workflows/build.yml/badge.svg)
 
 ---
 
