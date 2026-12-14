@@ -9,7 +9,15 @@ rm -rf data logs
 java -jar target/swapience-1.0.0.jar
 ```
 
-Every sample account uses the password `swapience123`.
+Then open `http://localhost:8080`. Every sample account uses the password
+`swapience123`.
+
+Have two browser windows side by side before you begin, one for the learner and one for
+the tutor, so the audience watches the same booking change on both at once. A private
+window makes the second one easy, since it keeps its own sign in.
+
+If the machine has no browser available, the same walkthrough works in the desktop
+window, started with `java -jar target/swapience-1.0.0.jar --desktop`.
 
 ---
 
@@ -155,9 +163,9 @@ mvn verify
 
 | | |
 |---|---|
-| 371 tests | all passing |
-| JaCoCo | 90.1 percent line coverage of the core logic, against a 70 percent floor |
-| Checkstyle | 5 warnings |
+| 449 tests | all passing |
+| JaCoCo | 86.4 percent of lines and 85.5 percent of instructions, against a 70 percent floor |
+| Checkstyle | 0 against the team ruleset |
 | PMD | 0 against the team ruleset |
 | SpotBugs | 0 against the team filter |
 
@@ -174,9 +182,14 @@ decision instead of guessing at it.
 adapter is in place and tested against both gateways through the same interface, so the real
 client drops in behind it. That is also non functional requirement 7.
 
-**Why Swing rather than a web application?** Assignment 3 asks for Swing. The three way split
-between entity, control and boundary is what would let a server replace the panels: no
-controller imports anything from `boundary`.
+**How do we know the design is actually layered, rather than just drawn that way?** Because
+the web interface was added to a finished desktop application without changing it. Adding
+the whole website touched no file in `entity`, `control`, `repository`, `pattern`, `util`,
+`exception` or `boundary`. The only edit outside the new `web` package was two lines of
+`pom.xml`, naming the new start class and leaving it out of the coverage figure. That is
+the three way split between entity, control and boundary being paid back: no controller
+imports anything from a front end, so a second front end costs nothing. `git log` shows
+it, and so does the diff.
 
 **Why `double` for money rather than `BigDecimal`?** The approved class diagram specifies
 `double`, so the signatures match it. Every arithmetic result goes through `Money.round` to
@@ -184,7 +197,7 @@ the paisa, and comparisons go through `Money.equal` with a half paisa tolerance.
 `MoneyTest` includes a test that adds a tenth of a rupee a thousand times and shows the
 rounded total is exact while the unrounded one has drifted.
 
-**How much is actually tested?** 371 tests, 90.1 percent of the core logic. The Swing
+**How much is actually tested?** 449 tests, 86.4 percent of the lines of the core logic. The Swing
 panels are excluded, which the assignment permits, and they are exercised by hand against
 this script.
 

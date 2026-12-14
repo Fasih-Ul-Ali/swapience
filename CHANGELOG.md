@@ -4,6 +4,25 @@ All notable changes to Swapience. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the version numbers follow
 [semantic versioning](https://semver.org/spec/v2.0.0.html).
 
+## 1.1.0
+
+### Added
+
+- A web interface. The platform now runs as a website on `http://localhost:8080`, served
+  by a Java backend built on the HTTP server in the standard library, so the project still
+  has no third party dependency.
+- `run.bat` and `run.sh`, which build the program if it has not been built and start the
+  website, for a machine with no IDE and no Maven.
+- Eighteen endpoints under `/api`, answered by `web/HttpApi`, which holds no rules of its
+  own and calls the same controllers the Swing screens call.
+- Seventy eight tests for the web layer, bringing the suite to 449.
+
+### Changed
+
+- `java -jar swapience-1.0.0.jar` now starts the website. The desktop window is still
+  there, started with the `--desktop` argument or by running `Main`.
+
+
 ## [1.0.0] - 2026-12-11
 
 The first release. Implements the object oriented analysis approved in Assignment 2 as a
