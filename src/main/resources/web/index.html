@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Swapience</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header>
+  <div class="wrap bar">
+    <div class="brand">SWAPIENCE<small>Learn from a student. Teach one back.</small></div>
+    <nav id="nav" class="hidden">
+      <button data-tab="find" class="on">Find a tutor</button>
+      <button data-tab="sessions">My sessions</button>
+      <button data-tab="wallet">Wallet</button>
+      <button data-tab="teach">Teach</button>
+      <button data-tab="admin" id="adminTab" class="hidden">Administration</button>
+    </nav>
+    <div id="who" class="who"></div>
+  </div>
+</header>
+
+<main class="wrap">
+  <div id="flash" class="flash hidden"></div>
+
+  <section id="auth" class="panel">
+    <div class="cols">
+      <div class="card">
+        <h2>Sign in</h2>
+        <label>University email<input id="li-email" value="242102@students.au.edu.pk"></label>
+        <label>Password<input id="li-pass" type="password" value="swapience123"></label>
+        <button class="primary" id="btn-login">Sign in</button>
+        <p class="note">The seeded accounts all use <code>swapience123</code>.
+          Try <code>242101</code> (a tutor), <code>242102</code> (a learner with PKR 2000)
+          or <code>office@students.au.edu.pk</code> (an administrator).</p>
+      </div>
+      <div class="card">
+        <h2>Create an account</h2>
+        <label>Full name<input id="rg-name" placeholder="Ayesha Khan"></label>
+        <label>University email<input id="rg-email" placeholder="242104@students.au.edu.pk"></label>
+        <label>Password<input id="rg-pass" type="password" placeholder="at least 8 characters"></label>
+        <div class="row">
+          <label>Semester<input id="rg-sem" type="number" value="5" min="1" max="8"></label>
+          <label>Department<input id="rg-dept" value="Creative Technologies"></label>
+        </div>
+        <button class="primary" id="btn-register">Create account</button>
+        <p class="note">Only <code>@students.au.edu.pk</code> addresses are accepted,
+          so every tutor can be looked up on campus.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="find" class="panel hidden">
+    <div class="card">
+      <div class="row">
+        <label class="grow">What do you want to learn?<input id="q" placeholder="Figma, Calculus, Java"></label>
+        <label>Min rating<input id="f-rating" type="number" step="0.1" min="0" max="5" value="0"></label>
+        <label>Max price<input id="f-price" type="number" min="0" value="0"></label>
+        <button class="primary" id="btn-search">Search</button>
+      </div>
+    </div>
+    <div id="listings" class="list"></div>
+  </section>
+
+  <section id="sessions" class="panel hidden"><div id="bookings" class="list"></div></section>
+
+  <section id="wallet" class="panel hidden">
+    <div class="card">
+      <div class="figures">
+        <div><span>Available</span><b id="w-balance">0</b><small>PKR</small></div>
+        <div><span>Held</span><b id="w-held">0</b><small>PKR</small></div>
+        <div><span>Total</span><b id="w-total">0</b><small>PKR</small></div>
+      </div>
+      <p class="note">Held money is still yours. It moves to the tutor only when you
+        confirm the session happened, or forty eight hours after they mark it delivered.</p>
+      <div class="row">
+        <label>Add money<input id="w-amount" type="number" value="500" min="1"></label>
+        <button id="btn-topup">Top up</button>
+      </div>
+    </div>
+    <div id="payments" class="list"></div>
+  </section>
+
+  <section id="teach" class="panel hidden"><div id="teachBody"></div></section>
+  <section id="admin" class="panel hidden"><div id="adminBody"></div></section>
+</main>
+
+<footer class="wrap">
+  <p>Swapience 1.0.0 &middot; SE 321 Software Construction and Development &middot;
+     this browser and the desktop application run the same controllers.
+     Payments use the demonstration gateway: no real money moves.</p>
+</footer>
+<script src="/app.js"></script>
+</body>
+</html>
