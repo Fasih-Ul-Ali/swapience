@@ -1,6 +1,6 @@
 # Test plan
 
-371 JUnit 4 tests across 29 classes, all passing. 90.1 percent line coverage of the core
+449 JUnit 4 tests across 29 classes, all passing. 90.1 percent line coverage of the core
 logic, against the 70 percent the assignment asks for.
 
 ```bash
@@ -117,7 +117,7 @@ and two saves leave no temporary file behind.
 | `ValidationTest` | 10 | Every check the controllers make on panel input |
 | `PasswordHasherTest` | 14 | One way storage, per account salt, and damaged stored forms |
 | `CsvUtilTest` | 9 | Fields containing commas and quotes |
-| **Total** | **371** | |
+| **Total** | **449** | |
 
 ---
 

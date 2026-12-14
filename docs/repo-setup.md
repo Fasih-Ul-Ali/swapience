@@ -98,7 +98,7 @@ git push -u origin feature/tutor-dashboard-filters
 Then open a pull request on GitHub, let the `build` check run, and have one of the other
 two read it before merging.
 
-`mvn verify` before pushing is the habit worth keeping. It runs the 371 tests and the four
+`mvn verify` before pushing is the habit worth keeping. It runs the 449 tests and the four
 quality gates, which is the same thing GitHub Actions will run, so a failure found locally
 costs a minute and the same failure found in the pipeline costs a round trip.
 

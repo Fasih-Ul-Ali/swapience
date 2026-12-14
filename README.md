@@ -4,6 +4,9 @@ A peer to peer skill exchange and tutoring platform for Air University students.
 A student who is good at one thing teaches it; a student who needs that thing learns it,
 and pays in rupees or in a skill of their own.
 
+It runs as a website on your own machine, with a Java backend. The same platform is also
+reachable through a desktop window, because both front ends sit on one set of controllers.
+
 Built for SE 321, Software Construction and Development, as the implementation of the
 object oriented analysis approved in Assignment 2.
 
@@ -25,14 +28,30 @@ object oriented analysis approved in Assignment 2.
 
 ## Running it
 
-Java 17 or newer is the only requirement. The application itself has no third party
-dependency: everything it needs, including the comma separated file handling, is written
-against the standard library.
+Java 17 or newer is the only requirement. The application has no third party dependency:
+everything it needs, the web server and the comma separated file handling included, is
+written against the standard library. That means it will start on a lab machine with no
+internet connection and nothing installed but a JDK.
+
+**The quickest way.** Double click `run.bat` on Windows, or run `./run.sh` on macOS and
+Linux. It builds the program if it has not been built yet, starts the website and tells
+you the address. Then open:
+
+```
+http://localhost:8080
+```
+
+**From an IDE.** Open the project folder in IntelliJ IDEA Community Edition. It reads the
+Maven setup by itself; no build path configuration is needed. Run `WebMain` for the
+website, or `Main` for the desktop window.
+
+**From the command line.**
 
 ```bash
-# from the repository root
-mvn package                 # compiles, runs the tests, builds the jar
-java -jar target/swapience-1.0.0.jar
+mvn package                            # compiles, runs the 449 tests, builds the jar
+java -jar target/swapience-1.0.0.jar   # the website, on http://localhost:8080
+java -jar target/swapience-1.0.0.jar 9000       # a different port
+java -jar target/swapience-1.0.0.jar --desktop  # the Swing window instead
 ```
 
 Without Maven:
@@ -40,7 +59,8 @@ Without Maven:
 ```bash
 javac -d out $(find src/main/java -name '*.java')
 cp -r src/main/resources/* out/
-java -cp out com.swapience.Main
+java -cp out com.swapience.WebMain     # the website
+java -cp out com.swapience.Main        # the desktop window
 ```
 
 On a first run the application finds no data folder, seeds a small set of sample records
@@ -48,19 +68,26 @@ and tells you the password in the log. Everything after that is kept in `data/` 
 separated files you can open in any spreadsheet, and the log is written to
 `logs/swapience.log`.
 
+Sign in with any of the seeded accounts. They are student numbers at the university
+domain, `242101@students.au.edu.pk` through `242103@students.au.edu.pk` for students and
+`office@students.au.edu.pk` for the administrator, and the log prints the shared password.
+
 ## Layout
 
 ```
 src/main/java/com/swapience/
-  Main.java            starts the application
+  WebMain.java         starts the website, and is what the jar runs
+  Main.java            starts the desktop window
   entity/              the twelve classes the approved class diagram draws
   control/             the seven controllers, plus the background worker
   boundary/            the eight Swing panels and the main window
+  web/                 the HTTP server, the endpoint router and the JSON writer
   repository/          one comma separated file per kind of record
   pattern/             singleton, factory, adapter, facade, observer, strategy, state
   exception/           the platform's own exceptions
   util/                money rounding, validation, file handling, password hashing
-src/test/java/         371 JUnit tests, mirroring the packages above
+src/main/resources/web/  the single page the browser loads, its stylesheet and its script
+src/test/java/         449 JUnit tests, mirroring the packages above
 config/                checkstyle, PMD and SpotBugs configuration
 docs/                  the documents listed below
 scripts/               quality.sh and metrics.py
@@ -77,6 +104,7 @@ scripts/               quality.sh and metrics.py
 | [docs/test-plan.md](docs/test-plan.md) | What is tested, how the cases were chosen, and the coverage figures |
 | [docs/defects.md](docs/defects.md) | Every defect found during construction and what was done about it |
 | [docs/refactoring-report.md](docs/refactoring-report.md) | The static analysis numbers before and after, and what each change was for |
+| [docs/web-interface.md](docs/web-interface.md) | The website: its four classes, its eighteen endpoints, and what was not changed to add it |
 | [docs/user-guide.md](docs/user-guide.md) | How to use the application, screen by screen |
 | [docs/demo-script.md](docs/demo-script.md) | A ten minute walkthrough for the demonstration |
 | [docs/repo-setup.md](docs/repo-setup.md) | How the three of us set the repository up |
@@ -91,9 +119,9 @@ scripts/               quality.sh and metrics.py
 
 | Gate | Result |
 |---|---|
-| JUnit | 371 tests, all passing |
-| JaCoCo line coverage of the core logic | 90.1 percent, against a 70 percent floor |
-| Checkstyle | 5 warnings, each recorded in the refactoring report |
+| JUnit | 449 tests, all passing |
+| JaCoCo line coverage of the core logic | 86.4 percent of lines and 85.5 percent of instructions, against a 70 percent floor |
+| Checkstyle | 0 against the team ruleset in `config/checkstyle.xml` |
 | PMD | 0 against the team ruleset in `config/pmd-ruleset.xml` |
 | PMD copy and paste detector | 0 duplicated blocks at 60 tokens |
 | SpotBugs | 0 against the team filter in `config/spotbugs-exclude.xml` |

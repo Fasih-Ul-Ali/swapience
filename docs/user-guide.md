@@ -2,9 +2,22 @@
 
 ## Starting it
 
-```bash
-java -jar swapience-1.0.0.jar
+Double click `run.bat` on Windows, or run `./run.sh` on macOS and Linux. Either one
+starts the website and prints the address:
+
 ```
+http://localhost:8080
+```
+
+Open that in any browser. If you would rather use the desktop window, the same program
+opens it:
+
+```bash
+java -jar target/swapience-1.0.0.jar --desktop
+```
+
+The two front ends are the same platform. A booking made in the browser is there in the
+desktop window, because both of them call the same controllers over the same records.
 
 On a first run the application finds no data folder, creates a small set of sample records
 and writes them to `data/`. Every sample account uses the password **`swapience123`**,

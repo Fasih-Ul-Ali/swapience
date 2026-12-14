@@ -21,7 +21,7 @@
     <maven.compiler.release>17</maven.compiler.release>
     <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
     <project.reporting.outputEncoding>UTF-8</project.reporting.outputEncoding>
-    <main.class>com.swapience.Main</main.class>
+    <main.class>com.swapience.WebMain</main.class>
     <junit.version>4.13.2</junit.version>
     <jacoco.version>0.8.12</jacoco.version>
     <checkstyle.tool.version>10.21.0</checkstyle.tool.version>
@@ -78,6 +78,7 @@
                  than by a test, so they are left out of the coverage figure. -->
             <exclude>com/swapience/boundary/**</exclude>
             <exclude>com/swapience/Main.class</exclude>
+            <exclude>com/swapience/WebMain.class</exclude>
             <exclude>com/swapience/util/SampleData.class</exclude>
             <exclude>com/swapience/util/LoggingConfig*.class</exclude>
           </excludes>
